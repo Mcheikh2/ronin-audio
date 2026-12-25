@@ -1,6 +1,6 @@
 Ronin Audio: full test run (npm run test:all)
-started: 2026-12-25T17:37:53.290Z
-commit: f1f1ea1
+started: 2026-12-25T17:43:13.488Z
+commit: 0b21fb4
 node: v24.21.0, win32 10.0.26300 x64
 
 ======== typecheck: npm run typecheck
@@ -13,90 +13,90 @@ node: v24.21.0, win32 10.0.26300 x64
 > ronin-audio@0.1.0 test
 > node --test --test-reporter=spec "tests/unit/**/*.test.ts" "tests/cli/**/*.test.ts"
 
-✔ help, version and usage errors (2521.649ms)
-✔ batch from the preset folder: one WAV per preset, manifest with seeds and hashes, exact samples (1109.0592ms)
-✔ batches are byte-identical when repeated (1067.3091ms)
-✔ existing files are never overwritten without --force (587.2243ms)
-✔ seeded random batches write their presets; re-rendering those presets gives the same WAVs (435.9729ms)
-✔ seeded mutations of one preset (140.2597ms)
-✔ invalid presets in a folder are reported, the valid ones still render, exit code 1 (242.7131ms)
-✔ preset names cannot steer files out of the output folder (158.8861ms)
-✔ measure prints loudness and peak; --json is machine-readable (252.9225ms)
-✔ output to a path that is a file is refused (110.3371ms)
-✔ folders are read 8 levels deep and no deeper; oversized preset files are refused unread (132.1299ms)
-✔ examples/render-wav.ts writes the WAV that the library renders (232.2097ms)
-✔ examples/render-wav.ts refuses an invalid preset with the validator's message (119.0251ms)
-✔ examples/variations.ts prints the same eight seeded presets every run (323.478ms)
-✔ the example presets are valid and clean: no clipping, no DC, silent ends, level on target (55.7988ms)
-✔ serves the app with strict headers (39.9235ms)
-✔ only GET and HEAD (4.7016ms)
-✔ a foreign Host header is refused (DNS rebinding) (2.6022ms)
-✔ no path reaches a file outside the folder (5.7068ms)
-✔ resolveRequest maps paths inside the root only (0.8784ms)
-✔ serve refuses a folder without index.html and a busy port (1.9162ms)
-✔ web tool: every text colour reaches 4.5:1 on every surface (1.3635ms)
-✔ web tool: the dimmest cream is never used for text except on disabled buttons (0.3807ms)
-✔ Godot demo: text colours reach 4.5:1 on its panels; the dimmest cream draws no text (0.8955ms)
-✔ rendering twice gives identical samples (691.7325ms)
-✔ bundled presets render to the pinned digests at 44.1 and 48 kHz (462.9519ms)
-✔ generators: same seed, same preset; every result is valid and renders cleanly (215.7401ms)
-✔ mutations: same seed, same result; always valid; they change the preset (46.0191ms)
-✔ constants are the correctly rounded doubles (0.8226ms)
-✔ sin2pi and cos2pi stay within 1e-13 of Math.sin over many cycles (15.0468ms)
-✔ tanPi has relative error below 1e-12 on [0, 0.49] (3.3605ms)
-✔ exp2 is exact on integers, clamps to [-64, 64] and has relative error below 2e-14 (10.734ms)
-✔ log2 is exact on powers of two, refuses non-positive input and has absolute error below 1e-14 (8.7539ms)
-✔ decibel conversions round-trip (0.2259ms)
-✔ secondsToSamples rounds half up (0.1284ms)
-✔ snap rounds to the 1/10000 grid (0.1277ms)
-✔ smoothstep, curve and softClip have the documented shape (0.7443ms)
-✔ the render path uses no platform math, no Math.random and no exponent operator (3.0991ms)
-✔ the core imports neither Node nor DOM APIs (2.6777ms)
-✔ the GDScript runtime uses no engine math or engine random numbers in the render path (3.6958ms)
-✔ generated GDScript schema, Godot test fixtures, the demo's preset copy and the format reference are up to date (49.584ms)
-✔ K-weighting at 48 kHz matches the coefficient table of ITU-R BS.1770-4 (0.8058ms)
-✔ a full-scale 997 Hz sine reads -3.01 LUFS; -20 dB reads -23.01 (55.0434ms)
-✔ silence is -Infinity; the absolute gate drops silent blocks (29.2778ms)
-✔ the relative gate drops passages more than 10 LU below the rest (16.1764ms)
-✔ a sound shorter than one 400 ms block is measured over its whole length (0.5176ms)
-✔ the bundled presets are valid, uniquely named and evenly spread over the categories (18.2996ms)
-✔ missing fields take their defaults (0.8773ms)
-✔ numbers are snapped to the 1/10000 grid on load (0.1899ms)
-✔ invalid presets are refused with a message naming the field (1.7446ms)
-✔ all errors are reported at once (0.185ms)
-✔ a name of 64 code points is fine even with characters outside the BMP (0.1717ms)
-✔ __proto__ and constructor keys are refused and never touch Object.prototype (0.3573ms)
-✔ text input: size limit, bad JSON and Infinity (0.2682ms)
-✔ safeText escapes control and bidi characters (0.3317ms)
-✔ canonical JSON is stable and saving round-trips (24.7953ms)
-✔ hash32 matches the BigInt reference (2.7308ms)
-✔ xoshiro128** streams match the BigInt reference (9.7301ms)
-✔ next() is uniform on [0, 1) (chi-square over 16 buckets) (9.4366ms)
-✔ int, chance and pick stay in range; streams differ (4.3594ms)
-✔ every preset is clean at 44100 Hz (497.4225ms)
-✔ every preset is clean at 48000 Hz (296.8422ms)
-✔ generated ambience loops keep an even level across the seam (245.3318ms)
-✔ sine, triangle, saw and square play at the requested pitch (95.5604ms)
-✔ square duty sets the share of each cycle spent high (9.6044ms)
-✔ band-limited saw and square alias far less than naive ones (12.9704ms)
-✔ noise colours have the expected slope (74.7512ms)
-✔ metal noise is periodic and differs from white noise (4.45ms)
-✔ noise depends on the preset seed and nothing else (7.1ms)
-✔ ADSR stages follow attack, decay, sustain, hold and release times (1.5739ms)
-✔ envelope curves bend the attack (6.5313ms)
-✔ zero-length envelope stages give a short, finite, click-free sound (0.5049ms)
-✔ pitch slide, vibrato and arpeggio move the pitch (10.0224ms)
-✔ low-pass, high-pass and band-pass filters pass and stop the right bands (47.3419ms)
-✔ filters stay finite at full resonance with extreme sweeps (284.511ms)
-✔ effects: distortion adds harmonics, the crusher quantises, the delay repeats (16.7949ms)
-✔ toInt16 rounds half up and clamps (0.7981ms)
-✔ 16-bit header bytes are exact at 44.1 kHz and 48 kHz (0.3146ms)
-✔ the smpl chunk stores one forward loop with an inclusive end (1.2007ms)
-✔ encode then decode returns the 16-bit values (5.2792ms)
-✔ an independent decoder (wavefile) reads our files, and we read its files (2.5624ms)
-✔ hostile and broken files are refused with WavError (0.5078ms)
-✔ float files with NaN or infinite samples are refused (0.4645ms)
-✔ random corruption never throws anything but WavError (36.2203ms)
+✔ help, version and usage errors (2669.1681ms)
+✔ batch from the preset folder: one WAV per preset, manifest with seeds and hashes, exact samples (1089.4048ms)
+✔ batches are byte-identical when repeated (1134.7207ms)
+✔ existing files are never overwritten without --force (645.8016ms)
+✔ seeded random batches write their presets; re-rendering those presets gives the same WAVs (488.5458ms)
+✔ seeded mutations of one preset (161.8556ms)
+✔ invalid presets in a folder are reported, the valid ones still render, exit code 1 (268.7517ms)
+✔ preset names cannot steer files out of the output folder (197.2405ms)
+✔ measure prints loudness and peak; --json is machine-readable (280.8696ms)
+✔ output to a path that is a file is refused (136.3296ms)
+✔ folders are read 8 levels deep and no deeper; oversized preset files are refused unread (175.7619ms)
+✔ examples/render-wav.ts writes the WAV that the library renders (191.2837ms)
+✔ examples/render-wav.ts refuses an invalid preset with the validator's message (121.3951ms)
+✔ examples/variations.ts prints the same eight seeded presets every run (306.3784ms)
+✔ the example presets are valid and clean: no clipping, no DC, silent ends, level on target (51.1669ms)
+✔ serves the app with strict headers (25.6316ms)
+✔ only GET and HEAD (3.5215ms)
+✔ a foreign Host header is refused (DNS rebinding) (2.9832ms)
+✔ no path reaches a file outside the folder (7.6257ms)
+✔ resolveRequest maps paths inside the root only (0.5684ms)
+✔ serve refuses a folder without index.html and a busy port (1.8414ms)
+✔ web tool: every text colour reaches 4.5:1 on every surface (1.4413ms)
+✔ web tool: the dimmest cream is never used for text except on disabled buttons (3.9622ms)
+✔ Godot demo: text colours reach 4.5:1 on its panels; the dimmest cream draws no text (1.0938ms)
+✔ rendering twice gives identical samples (659.4323ms)
+✔ bundled presets render to the pinned digests at 44.1 and 48 kHz (639.6671ms)
+✔ generators: same seed, same preset; every result is valid and renders cleanly (225.0427ms)
+✔ mutations: same seed, same result; always valid; they change the preset (54.306ms)
+✔ constants are the correctly rounded doubles (0.8421ms)
+✔ sin2pi and cos2pi stay within 1e-13 of Math.sin over many cycles (14.6124ms)
+✔ tanPi has relative error below 1e-12 on [0, 0.49] (3.9192ms)
+✔ exp2 is exact on integers, clamps to [-64, 64] and has relative error below 2e-14 (9.0822ms)
+✔ log2 is exact on powers of two, refuses non-positive input and has absolute error below 1e-14 (8.5478ms)
+✔ decibel conversions round-trip (0.2187ms)
+✔ secondsToSamples rounds half up (0.1399ms)
+✔ snap rounds to the 1/10000 grid (0.1281ms)
+✔ smoothstep, curve and softClip have the documented shape (0.9138ms)
+✔ the render path uses no platform math, no Math.random and no exponent operator (3.0809ms)
+✔ the core imports neither Node nor DOM APIs (2.9082ms)
+✔ the GDScript runtime uses no engine math or engine random numbers in the render path (4.2543ms)
+✔ generated GDScript schema, Godot test fixtures, the demo's preset copy and the format reference are up to date (58.4107ms)
+✔ K-weighting at 48 kHz matches the coefficient table of ITU-R BS.1770-4 (0.8578ms)
+✔ a full-scale 997 Hz sine reads -3.01 LUFS; -20 dB reads -23.01 (52.529ms)
+✔ silence is -Infinity; the absolute gate drops silent blocks (22.659ms)
+✔ the relative gate drops passages more than 10 LU below the rest (12.9383ms)
+✔ a sound shorter than one 400 ms block is measured over its whole length (0.686ms)
+✔ the bundled presets are valid, uniquely named and evenly spread over the categories (20.2474ms)
+✔ missing fields take their defaults (0.8522ms)
+✔ numbers are snapped to the 1/10000 grid on load (0.1814ms)
+✔ invalid presets are refused with a message naming the field (1.9099ms)
+✔ all errors are reported at once (0.1741ms)
+✔ a name of 64 code points is fine even with characters outside the BMP (0.1558ms)
+✔ __proto__ and constructor keys are refused and never touch Object.prototype (0.2013ms)
+✔ text input: size limit, bad JSON and Infinity (0.288ms)
+✔ safeText escapes control and bidi characters (0.189ms)
+✔ canonical JSON is stable and saving round-trips (26.0056ms)
+✔ hash32 matches the BigInt reference (3.6814ms)
+✔ xoshiro128** streams match the BigInt reference (11.896ms)
+✔ next() is uniform on [0, 1) (chi-square over 16 buckets) (8.6894ms)
+✔ int, chance and pick stay in range; streams differ (3.8933ms)
+✔ every preset is clean at 44100 Hz (476.0354ms)
+✔ every preset is clean at 48000 Hz (353.2626ms)
+✔ generated ambience loops keep an even level across the seam (320.2434ms)
+✔ sine, triangle, saw and square play at the requested pitch (89.9083ms)
+✔ square duty sets the share of each cycle spent high (8.6454ms)
+✔ band-limited saw and square alias far less than naive ones (10.522ms)
+✔ noise colours have the expected slope (60.581ms)
+✔ metal noise is periodic and differs from white noise (3.1775ms)
+✔ noise depends on the preset seed and nothing else (7.2036ms)
+✔ ADSR stages follow attack, decay, sustain, hold and release times (1.0854ms)
+✔ envelope curves bend the attack (6.6418ms)
+✔ zero-length envelope stages give a short, finite, click-free sound (0.4787ms)
+✔ pitch slide, vibrato and arpeggio move the pitch (8.8696ms)
+✔ low-pass, high-pass and band-pass filters pass and stop the right bands (39.1621ms)
+✔ filters stay finite at full resonance with extreme sweeps (240.2793ms)
+✔ effects: distortion adds harmonics, the crusher quantises, the delay repeats (13.9393ms)
+✔ toInt16 rounds half up and clamps (0.8401ms)
+✔ 16-bit header bytes are exact at 44.1 kHz and 48 kHz (0.439ms)
+✔ the smpl chunk stores one forward loop with an inclusive end (1.3893ms)
+✔ encode then decode returns the 16-bit values (4.5444ms)
+✔ an independent decoder (wavefile) reads our files, and we read its files (2.709ms)
+✔ hostile and broken files are refused with WavError (0.5881ms)
+✔ float files with NaN or infinite samples are refused (0.4285ms)
+✔ random corruption never throws anything but WavError (34.9434ms)
 ℹ tests 84
 ℹ suites 0
 ℹ pass 84
@@ -104,22 +104,22 @@ node: v24.21.0, win32 10.0.26300 x64
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 6961.6899
+ℹ duration_ms 7456.8181
 
 ======== browser test: npm run test:ui
 
 > ronin-audio@0.1.0 test:ui
 > node --test --test-reporter=spec "tests/e2e/**/*.test.ts"
 
-✔ loads with the first laser preset and measures it (627.0621ms)
-✔ a parameter changed with the keyboard re-renders the sound (372.3079ms)
-✔ play starts and stops (91.864ms)
-✔ the exported WAV is the Node render of the same preset, bit for bit, at 48 and 44.1 kHz (358.8705ms)
-✔ randomise with a seed gives the CLI generator's preset (351.5837ms)
-✔ opening a preset file loads it; a hostile file is refused and shown as plain text (55.3024ms)
-✔ a preset file dropped on the window is opened (58.0508ms)
-✔ a damaged or hostile saved session is ignored and the tool starts clean (336.0945ms)
-✔ no console errors and no Content-Security-Policy violations (2.5043ms)
+✔ loads with the first laser preset and measures it (832.749ms)
+✔ a parameter changed with the keyboard re-renders the sound (505.7051ms)
+✔ play starts and stops (138.0822ms)
+✔ the exported WAV is the Node render of the same preset, bit for bit, at 48 and 44.1 kHz (510.457ms)
+✔ randomise with a seed gives the CLI generator's preset (503.3976ms)
+✔ opening a preset file loads it; a hostile file is refused and shown as plain text (151.1916ms)
+✔ a preset file dropped on the window is opened (162.3743ms)
+✔ a damaged or hostile saved session is ignored and the tool starts clean (371.3123ms)
+✔ no console errors and no Content-Security-Policy violations (1.9753ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -127,7 +127,7 @@ node: v24.21.0, win32 10.0.26300 x64
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2736.9702
+ℹ duration_ms 3761.3396
 
 ======== GDScript tests: npm run test:godot
 
@@ -199,63 +199,63 @@ Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
 
 [demo] loaded 56 presets from res://demo/presets (0 invalid)
 PASS the demo fills the 1600 x 900 window (size (1600.0, 900.0))
-[demo] rendered laser/charge-shot: 25578 samples in 19.2 ms
-[demo] rendered laser/coil-snap: 11510 samples in 9.3 ms
-[demo] rendered laser/heavy-blaster: 17728 samples in 20.1 ms
-[demo] rendered laser/ion-needle: 7541 samples in 4.9 ms
-[demo] rendered laser/phaser-sweep: 34927 samples in 21.4 ms
-[demo] rendered laser/pulse-rifle-burst: 13274 samples in 8.9 ms
+[demo] rendered laser/charge-shot: 25578 samples in 20.3 ms
+[demo] rendered laser/coil-snap: 11510 samples in 10.2 ms
+[demo] rendered laser/heavy-blaster: 17728 samples in 23.9 ms
+[demo] rendered laser/ion-needle: 7541 samples in 5.3 ms
+[demo] rendered laser/phaser-sweep: 34927 samples in 22.9 ms
+[demo] rendered laser/pulse-rifle-burst: 13274 samples in 9.1 ms
 [demo] rendered laser/retro-zap: 8864 samples in 6.9 ms
-[demo] rendered hit/body-blow: 7960 samples in 10.6 ms
-[demo] rendered hit/crunch-hit: 5755 samples in 7.3 ms
-[demo] rendered hit/punch-thud: 6637 samples in 7.9 ms
-[demo] rendered hit/shield-block: 11047 samples in 9.1 ms
-[demo] rendered hit/slap: 3550 samples in 5.1 ms
-[demo] rendered hit/sword-clang: 25159 samples in 28.6 ms
-[demo] rendered hit/wood-knock: 3109 samples in 4.0 ms
-[demo] rendered jump/double-jump: 11554 samples in 7.9 ms
-[demo] rendered jump/heavy-leap: 16052 samples in 18.0 ms
-[demo] rendered jump/moon-float: 51597 samples in 27.6 ms
-[demo] rendered jump/pogo-coil: 8864 samples in 7.4 ms
-[demo] rendered jump/soft-bounce: 11157 samples in 6.6 ms
-[demo] rendered jump/spring-hop: 11995 samples in 8.1 ms
-[demo] rendered jump/wall-kick: 7100 samples in 6.4 ms
-[demo] rendered pickup/ammo-clip: 6439 samples in 6.2 ms
-[demo] rendered pickup/coin-bright: 13274 samples in 9.5 ms
-[demo] rendered pickup/gem-chime: 36647 samples in 35.2 ms
-[demo] rendered pickup/heart-refill: 20374 samples in 12.6 ms
-[demo] rendered pickup/key-get: 20771 samples in 21.6 ms
-[demo] rendered pickup/power-up-rise: 19051 samples in 12.5 ms
-[demo] rendered pickup/xp-orb: 38808 samples in 25.0 ms
-[demo] rendered explosion/8-bit-blast: 46327 samples in 37.1 ms
-[demo] rendered explosion/barrel-burst: 61828 samples in 82.3 ms
-[demo] rendered explosion/debris-rumble: 134505 samples in 260.0 ms
-[demo] rendered explosion/distant-boom: 156996 samples in 198.5 ms
-[demo] rendered explosion/fireball-whoosh: 63945 samples in 88.3 ms
-[demo] rendered explosion/grenade-crack: 37507 samples in 46.9 ms
-[demo] rendered explosion/mine-thump: 42116 samples in 65.4 ms
-[demo] rendered ui/cancel: 5976 samples in 4.6 ms
-[demo] rendered ui/confirm: 4873 samples in 3.7 ms
-[demo] rendered ui/error-buzz: 9349 samples in 11.7 ms
+[demo] rendered hit/body-blow: 7960 samples in 10.4 ms
+[demo] rendered hit/crunch-hit: 5755 samples in 7.4 ms
+[demo] rendered hit/punch-thud: 6637 samples in 7.6 ms
+[demo] rendered hit/shield-block: 11047 samples in 9.8 ms
+[demo] rendered hit/slap: 3550 samples in 5.2 ms
+[demo] rendered hit/sword-clang: 25159 samples in 29.4 ms
+[demo] rendered hit/wood-knock: 3109 samples in 4.1 ms
+[demo] rendered jump/double-jump: 11554 samples in 8.0 ms
+[demo] rendered jump/heavy-leap: 16052 samples in 19.2 ms
+[demo] rendered jump/moon-float: 51597 samples in 34.3 ms
+[demo] rendered jump/pogo-coil: 8864 samples in 8.2 ms
+[demo] rendered jump/soft-bounce: 11157 samples in 7.7 ms
+[demo] rendered jump/spring-hop: 11995 samples in 9.7 ms
+[demo] rendered jump/wall-kick: 7100 samples in 7.8 ms
+[demo] rendered pickup/ammo-clip: 6439 samples in 6.0 ms
+[demo] rendered pickup/coin-bright: 13274 samples in 11.3 ms
+[demo] rendered pickup/gem-chime: 36647 samples in 42.4 ms
+[demo] rendered pickup/heart-refill: 20374 samples in 14.6 ms
+[demo] rendered pickup/key-get: 20771 samples in 24.9 ms
+[demo] rendered pickup/power-up-rise: 19051 samples in 12.9 ms
+[demo] rendered pickup/xp-orb: 38808 samples in 29.3 ms
+[demo] rendered explosion/8-bit-blast: 46327 samples in 49.2 ms
+[demo] rendered explosion/barrel-burst: 61828 samples in 120.6 ms
+[demo] rendered explosion/debris-rumble: 134505 samples in 298.1 ms
+[demo] rendered explosion/distant-boom: 156996 samples in 199.6 ms
+[demo] rendered explosion/fireball-whoosh: 63945 samples in 96.7 ms
+[demo] rendered explosion/grenade-crack: 37507 samples in 56.3 ms
+[demo] rendered explosion/mine-thump: 42116 samples in 71.9 ms
+[demo] rendered ui/cancel: 5976 samples in 4.8 ms
+[demo] rendered ui/confirm: 4873 samples in 3.6 ms
+[demo] rendered ui/error-buzz: 9349 samples in 12.8 ms
 [demo] rendered ui/hover: 2117 samples in 2.2 ms
-[demo] rendered ui/menu-open: 6262 samples in 8.5 ms
-[demo] rendered ui/tick: 992 samples in 0.9 ms
-[demo] rendered ui/toggle-on: 2227 samples in 1.4 ms
-[demo] rendered footstep/grass-step: 5116 samples in 8.2 ms
+[demo] rendered ui/menu-open: 6262 samples in 10.1 ms
+[demo] rendered ui/tick: 992 samples in 1.1 ms
+[demo] rendered ui/toggle-on: 2227 samples in 1.5 ms
+[demo] rendered footstep/grass-step: 5116 samples in 9.1 ms
 [demo] rendered footstep/gravel-crunch: 7673 samples in 8.0 ms
-[demo] rendered footstep/metal-grate: 8864 samples in 8.2 ms
-[demo] rendered footstep/puddle-splash: 11113 samples in 17.3 ms
-[demo] rendered footstep/snow-step: 9041 samples in 12.3 ms
-[demo] rendered footstep/stone-step: 3175 samples in 4.5 ms
-[demo] rendered footstep/wood-floor: 3616 samples in 5.5 ms
-[demo] rendered ambience/cave-air: 185330 samples in 317.8 ms
-[demo] rendered ambience/electric-field: 150050 samples in 305.5 ms
-[demo] rendered ambience/engine-room-hum: 154460 samples in 317.8 ms
-[demo] rendered ambience/ocean-swell: 220610 samples in 475.8 ms
-[demo] rendered ambience/rain-on-glass: 172100 samples in 473.1 ms
-[demo] rendered ambience/space-station: 189740 samples in 531.7 ms
-[demo] rendered ambience/wind-hollow: 189740 samples in 509.7 ms
-[demo] all 56 presets rendered: 53.1 s of audio in 4.17 s of GDScript time on one thread (12.7x real time)
+[demo] rendered footstep/metal-grate: 8864 samples in 9.4 ms
+[demo] rendered footstep/puddle-splash: 11113 samples in 17.8 ms
+[demo] rendered footstep/snow-step: 9041 samples in 13.5 ms
+[demo] rendered footstep/stone-step: 3175 samples in 5.2 ms
+[demo] rendered footstep/wood-floor: 3616 samples in 9.2 ms
+[demo] rendered ambience/cave-air: 185330 samples in 342.3 ms
+[demo] rendered ambience/electric-field: 150050 samples in 320.2 ms
+[demo] rendered ambience/engine-room-hum: 154460 samples in 339.5 ms
+[demo] rendered ambience/ocean-swell: 220610 samples in 660.8 ms
+[demo] rendered ambience/rain-on-glass: 172100 samples in 512.3 ms
+[demo] rendered ambience/space-station: 189740 samples in 598.1 ms
+[demo] rendered ambience/wind-hollow: 189740 samples in 594.8 ms
+[demo] all 56 presets rendered: 53.1 s of audio in 4.78 s of GDScript time on one thread (11.1x real time)
 PASS 56 presets loaded (got 56)
 PASS no invalid preset files
 PASS every preset rendered on the background thread (56 of 56)
@@ -280,135 +280,135 @@ PASS a click on pad 4 plays the first laser preset, Charge Shot
 > ronin-audio@0.1.0 parity
 > node scripts/parity.ts
 
-rate 44100: Godot rendered 56 presets (5.0 s wall time including start-up)
-rate 48000: Godot rendered 56 presets (5.7 s wall time including start-up)
+rate 44100: Godot rendered 56 presets (6.0 s wall time including start-up)
+rate 48000: Godot rendered 56 presets (6.2 s wall time including start-up)
 
 preset                            rate   samples  float64    pcm16    loop  TS ms   GDScript ms
-ambience/cave-air.json            44100  185330   identical  same     ok    39.35   314.0
-ambience/electric-field.json      44100  150050   identical  same     ok    34.43   304.8
-ambience/engine-room-hum.json     44100  154460   identical  same     ok    30.58   388.2
-ambience/ocean-swell.json         44100  220610   identical  same     ok    52.15   474.5
-ambience/rain-on-glass.json       44100  172100   identical  same     ok    38.39   331.9
-ambience/space-station.json       44100  189740   identical  same     ok    40.88   396.3
-ambience/wind-hollow.json         44100  189740   identical  same     ok    44.06   407.7
-explosion/8-bit-blast.json        44100  46327    identical  same     ok    7.34    39.5
-explosion/barrel-burst.json       44100  61828    identical  same     ok    8.55    104.7
-explosion/debris-rumble.json      44100  134505   identical  same     ok    29.81   346.3
-explosion/distant-boom.json       44100  156996   identical  same     ok    16.90   248.3
-explosion/fireball-whoosh.json    44100  63945    identical  same     ok    5.05    119.1
-explosion/grenade-crack.json      44100  37507    identical  same     ok    3.09    69.5
-explosion/mine-thump.json         44100  42116    identical  same     ok    2.50    86.1
-footstep/grass-step.json          44100  5116     identical  same     ok    0.55    9.9
-footstep/gravel-crunch.json       44100  7673     identical  same     ok    0.76    10.3
-footstep/metal-grate.json         44100  8864     identical  same     ok    0.71    12.0
-footstep/puddle-splash.json       44100  11113    identical  same     ok    1.03    21.0
-footstep/snow-step.json           44100  9041     identical  same     ok    0.68    15.1
-footstep/stone-step.json          44100  3175     identical  same     ok    0.19    5.1
-footstep/wood-floor.json          44100  3616     identical  same     ok    0.45    8.2
-hit/body-blow.json                44100  7960     identical  same     ok    0.72    16.9
-hit/crunch-hit.json               44100  5755     identical  same     ok    1.31    11.8
-hit/punch-thud.json               44100  6637     identical  same     ok    0.61    11.1
-hit/shield-block.json             44100  11047    identical  same     ok    0.96    10.6
-hit/slap.json                     44100  3550     identical  same     ok    0.52    7.9
-hit/sword-clang.json              44100  25159    identical  same     ok    2.17    33.2
-hit/wood-knock.json               44100  3109     identical  same     ok    0.42    6.3
-jump/double-jump.json             44100  11554    identical  same     ok    0.71    10.1
-jump/heavy-leap.json              44100  16052    identical  same     ok    1.48    24.0
-jump/moon-float.json              44100  51597    identical  same     ok    1.74    38.0
-jump/pogo-coil.json               44100  8864     identical  same     ok    0.89    8.9
-jump/soft-bounce.json             44100  11157    identical  same     ok    0.45    10.2
-jump/spring-hop.json              44100  11995    identical  same     ok    0.60    9.7
-jump/wall-kick.json               44100  7100     identical  same     ok    0.51    6.7
-laser/charge-shot.json            44100  25578    identical  same     ok    5.40    26.0
-laser/coil-snap.json              44100  11510    identical  same     ok    1.19    13.8
-laser/heavy-blaster.json          44100  17728    identical  same     ok    2.85    26.3
-laser/ion-needle.json             44100  7541     identical  same     ok    0.53    6.7
-laser/phaser-sweep.json           44100  34927    identical  same     ok    1.68    29.5
-laser/pulse-rifle-burst.json      44100  13274    identical  same     ok    1.03    13.2
-laser/retro-zap.json              44100  8864     identical  same     ok    0.65    10.5
-pickup/ammo-clip.json             44100  6439     identical  same     ok    0.67    6.5
-pickup/coin-bright.json           44100  13274    identical  same     ok    1.10    12.4
-pickup/gem-chime.json             44100  36647    identical  same     ok    2.15    47.2
-pickup/heart-refill.json          44100  20374    identical  same     ok    0.99    14.7
-pickup/key-get.json               44100  20771    identical  same     ok    3.02    31.3
-pickup/power-up-rise.json         44100  19051    identical  same     ok    1.71    19.0
-pickup/xp-orb.json                44100  38808    identical  same     ok    1.81    37.7
-ui/cancel.json                    44100  5976     identical  same     ok    0.31    7.1
-ui/confirm.json                   44100  4873     identical  same     ok    0.31    5.0
-ui/error-buzz.json                44100  9349     identical  same     ok    0.38    17.8
-ui/hover.json                     44100  2117     identical  same     ok    0.09    2.3
-ui/menu-open.json                 44100  6262     identical  same     ok    0.46    11.2
-ui/tick.json                      44100  992      identical  same     ok    0.05    1.2
-ui/toggle-on.json                 44100  2227     identical  same     ok    0.07    2.0
-ambience/cave-air.json            48000  201720   identical  same     ok    21.66   368.4
-ambience/electric-field.json      48000  163320   identical  same     ok    23.02   348.4
-ambience/engine-room-hum.json     48000  168120   identical  same     ok    21.66   393.0
-ambience/ocean-swell.json         48000  240120   identical  same     ok    32.84   523.9
-ambience/rain-on-glass.json       48000  187320   identical  same     ok    23.18   365.3
-ambience/space-station.json       48000  206520   identical  same     ok    28.50   434.9
-ambience/wind-hollow.json         48000  206520   identical  same     ok    28.61   448.7
-explosion/8-bit-blast.json        48000  50424    identical  same     ok    3.21    60.2
-explosion/barrel-burst.json       48000  67296    identical  same     ok    5.76    125.1
-explosion/debris-rumble.json      48000  146400   identical  same     ok    18.71   397.4
-explosion/distant-boom.json       48000  170880   identical  same     ok    9.97    294.3
-explosion/fireball-whoosh.json    48000  69600    identical  same     ok    7.13    125.2
-explosion/grenade-crack.json      48000  40824    identical  same     ok    11.64   59.8
-explosion/mine-thump.json         48000  45840    identical  same     ok    4.55    89.5
-footstep/grass-step.json          48000  5568     identical  same     ok    0.81    10.6
-footstep/gravel-crunch.json       48000  8352     identical  same     ok    0.73    12.3
-footstep/metal-grate.json         48000  9648     identical  same     ok    0.48    13.8
-footstep/puddle-splash.json       48000  12096    identical  same     ok    2.03    25.6
-footstep/snow-step.json           48000  9840     identical  same     ok    0.61    16.2
-footstep/stone-step.json          48000  3456     identical  same     ok    0.34    6.4
-footstep/wood-floor.json          48000  3936     identical  same     ok    0.33    9.3
-hit/body-blow.json                48000  8664     identical  same     ok    0.83    15.1
-hit/crunch-hit.json               48000  6264     identical  same     ok    0.93    10.4
-hit/punch-thud.json               48000  7224     identical  same     ok    0.63    9.8
-hit/shield-block.json             48000  12024    identical  same     ok    1.07    13.8
-hit/slap.json                     48000  3864     identical  same     ok    0.56    6.2
-hit/sword-clang.json              48000  27384    identical  same     ok    2.01    35.6
-hit/wood-knock.json               48000  3384     identical  same     ok    0.26    7.2
-jump/double-jump.json             48000  12576    identical  same     ok    0.53    12.2
-jump/heavy-leap.json              48000  17472    identical  same     ok    1.21    27.4
-jump/moon-float.json              48000  56160    identical  same     ok    1.84    42.4
-jump/pogo-coil.json               48000  9648     identical  same     ok    0.56    12.1
-jump/soft-bounce.json             48000  12144    identical  same     ok    0.47    11.1
-jump/spring-hop.json              48000  13056    identical  same     ok    0.82    14.2
-jump/wall-kick.json               48000  7728     identical  same     ok    0.37    8.5
-laser/charge-shot.json            48000  27840    identical  same     ok    1.31    25.5
-laser/coil-snap.json              48000  12528    identical  same     ok    0.57    12.0
-laser/heavy-blaster.json          48000  19296    identical  same     ok    1.62    31.2
-laser/ion-needle.json             48000  8208     identical  same     ok    0.71    5.7
-laser/phaser-sweep.json           48000  38016    identical  same     ok    1.46    30.4
-laser/pulse-rifle-burst.json      48000  14448    identical  same     ok    0.53    13.0
-laser/retro-zap.json              48000  9648     identical  same     ok    0.36    10.6
-pickup/ammo-clip.json             48000  7008     identical  same     ok    0.59    8.1
-pickup/coin-bright.json           48000  14448    identical  same     ok    0.57    13.2
-pickup/gem-chime.json             48000  39888    identical  same     ok    2.17    53.9
-pickup/heart-refill.json          48000  22176    identical  same     ok    0.86    20.3
-pickup/key-get.json               48000  22608    identical  same     ok    1.40    35.3
-pickup/power-up-rise.json         48000  20736    identical  same     ok    0.76    21.3
-pickup/xp-orb.json                48000  42240    identical  same     ok    0.91    40.2
-ui/cancel.json                    48000  6504     identical  same     ok    0.23    6.9
-ui/confirm.json                   48000  5304     identical  same     ok    0.13    5.4
-ui/error-buzz.json                48000  10176    identical  same     ok    0.51    17.5
-ui/hover.json                     48000  2304     identical  same     ok    0.11    3.2
-ui/menu-open.json                 48000  6816     identical  same     ok    0.35    14.5
-ui/tick.json                      48000  1080     identical  same     ok    0.05    1.6
-ui/toggle-on.json                 48000  2424     identical  same     ok    0.06    2.5
+ambience/cave-air.json            44100  185330   identical  same     ok    52.29   399.4
+ambience/electric-field.json      44100  150050   identical  same     ok    39.54   406.1
+ambience/engine-room-hum.json     44100  154460   identical  same     ok    45.41   370.6
+ambience/ocean-swell.json         44100  220610   identical  same     ok    57.53   507.3
+ambience/rain-on-glass.json       44100  172100   identical  same     ok    47.21   405.5
+ambience/space-station.json       44100  189740   identical  same     ok    48.33   477.3
+ambience/wind-hollow.json         44100  189740   identical  same     ok    53.39   516.6
+explosion/8-bit-blast.json        44100  46327    identical  same     ok    9.97    53.6
+explosion/barrel-burst.json       44100  61828    identical  same     ok    11.01   124.1
+explosion/debris-rumble.json      44100  134505   identical  same     ok    30.44   370.3
+explosion/distant-boom.json       44100  156996   identical  same     ok    23.51   265.2
+explosion/fireball-whoosh.json    44100  63945    identical  same     ok    6.01    134.8
+explosion/grenade-crack.json      44100  37507    identical  same     ok    4.40    69.3
+explosion/mine-thump.json         44100  42116    identical  same     ok    4.93    89.2
+footstep/grass-step.json          44100  5116     identical  same     ok    0.62    11.8
+footstep/gravel-crunch.json       44100  7673     identical  same     ok    0.77    11.2
+footstep/metal-grate.json         44100  8864     identical  same     ok    0.96    10.8
+footstep/puddle-splash.json       44100  11113    identical  same     ok    1.00    25.5
+footstep/snow-step.json           44100  9041     identical  same     ok    1.21    17.9
+footstep/stone-step.json          44100  3175     identical  same     ok    0.24    7.0
+footstep/wood-floor.json          44100  3616     identical  same     ok    0.50    9.3
+hit/body-blow.json                44100  7960     identical  same     ok    0.91    15.9
+hit/crunch-hit.json               44100  5755     identical  same     ok    2.29    11.0
+hit/punch-thud.json               44100  6637     identical  same     ok    1.15    11.8
+hit/shield-block.json             44100  11047    identical  same     ok    0.98    14.0
+hit/slap.json                     44100  3550     identical  same     ok    0.69    7.7
+hit/sword-clang.json              44100  25159    identical  same     ok    3.74    43.9
+hit/wood-knock.json               44100  3109     identical  same     ok    0.55    6.2
+jump/double-jump.json             44100  11554    identical  same     ok    1.46    11.4
+jump/heavy-leap.json              44100  16052    identical  same     ok    2.89    25.2
+jump/moon-float.json              44100  51597    identical  same     ok    2.52    43.4
+jump/pogo-coil.json               44100  8864     identical  same     ok    0.50    14.0
+jump/soft-bounce.json             44100  11157    identical  same     ok    0.45    9.9
+jump/spring-hop.json              44100  11995    identical  same     ok    0.42    11.9
+jump/wall-kick.json               44100  7100     identical  same     ok    0.30    9.2
+laser/charge-shot.json            44100  25578    identical  same     ok    4.10    29.4
+laser/coil-snap.json              44100  11510    identical  same     ok    1.04    13.6
+laser/heavy-blaster.json          44100  17728    identical  same     ok    2.46    32.8
+laser/ion-needle.json             44100  7541     identical  same     ok    0.44    7.3
+laser/phaser-sweep.json           44100  34927    identical  same     ok    1.79    32.3
+laser/pulse-rifle-burst.json      44100  13274    identical  same     ok    1.86    13.5
+laser/retro-zap.json              44100  8864     identical  same     ok    0.74    10.6
+pickup/ammo-clip.json             44100  6439     identical  same     ok    0.52    8.4
+pickup/coin-bright.json           44100  13274    identical  same     ok    0.92    14.6
+pickup/gem-chime.json             44100  36647    identical  same     ok    4.14    53.2
+pickup/heart-refill.json          44100  20374    identical  same     ok    1.79    18.0
+pickup/key-get.json               44100  20771    identical  same     ok    3.13    33.3
+pickup/power-up-rise.json         44100  19051    identical  same     ok    1.18    22.1
+pickup/xp-orb.json                44100  38808    identical  same     ok    1.60    39.4
+ui/cancel.json                    44100  5976     identical  same     ok    0.31    7.0
+ui/confirm.json                   44100  4873     identical  same     ok    0.23    5.2
+ui/error-buzz.json                44100  9349     identical  same     ok    0.71    17.7
+ui/hover.json                     44100  2117     identical  same     ok    0.14    3.3
+ui/menu-open.json                 44100  6262     identical  same     ok    0.76    13.6
+ui/tick.json                      44100  992      identical  same     ok    0.07    1.4
+ui/toggle-on.json                 44100  2227     identical  same     ok    0.11    2.5
+ambience/cave-air.json            48000  201720   identical  same     ok    22.65   426.9
+ambience/electric-field.json      48000  163320   identical  same     ok    19.77   360.3
+ambience/engine-room-hum.json     48000  168120   identical  same     ok    22.13   368.9
+ambience/ocean-swell.json         48000  240120   identical  same     ok    29.33   490.4
+ambience/rain-on-glass.json       48000  187320   identical  same     ok    23.61   360.1
+ambience/space-station.json       48000  206520   identical  same     ok    28.60   497.7
+ambience/wind-hollow.json         48000  206520   identical  same     ok    27.08   557.8
+explosion/8-bit-blast.json        48000  50424    identical  same     ok    2.88    58.6
+explosion/barrel-burst.json       48000  67296    identical  same     ok    5.40    128.1
+explosion/debris-rumble.json      48000  146400   identical  same     ok    19.34   415.2
+explosion/distant-boom.json       48000  170880   identical  same     ok    15.22   285.5
+explosion/fireball-whoosh.json    48000  69600    identical  same     ok    5.36    145.6
+explosion/grenade-crack.json      48000  40824    identical  same     ok    2.61    75.5
+explosion/mine-thump.json         48000  45840    identical  same     ok    11.04   102.1
+footstep/grass-step.json          48000  5568     identical  same     ok    0.63    12.7
+footstep/gravel-crunch.json       48000  8352     identical  same     ok    0.77    13.3
+footstep/metal-grate.json         48000  9648     identical  same     ok    0.59    12.9
+footstep/puddle-splash.json       48000  12096    identical  same     ok    1.62    26.8
+footstep/snow-step.json           48000  9840     identical  same     ok    1.10    16.1
+footstep/stone-step.json          48000  3456     identical  same     ok    0.19    7.3
+footstep/wood-floor.json          48000  3936     identical  same     ok    0.40    9.2
+hit/body-blow.json                48000  8664     identical  same     ok    0.69    16.9
+hit/crunch-hit.json               48000  6264     identical  same     ok    0.53    10.2
+hit/punch-thud.json               48000  7224     identical  same     ok    0.58    13.0
+hit/shield-block.json             48000  12024    identical  same     ok    1.04    12.8
+hit/slap.json                     48000  3864     identical  same     ok    0.30    8.6
+hit/sword-clang.json              48000  27384    identical  same     ok    2.25    44.3
+hit/wood-knock.json               48000  3384     identical  same     ok    0.37    6.9
+jump/double-jump.json             48000  12576    identical  same     ok    0.45    12.8
+jump/heavy-leap.json              48000  17472    identical  same     ok    1.34    28.4
+jump/moon-float.json              48000  56160    identical  same     ok    1.92    40.6
+jump/pogo-coil.json               48000  9648     identical  same     ok    0.58    12.6
+jump/soft-bounce.json             48000  12144    identical  same     ok    0.55    10.7
+jump/spring-hop.json              48000  13056    identical  same     ok    0.77    13.8
+jump/wall-kick.json               48000  7728     identical  same     ok    0.46    9.0
+laser/charge-shot.json            48000  27840    identical  same     ok    1.15    28.7
+laser/coil-snap.json              48000  12528    identical  same     ok    0.61    16.0
+laser/heavy-blaster.json          48000  19296    identical  same     ok    2.00    31.8
+laser/ion-needle.json             48000  8208     identical  same     ok    0.52    7.7
+laser/phaser-sweep.json           48000  38016    identical  same     ok    1.61    32.0
+laser/pulse-rifle-burst.json      48000  14448    identical  same     ok    0.62    13.5
+laser/retro-zap.json              48000  9648     identical  same     ok    0.22    10.9
+pickup/ammo-clip.json             48000  7008     identical  same     ok    0.47    10.1
+pickup/coin-bright.json           48000  14448    identical  same     ok    0.48    12.9
+pickup/gem-chime.json             48000  39888    identical  same     ok    1.55    54.5
+pickup/heart-refill.json          48000  22176    identical  same     ok    0.70    18.8
+pickup/key-get.json               48000  22608    identical  same     ok    1.59    34.1
+pickup/power-up-rise.json         48000  20736    identical  same     ok    0.70    19.1
+pickup/xp-orb.json                48000  42240    identical  same     ok    1.35    41.0
+ui/cancel.json                    48000  6504     identical  same     ok    0.27    7.6
+ui/confirm.json                   48000  5304     identical  same     ok    0.30    6.3
+ui/error-buzz.json                48000  10176    identical  same     ok    1.14    15.9
+ui/hover.json                     48000  2304     identical  same     ok    0.14    3.9
+ui/menu-open.json                 48000  6816     identical  same     ok    0.80    13.5
+ui/tick.json                      48000  1080     identical  same     ok    0.19    1.1
+ui/toggle-on.json                 48000  2424     identical  same     ok    0.10    2.3
 
 renders compared: 112 (56 presets x 2 rates), 4891058 samples
 float64 samples bit-identical: 112/112; largest difference: 0
 16-bit PCM identical: 112/112; largest difference: 0 LSB
 length, loop points and mix rate correct: 112/112
-render time for 106.2 s of audio: TypeScript 0.67 s (Node v24.21.0), GDScript 9.0 s (4.5.1-stable (official))
+render time for 106.2 s of audio: TypeScript 0.75 s (Node v24.21.0), GDScript 9.9 s (4.5.1-stable (official))
 
 ======== summary
-ok   typecheck            exit 0     1.6 s  
-ok   unit and CLI tests   exit 0     7.3 s  84 passed, 0 failed
-ok   browser test         exit 0     3.1 s  9 passed, 0 failed
-ok   GDScript tests       exit 0    14.6 s  282 passed, 0 failed; 17 passed, 0 failed
-ok   parity               exit 0    12.0 s  float64 identical 112/112, PCM identical 112/112
+ok   typecheck            exit 0     1.7 s  
+ok   unit and CLI tests   exit 0     7.8 s  84 passed, 0 failed
+ok   browser test         exit 0     4.2 s  9 passed, 0 failed
+ok   GDScript tests       exit 0    15.5 s  282 passed, 0 failed; 17 passed, 0 failed
+ok   parity               exit 0    13.7 s  float64 identical 112/112, PCM identical 112/112
 
-finished: 2026-12-25T17:38:31.893Z
+finished: 2026-12-25T17:43:56.387Z
 RESULT: ALL PASSED

@@ -14,8 +14,11 @@
 #   SHA256SUMS.txt                           SHA-256 of the six files above
 #
 # The tarball and the addon zip are reproducible: npm pack fixes every timestamp, and the addon zip
-# takes the date of the last commit that changed the addon. A commit that changes neither the packaged
-# files nor the addon gives byte-identical files. The source zip changes with every commit.
+# takes the date of the last commit that changed the addon. Both zips hold the files exactly as committed
+# (LF line endings) whatever the builder's core.autocrlf: an archive of a subfolder does not see the
+# root .gitattributes, so without "-c core.autocrlf=false" Git for Windows would write CRLF into the
+# addon zip. A commit that changes neither the packaged files nor the addon gives byte-identical
+# files. The source zip changes with every commit.
 #
 # The clone is made in scratch/ (git-ignored) and deleted at the end. Existing files in <out-dir> with
 # the same names are overwritten; nothing else there is touched. Needs git, Node 22.18 or newer, npm.
@@ -46,9 +49,9 @@ cp "$work/ronin-audio-$version.tgz" "$out/"
 
 echo "== git archive"
 addon_date="$(git -C "$work" log -1 --format=%cI "$commit" -- godot/addons/ronin_audio)"
-git -C "$work" archive --format=zip --prefix=addons/ronin_audio/ --mtime="$addon_date" \
+git -C "$work" -c core.autocrlf=false archive --format=zip --prefix=addons/ronin_audio/ --mtime="$addon_date" \
   -o "$out/ronin-audio-godot-addon-$version.zip" "$commit:godot/addons/ronin_audio"
-git -C "$work" archive --format=zip --prefix="ronin-audio-$version/" \
+git -C "$work" -c core.autocrlf=false archive --format=zip --prefix="ronin-audio-$version/" \
   -o "$out/ronin-audio-$version-source.zip" "$commit"
 git -C "$work" show "$commit:LICENSE" > "$out/LICENSE"
 git -C "$work" show "$commit:godot/addons/ronin_audio/LICENSE" > "$out/LICENSE-godot-addon"

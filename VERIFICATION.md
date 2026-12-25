@@ -336,7 +336,8 @@ GDScript checks and 17 demo checks (406); at 07c2c19 (0.3.0) 94, 11, 389 and 17 
 | `bash "$GODOT_ISO" --headless --path . -s res://tests/parse_bench.gd`, three times | exit 0 each; the table above |
 | `bash "$RONIN_ROOT/tools/mem-guard.sh" 3`, then `npm run build` | 19 266 MB available; build exit 0 |
 | `npm run test:all` at 0df5899 | exit 0: typecheck ok; 94, 11, 389 and 17 passed, 0 failed; parity 112/112; validator parity 3 084/3 084 |
-| `npm run test:all` at 07c2c19 (`tests/last-run.txt`) | exit 0, "RESULT: ALL PASSED", the same counts |
+| `npm run test:all` at 07c2c19 | exit 0, "RESULT: ALL PASSED", the same counts |
+| `npm run build`, then `npm run test:all` at 047be9b, the commit that adds this section and changes no code (`tests/last-run.txt`) | build exit 0; test exit 0, "RESULT: ALL PASSED": typecheck ok; 94, 11, 389 and 17 passed, 0 failed; parity 112/112; validator parity 3 084/3 084, 2 079/2 079 |
 | `node dist/cli/main.js serve --port 47346`, then `shot-web` | the capture `wave3-web-length-readout.png`; the server stopped by its process id |
 | `fs.symlinkSync(target, link, "file")` in Node, to test symbolic links to files | EPERM: Windows makes file symbolic links only with administrator rights or Developer Mode; not tested |
 

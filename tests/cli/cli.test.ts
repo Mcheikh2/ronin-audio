@@ -276,3 +276,28 @@ test("a directory link or junction inside an input folder is skipped", () => {
   assert.equal(r.code, 0, r.err);
   assert.deepEqual(readdirSync(out).filter((f) => f.endsWith(".wav")), ["ui-inside.wav"]);
 });
+
+test("a folder of 10000 preset files is read; one more file and the folder is refused before any file is read", () => {
+  const root = join(dir, "ten-thousand");
+  mkdirSync(root, { recursive: true });
+  const text = JSON.stringify({ format: "ronin-audio-preset", version: 1 });
+  for (let i = 0; i < 10000; i++) writeFileSync(join(root, `p${String(i).padStart(5, "0")}.json`), text);
+  const run = (...args: string[]): { code: number | null; out: string; err: string } => {
+    const r = spawnSync(process.execPath, [join(ROOT, "src/cli/main.ts"), ...args], { cwd: dir, encoding: "utf8", timeout: 300000, maxBuffer: 64 * 1024 * 1024 });
+    return { code: r.status, out: r.stdout, err: r.stderr };
+  };
+  const ok = run("validate", root);
+  assert.equal(ok.code, 0, ok.err);
+  assert.match(ok.out, /^10000 valid, 0 invalid\r?$/m);
+  writeFileSync(join(root, "p10000.json"), text);
+  const v = run("validate", root);
+  assert.equal(v.code, 1);
+  assert.match(v.err, /more than 10000 preset files/);
+  assert.doesNotMatch(v.out, /valid/, "no file was read");
+  const out = join(dir, "ten-thousand-out");
+  const b = run("batch", root, "-o", out, "-q");
+  assert.equal(b.code, 1);
+  assert.match(b.err, /more than 10000 preset files/);
+  assert.equal(existsSync(join(out, "manifest.json")), false, "nothing was rendered");
+});
+

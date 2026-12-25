@@ -87,11 +87,17 @@ const UNSAFE_TEXT = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-
  */
 const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
 
-/** Replace control and bidi characters with \u escapes, for echoing untrusted text to a terminal or log. */
+/**
+ * Replace control and bidi characters with \u escapes, for echoing untrusted text to a terminal or log.
+ * Text longer than maxLength characters (code points, as the Godot runtime counts them, so a surrogate
+ * pair is never split) is cut there and marked with "...".
+ */
 export function safeText(text: string, maxLength = 200): string {
   // eslint-disable-next-line no-control-regex
   const escaped = text.replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-  return escaped.length > maxLength ? escaped.slice(0, maxLength) + "..." : escaped;
+  if (escaped.length <= maxLength) return escaped;
+  const chars = Array.from(escaped);
+  return chars.length > maxLength ? chars.slice(0, maxLength).join("") + "..." : escaped;
 }
 
 function describe(value: unknown): string {

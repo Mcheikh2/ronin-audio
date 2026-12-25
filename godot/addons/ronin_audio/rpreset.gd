@@ -7,24 +7,74 @@ extends RefCounted
 
 const Schema = preload("preset_schema.gd")
 const RMath = preload("rmath.gd")
+const RJson = preload("rjson.gd")
 
 const MAX_PRESET_BYTES: int = 65536
 
 
 ## Parse preset JSON text. Returns {"ok": true, "preset": Dictionary} or {"ok": false, "errors": PackedStringArray}.
-## A leading byte order mark is dropped first, as in src/core/preset.ts.
+## A leading byte order mark is dropped first, as in src/core/preset.ts. The text is read by rjson.gd, a
+## strict reader that accepts and refuses what JavaScript's JSON.parse does and reads every number as the
+## same double; Godot's own JSON parser is more lenient (trailing commas, numbers such as 01) and rounds
+## some numbers differently.
 static func parse_text(text: String) -> Dictionary:
 	if text.length() > 0 and text.unicode_at(0) == 0xFEFF:
 		text = text.substr(1)
+	return _parse_json(text)
+
+
+## Decode the bytes of a preset file and parse them, as the TypeScript CLI reads a file (readFileSync as
+## UTF-8, then parsePresetText): every invalid UTF-8 sequence reads as U+FFFD, as the WHATWG decoder of
+## Node and browsers reads it, one byte order mark is dropped, and a NUL byte, which JSON allows only as
+## the escape \u0000, is refused.
+static func parse_bytes(bytes: PackedByteArray) -> Dictionary:
+	var body := bytes
+	if body.size() >= 3 and body[0] == 0xEF and body[1] == 0xBB and body[2] == 0xBF:
+		body = body.slice(3)
+	# Two bytes Godot's decoder reads differently, both absent from any valid UTF-8 text other than NUL:
+	# * NUL ends its text. U+0001 decodes the same way around it (one byte, never part of a longer
+	#   sequence), so the text keeps its length and the error is reported below.
+	# * F5 to FD start a long sequence that swallows the bytes after them; the WHATWG decoder reads each as
+	#   one invalid byte. FF is one invalid byte for both decoders.
+	var nul: int = body.find(0)
+	var long_lead := false
+	for b in range(0xF5, 0xFE):
+		if body.find(b) >= 0:
+			long_lead = true
+			break
+	if nul >= 0 or long_lead:
+		body = body.duplicate()
+		for k in body.size():
+			var b: int = body[k]
+			if b == 0:
+				body[k] = 1
+			elif b >= 0xF5:
+				body[k] = 0xFF
+	# The decoder also drops a byte order mark at the start of its input: a leading space keeps a second
+	# mark in the text, where JSON.parse refuses it.
+	var guarded := PackedByteArray([0x20])
+	guarded.append_array(body)
+	var text := guarded.get_string_from_utf8().substr(1)
+	if nul >= 0:
+		if text.to_utf8_buffer().size() > MAX_PRESET_BYTES:
+			return _too_large()
+		var offset: int = nul + (bytes.size() - body.size())
+		return {"ok": false, "errors": PackedStringArray(["preset: not valid JSON (a NUL byte at offset %d of the file)" % offset])}
+	return _parse_json(text)
+
+
+static func _too_large() -> Dictionary:
+	return {"ok": false, "errors": PackedStringArray(["preset: larger than %d bytes" % MAX_PRESET_BYTES])}
+
+
+static func _parse_json(text: String) -> Dictionary:
 	if text.to_utf8_buffer().size() > MAX_PRESET_BYTES:
-		return {"ok": false, "errors": PackedStringArray(["preset: larger than %d bytes" % MAX_PRESET_BYTES])}
-	var json := JSON.new()
-	var err: Error = json.parse(text)
-	if err != OK:
-		# Godot counts lines from 0; editors, V8 and the TypeScript message count from 1.
-		var message: String = "preset: not valid JSON (line %d: %s)" % [json.get_error_line() + 1, safe_text(json.get_error_message())]
+		return _too_large()
+	var read: Dictionary = RJson.parse(text)
+	if not read["ok"]:
+		var message: String = "preset: not valid JSON (line %d, column %d: %s)" % [read["line"], read["column"], safe_text(read["error"])]
 		return {"ok": false, "errors": PackedStringArray([message])}
-	return parse(json.data)
+	return parse(read["value"])
 
 
 ## Validate and normalise a parsed JSON value.

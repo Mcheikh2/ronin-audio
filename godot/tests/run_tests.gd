@@ -10,6 +10,7 @@ const RLoudness = preload("res://addons/ronin_audio/rloudness.gd")
 const RPreset = preload("res://addons/ronin_audio/rpreset.gd")
 const RRender = preload("res://addons/ronin_audio/rrender.gd")
 const Api = preload("res://addons/ronin_audio/ronin_audio.gd")
+const RJson = preload("res://addons/ronin_audio/rjson.gd")
 
 var _passed := 0
 var _failed := 0
@@ -27,6 +28,8 @@ func _init() -> void:
 		"test_invalid_presets_are_refused", "test_newer_version_is_refused", "test_unsafe_text_is_refused",
 		"test_byte_order_mark_is_ignored", "test_length_limit", "test_stream_format_and_loop",
 		"test_bad_sample_rate", "test_load_stream_errors", "test_render_hygiene",
+		"test_preset_json_is_read_as_javascript_reads_it", "test_json_grammar_is_strict",
+		"test_json_numbers_match_javascript", "test_file_bytes_are_decoded_as_node_decodes_them", "test_load_preset",
 	]
 	for name: String in tests:
 		_current = name
@@ -212,7 +215,7 @@ func _refused(text: String, fragment: String) -> void:
 func test_invalid_presets_are_refused() -> void:
 	_refused("", "not valid JSON")
 	_refused("{\"name\": \"cut", "not valid JSON")
-	_refused("{\n\n\"name\" \"cut\"}", "not valid JSON (line 3:")
+	_refused("{\n\n\"name\" \"cut\"}", "not valid JSON (line 3, column 8:")
 	_refused("[1, 2, 3]", "expected an object")
 	_refused("{\"voices\": []}", "needs 1 to 3 items")
 	_refused("{\"voices\": [{}, {}, {}, {}]}", "needs 1 to 3 items")
@@ -304,3 +307,122 @@ func test_render_hygiene() -> void:
 		_check(peak <= ceiling, "%s peak %f above ceiling" % [path, peak])
 		if int(r["loop_end"]) < 0:
 			_check(x[0] == 0.0 and x[x.size() - 1] == 0.0, "%s starts and ends at zero" % path)
+
+
+const _HEAD := "{\"format\": \"ronin-audio-preset\", \"version\": 1"
+
+
+## Godot's own JSON parser, the reader before 0.3.0, accepted every text below; JSON.parse, and so the
+## TypeScript validator, refuses them. Numbers are read as JSON.parse reads them.
+func test_preset_json_is_read_as_javascript_reads_it() -> void:
+	_refused(_HEAD + ",}", "not valid JSON")
+	_refused(_HEAD + ", \"voices\": [{\"freq\": 440},]}", "not valid JSON")
+	_refused(_HEAD + ", \"voices\": [{\"freq\": 0440}]}", "not valid JSON")
+	_refused(_HEAD + ", \"voices\": [{\"freq\": 440.}]}", "not valid JSON")
+	_refused(_HEAD + ", \"voices\": [{\"gain\": -.5}]}", "not valid JSON")
+	_refused("\u000b" + _HEAD + "}", "not valid JSON")
+	_refused(_HEAD + "}\u000c", "not valid JSON")
+	_refused(_HEAD + ", \"name\": \"a\tb\"}", "not valid JSON")
+	_refused("\uFEFF\uFEFF" + _HEAD + "}", "not valid JSON")
+	_refused(_HEAD + ", \"name\": \"a\\u0000b\"}", "\\u0000")
+	# 1e-999999999999 is 0 (Godot's parser read infinity); -5e-324 is below 0 (it read -0).
+	var tiny: Dictionary = Api.parse_preset_text(_HEAD + ", \"voices\": [{\"gain\": 1e-999999999999}]}")
+	_check(tiny["ok"] and tiny["preset"]["voices"][0]["gain"] == 0.0, "1e-999999999999 reads as 0")
+	_refused(_HEAD + ", \"voices\": [{\"start\": -5e-324}]}", "outside 0 to 10")
+	# Just above the midpoint of the two doubles around 440.00005: JSON.parse reads the upper one, which
+	# snaps to 440.0001; Godot's parser read the lower one, which snaps to 440.
+	var p: Dictionary = Api.parse_preset_text(_HEAD + ", \"voices\": [{\"freq\": 440000049999999959027263685130e-27}]}")
+	_check(p["ok"] and p["preset"]["voices"][0]["freq"] == 440.0001, "a number just above a midpoint snaps up, as in TypeScript")
+
+
+func test_json_grammar_is_strict() -> void:
+	var accepted := [
+		"{}", "[]", "0", "-0", "1.5e+3", "-1E-3", "true", "false", "null", "\"\"", " \t\r\n[1] \t\r\n",
+		"{\"a\": [null, true, false, {\"b\": \"c\"}]}", "\"\\u00e9 \\ud83d\\ude00 \\/ \\\" \\\\ \\b\\f\\n\\r\\t\"",
+		"\"\u0085 \u00a0 \u2028 \u007f\"", "[".repeat(64) + "]".repeat(64), "{\"a\": 1, \"a\": 2}",
+	]
+	for text: String in accepted:
+		var r: Dictionary = RJson.parse(text)
+		_check(r["ok"], "refused: %s (%s)" % [RPreset.safe_text(text.left(40)), r.get("error", "")])
+	var refused := [
+		"", "   ", "[1,]", "{\"a\": 1,}", "[1,,2]", "[,1]", "{,}", "01", "-01", "00", "1.", ".5", "-.5", "-", "+1", "1e", "1e+",
+		"0x10", "NaN", "Infinity", "-Infinity", "tru", "nul", "True", "\"\\u0000\"", "\"\\ud800\"", "\"\\udc00x\"",
+		"\"\\ud83d\\ud83d\"", "\"a\tb\"", "\"a\nb\"", "\"\u0001\"", "\u000b1", "\u000c1", "1\u000b", "\u00a01", "\uFEFF1",
+		"\"\\x41\"", "\"\\'\"", "'a'", "{a: 1}", "{\"a\" 1}", "{\"a\": 1 \"b\": 2}", "[1 2]", "{1: 2}",
+		"/*c*/1", "1 // c", "1 2", "\"abc", "\"abc\\", "\"\\u12\"", "\"\\u12g4\"", "[".repeat(65) + "]".repeat(65),
+	]
+	for text: String in refused:
+		var r: Dictionary = RJson.parse(text)
+		_check(not r["ok"], "accepted: %s" % RPreset.safe_text(text.left(40)))
+	var where: Dictionary = RJson.parse("{\n\n\"name\" \"cut\"}")
+	_check(where["line"] == 3 and where["column"] == 8, "error at line 3, column 8, got %d:%d" % [where["line"], where["column"]])
+	var dup: Dictionary = RJson.parse("{\"a\": 1, \"b\": 2, \"a\": 3}")
+	_check(dup["value"].keys() == ["a", "b"] and dup["value"]["a"] == 3.0, "a repeated key keeps its first place and its last value")
+	var neg: Dictionary = RJson.parse("-0")
+	_check(to_hex(neg["value"]) == "8000000000000000", "-0 keeps its sign")
+
+
+func test_json_numbers_match_javascript() -> void:
+	var cases: Array = _fixture["jsonNumbers"]
+	_check(cases.size() >= 1000, "expected 1000+ JSON number cases, found %d" % cases.size())
+	var bad := 0
+	for c: Array in cases:
+		var r: Dictionary = RJson.parse(c[0])
+		var got := "refused"
+		if r["ok"] and typeof(r["value"]) == TYPE_FLOAT:
+			got = to_hex(r["value"])
+		if got != c[1]:
+			bad += 1
+			if bad <= 3:
+				_check(false, "%s reads as %s, JSON.parse gives %s" % [String(c[0]).left(60), got, c[1]])
+	_check(bad == 0, "%d of %d JSON numbers differ from JSON.parse" % [bad, cases.size()])
+
+
+## The bytes of a preset file, read as Node reads a file (UTF-8, U+FFFD for each invalid sequence as the
+## WHATWG decoder reads it), then parsed as the TypeScript CLI parses it.
+func test_file_bytes_are_decoded_as_node_decodes_them() -> void:
+	var bom := PackedByteArray([0xEF, 0xBB, 0xBF])
+	var preset := (_HEAD + "}").to_utf8_buffer()
+	_check(RPreset.parse_bytes(bom + preset)["ok"], "one byte order mark is dropped")
+	var two: Dictionary = RPreset.parse_bytes(bom + bom + preset)
+	_check(not two["ok"] and String(two["errors"][0]).contains("not valid JSON"), "a second byte order mark is refused")
+	var nul: Dictionary = RPreset.parse_bytes(preset + PackedByteArray([0]))
+	_check(not nul["ok"] and String(nul["errors"][0]).contains("NUL byte at offset %d" % preset.size()), "a NUL byte after the preset is refused")
+	var r3 := "\uFFFD\uFFFD\uFFFD"
+	_check(_name_from_bytes([0xF5, 0x83, 0x80]) == "a" + r3 + "b", "F5 is one invalid byte, as are the two after it")
+	_check(_name_from_bytes([0xEF, 0xF5, 0x83, 0x80]) == "a" + r3 + "\uFFFDb", "a cut sequence before F5")
+	_check(_name_from_bytes([0xC0, 0xAF]) == "a\uFFFD\uFFFDb", "an overlong sequence is two invalid bytes")
+	_check(_name_from_bytes([0xE2, 0x82]) == "a\uFFFDb", "a sequence cut short is one invalid sequence")
+	_check(_name_from_bytes([0xED, 0xA0, 0x80]) == "a" + r3 + "b", "an encoded surrogate is three invalid bytes")
+	_check(_name_from_bytes([0xF0, 0x9F, 0x98, 0x80]) == "a" + String.chr(0x1F600) + "b", "a valid four-byte sequence")
+	var inflated := (_HEAD + ", \"x\": \"").to_utf8_buffer()
+	var bad := PackedByteArray()
+	bad.resize(25000)
+	bad.fill(0xFF)
+	inflated.append_array(bad)
+	inflated.append_array("\"}".to_utf8_buffer())
+	var big: Dictionary = RPreset.parse_bytes(inflated)
+	_check(not big["ok"] and String(big["errors"][0]).contains("larger than 65536 bytes"), "25 000 invalid bytes are 75 000 bytes of text")
+
+
+## The name read from a preset whose name is "a", the given bytes, then "b" ("refused" if it is refused).
+func _name_from_bytes(bytes: Array) -> String:
+	var text := (_HEAD + ", \"name\": \"a").to_utf8_buffer()
+	text.append_array(PackedByteArray(bytes))
+	text.append_array("b\"}".to_utf8_buffer())
+	var r: Dictionary = RPreset.parse_bytes(text)
+	return r["preset"]["name"] if r["ok"] else "refused"
+
+
+func test_load_preset() -> void:
+	var missing: Dictionary = Api.load_preset("res://tests/does-not-exist.json")
+	_check(not missing["ok"] and String(missing["errors"][0]).begins_with("cannot read"), "a missing file cannot be read")
+	var path := OS.get_user_data_dir().path_join("too-big.json")
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string("{\"name\": \"" + "x".repeat(70000) + "\"}")
+	f.close()
+	var big: Dictionary = Api.load_preset(path)
+	_check(not big["ok"] and big["errors"][0] == "larger than 65536 bytes", "a file over the size limit is refused")
+	DirAccess.remove_absolute(path)
+	var ok: Dictionary = Api.load_preset("res://demo/presets/pickup/coin-bright.json")
+	_check(ok["ok"] and ok["preset"]["name"] != "", "a real preset file loads")

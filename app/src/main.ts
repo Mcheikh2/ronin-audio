@@ -24,6 +24,7 @@ import {
   parsePreset,
   parsePresetText,
   presetToJson,
+  renderLength,
   setAt,
   slug,
   VERSION,
@@ -32,6 +33,7 @@ import {
   type NumberField,
   type Preset,
 } from "../../src/core/index.ts";
+import { fixed, lengthParts } from "./format.ts";
 import { el, fader, formatValue, knob, segmented, toggle, type ChoiceControl, type SliderControl, type ToggleControl } from "./controls.ts";
 import { Player } from "./player.ts";
 import { BUNDLED, inCategory } from "./presets.ts";
@@ -107,11 +109,11 @@ function showResult(r: RenderResult): void {
   scope.show({ samples: r.samples, sampleRate: r.sampleRate, loop: r.loop });
   spectrumView.show(r.spectrum, r.spectrogram, r.sampleRate, r.samples.length / r.sampleRate);
   const s = r.stats;
-  setReadout("length", s.seconds < 1 ? (s.seconds * 1000).toFixed(0) : s.seconds.toFixed(3), s.seconds < 1 ? "ms" : "s");
+  setReadout("length", ...lengthParts(s.seconds));
   setReadout("peak", Number.isFinite(s.peakDbfs) ? s.peakDbfs.toFixed(1) : "-inf", "dBFS");
   setReadout("loudness", Number.isFinite(s.loudnessLufs) ? s.loudnessLufs.toFixed(1) : "-inf", "LUFS");
-  setReadout("dc", (s.dc * 1000).toFixed(2), "x10⁻³");
-  setReadout("gain", (20 * Math.log10(r.normGain)).toFixed(1), "dB");
+  setReadout("dc", fixed(s.dc * 1000, 2), "x10⁻³");
+  setReadout("gain", fixed(20 * Math.log10(r.normGain), 1), "dB");
   setReadout("render", r.renderMs < 10 ? r.renderMs.toFixed(1) : r.renderMs.toFixed(0), "ms");
   setReadout("samples", String(s.samples), r.loop ? "loop" : "");
   scopeAside.textContent = `${(r.sampleRate / 1000).toFixed(1)} kHz · 16-bit export · ${r.loop ? "seamless loop" : "one-shot"}`;
@@ -595,6 +597,7 @@ bound.push({
 
 const rateSeg = segmented("Sample rate", ["44100", "48000"], { "44100": "44.1 kHz", "48000": "48 kHz" }, (val) => {
   state.sampleRate = Number(val) as 44100 | 48000;
+  refreshBrowser();
   requestRender();
   saveSession();
 });
@@ -852,10 +855,9 @@ function refreshBrowser(): void {
   genSeedInput.value = String(state.genSeed);
 }
 
+/** The length the render will have at the current sample rate, rounded as the Length readout rounds it. */
 function presetLengthLabel(p: Preset): string {
-  let longest = 0;
-  for (const vo of p.voices) longest = Math.max(longest, vo.start + vo.env.attack + vo.env.decay + vo.env.sustainTime + vo.env.release);
-  return longest < 1 ? `${Math.round(longest * 1000)} ms` : `${longest.toFixed(1)} s`;
+  return lengthParts(renderLength(p, state.sampleRate) / state.sampleRate, 1).join(" ");
 }
 
 function refreshAll(): void {

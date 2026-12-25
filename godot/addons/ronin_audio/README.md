@@ -10,7 +10,8 @@ measured, not assumed: `npm run parity` in the repository renders all 56 bundled
 48 000 Hz with both renderers and compares the float64 samples and the 16-bit PCM bytes. The last run
 found 112 of 112 renders identical (`docs/parity-report.json`, Godot 4.5.1, Windows x86-64).
 
-Licence: MIT (this folder only; see `LICENSE`). The rest of the Ronin Audio repository is Apache-2.0.
+Licence: MIT (this folder only; see `LICENSE` and `THIRD_PARTY_NOTICES.md`: the folder holds no third-party
+material). The rest of the Ronin Audio repository is Apache-2.0.
 
 ## Install
 
@@ -31,7 +32,7 @@ $AudioStreamPlayer.play()
 
 ```gdscript
 # Step by step, to show validation errors yourself or to read the samples.
-var parsed := RoninAudio.parse_preset_text(FileAccess.get_file_as_string("res://sfx/coil-snap.json"))
+var parsed := RoninAudio.load_preset("res://sfx/coil-snap.json")
 if not parsed["ok"]:
 	for message in parsed["errors"]:
 		print(message)            # e.g. "voices[0].freq: 30000 is outside 20 to 20000"
@@ -44,13 +45,14 @@ var stream := RoninAudio.to_stream(rendered)   # 16-bit AudioStreamWAV, forward 
 
 | Function | Returns |
 | --- | --- |
-| `parse_preset_text(text)` | `{"ok": true, "preset": Dictionary}` or `{"ok": false, "errors": PackedStringArray}` |
+| `load_preset(path)` | `{"ok": true, "preset": Dictionary}` or `{"ok": false, "errors": PackedStringArray}`; reads the file as the TypeScript CLI does (64 KiB at most, UTF-8, one byte order mark dropped) |
+| `parse_preset_text(text)` | the same, for preset JSON text already in a `String` |
 | `parse_preset(value)` | the same, for a value already parsed from JSON or built in code |
 | `render(preset, sample_rate = 44100)` | `{"samples", "sample_rate", "loop_end", "norm_gain"}`; `{}` if the rate is outside 8 000 to 192 000 |
 | `to_pcm16(samples)` | 16-bit little-endian PCM bytes, the same rounding as the WAV export of the web tool |
 | `to_stream(rendered)` | `AudioStreamWAV` (16-bit mono; `LOOP_FORWARD` from 0 to `loop_end` for looping presets) |
 | `stream_from_text(text, sample_rate = 44100)` | `AudioStreamWAV`, or `null` if the preset is invalid |
-| `load_stream(path, sample_rate = 44100)` | `AudioStreamWAV`, or `null`; refuses files over 64 KiB |
+| `load_stream(path, sample_rate = 44100)` | `AudioStreamWAV`, or `null` (the reasons in the error log); `load_preset()` then `render()` |
 
 ## Render cost
 
@@ -71,16 +73,32 @@ non-finite numbers and names with control characters are refused with a message 
 All numbers are snapped to a 1/10 000 grid on load, in both runtimes, so a preset saved by the web tool
 renders the same here.
 
+The JSON itself is read by `rjson.gd`, a strict reader written for this addon, not by Godot's `JSON`
+class (which accepts trailing commas, numbers such as `01` or `1.`, control characters as spaces, and
+rounds some numbers to a different double). It accepts and refuses what JavaScript's `JSON.parse` does,
+so the addon and the TypeScript validator (web tool, CLI) take the same decision on every file, and it
+reads every number as the same double, so a number near a grid boundary snaps the same way in both.
+Three inputs a Godot string cannot hold are refused as invalid JSON here and by the TypeScript validator
+for their content: a `\u0000` escape, a lone UTF-16 surrogate such as `\ud800`, and nesting deeper than
+64 levels (a preset nests 5 levels deep). `npm run parity:validator` in the repository checks the two
+validators against 3 084 files: the bundled presets, layouts and number spellings, every schema field at
+and past its limits, JSON at the edges of the grammar, invalid UTF-8 and seeded random edits.
+
+Reading costs far less than rendering: about 0.2 ms for a bundled preset on the test machine, and under
+0.25 s for the slowest 64 KiB file measured (`res://tests/parse_bench.gd` in the repository).
+
 ## Files
 
 | File | Contents |
 | --- | --- |
 | `ronin_audio.gd` | the public API above (`class_name RoninAudio`) |
 | `rpreset.gd`, `preset_schema.gd` | validation; `preset_schema.gd` is generated from the TypeScript schema |
+| `rjson.gd` | the strict JSON reader, with correctly rounded numbers |
 | `rrender.gd` | the renderer: oscillators, envelopes, filters, effects, normalisation |
 | `rmath.gd` | the exact math (polynomial sine, exp2, log2) that keeps both runtimes identical |
 | `rprng.gd` | the xoshiro128** random generator used for noise |
 | `rloudness.gd` | BS.1770-style loudness, for normalising to a LUFS target |
+| `LICENSE`, `THIRD_PARTY_NOTICES.md` | the MIT licence; the algorithms and references the code follows |
 
 Do not edit the renderer here without changing `src/core/render.ts` the same way: the parity test in the
 repository will fail, on purpose.

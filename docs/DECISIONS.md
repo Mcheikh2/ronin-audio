@@ -233,3 +233,39 @@ silent.
 * `ronin-audio serve` resolves every file it is asked for and serves it only if the real path is inside
   the folder it serves: 0.1.0 checked only the last part of the path, so a directory junction or symbolic
   link inside the folder could serve files from outside it.
+
+## Decisions of the wave-3 hygiene pass (2026-12-26)
+
+## D27. The Godot runtime reads JSON with its own strict reader
+
+The review of 0.1.0 found that Godot's JSON parser accepts a trailing comma and reads a `\u0000` escape as
+U+FFFD where the TypeScript validator refuses both (D26 left that open). A test that gives the same files
+to both validators (`scripts/validator-parity.ts`, 3 084 files) found much more against 0.2.0: 133 files
+differed. Godot's parser also treats any control character as white space, reads `01`, `1.` and `-.5`,
+lets raw tabs and line breaks into text, reads 1e-999999999999 as infinity and the subnormal numbers as 0,
+and rounds some long numbers to the neighbouring double, so a number just above the midpoint between
+two doubles could snap to the other side of the 1/10 000 grid and render a different sound (9 of 21
+crafted cases). `FileAccess.get_as_text()` also drops a second byte order mark, stops at a NUL byte, and
+reads F5 to FD as the start of a long UTF-8 sequence, where Node reads each as one invalid byte.
+
+So 0.3.0 reads preset JSON with `addons/ronin_audio/rjson.gd`: the grammar of RFC 8259 as `JSON.parse`
+reads it, numbers converted with correct rounding (Clinger's exact fast path for up to 15 digits, exact
+big-integer arithmetic otherwise, round half to even), and files read through `RoninAudio.load_preset()`,
+which decodes the bytes as Node does (see `RPreset.parse_bytes`). The validator parity test now finds
+no difference in 3 084 files, and `npm run test:all` runs it.
+
+* Three inputs cannot be held by a Godot string or a GDScript call stack: a `\u0000` escape (a Godot
+  `String` cannot hold U+0000), a lone surrogate, and very deep nesting. The reader refuses them as
+  invalid JSON. `JSON.parse` accepts them and the TypeScript validator then refuses the preset for its
+  content (a name with a control character, a name with a lone surrogate, an unknown key), so the
+  decision is the same and only the message differs. Nesting is cut at 64 levels; a preset nests 5 deep.
+* The reader costs time: on the build machine the 56 demo presets take about 8 to 12 ms to read instead
+  of about 1 ms with Godot's parser, and the slowest 64 KiB file measured (thousands of 17-digit or
+  800-digit numbers) about 0.1 to 0.2 s instead of under 1 ms. Rendering one bundled preset takes 10 ms to
+  0.5 s, so reading stays a small part of loading. Measured with `res://tests/parse_bench.gd`.
+* `safeText()` in the TypeScript core now shortens text by characters (code points), as GDScript does,
+  so the two validators name an unknown key with emoji in it the same way, and a cut never splits a
+  surrogate pair.
+* Godot now refuses some files that 0.2.0 accepted (a trailing comma, for example), and a few numbers
+  read differently, so presets that relied on them render differently or not at all: hence 0.3.0.
+

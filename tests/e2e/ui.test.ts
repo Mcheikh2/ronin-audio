@@ -231,6 +231,22 @@ test("a damaged or hostile saved session is ignored and the tool starts clean", 
   }
 });
 
+test("the preset list shows the length the Length readout shows (Body Blow: 181 ms, not 180 ms)", async () => {
+  await page.click('button[data-category="hit"]');
+  const before = await renderCount();
+  await page.click('li[data-id="hit/body-blow"]');
+  await waitForRenderAfter(before);
+  const listed = (await page.textContent('li[data-id="hit/body-blow"] .meta'))?.trim();
+  const cells = await page.$$eval(".readout-cell", (els) => els.map((e) => [e.querySelector(".readout-label")?.textContent, e.querySelector(".readout-value")?.textContent]));
+  const length = cells.find(([label]) => label === "Length")?.[1] ?? "";
+  assert.equal(listed, "181 ms");
+  assert.equal(length.replace(/\s+/g, " ").replace(/(\d)(ms|s)$/, "$1 $2"), listed);
+  const dc = cells.find(([label]) => label === "DC offset")?.[1] ?? "";
+  assert.doesNotMatch(dc, /^-0\.00/, "a DC offset that rounds to zero has no minus sign");
+  // A click in the list also plays the preset: stop it.
+  if ((await page.getAttribute("[data-action=play]", "aria-pressed")) === "true") await page.click("[data-action=play]");
+});
+
 test("no console errors and no Content-Security-Policy violations", async () => {
   const csp = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
   assert.deepEqual(csp, []);

@@ -65,7 +65,7 @@ with 4.5.1). No other runtime dependencies: the package has none.
 From a release tarball:
 
 ```sh
-npm install ./ronin-audio-0.2.0.tgz      # or: npm install -g ./ronin-audio-0.2.0.tgz
+npm install ./ronin-audio-0.3.0.tgz      # or: npm install -g ./ronin-audio-0.3.0.tgz
 npx ronin-audio --help
 ```
 
@@ -132,7 +132,7 @@ The core uses no DOM and no Node APIs, so the same module runs in browsers, work
 ## Godot
 
 Copy `godot/addons/ronin_audio/` into your project, or unzip the release file
-`ronin-audio-godot-addon-0.2.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
+`ronin-audio-godot-addon-0.3.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
 [its README](godot/addons/ronin_audio/README.md):
 
 ```gdscript
@@ -185,8 +185,6 @@ the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFO
 * A loop is made from the whole sound. A looping preset with a long attack or release dips in level once
   per loop; give loops attack 0 and release 0 (the bundled ones do, and the format reference says so).
 * No import of sfxr, bfxr or ZzFX parameter strings.
-* The Godot runtime reads JSON with Godot's parser, which accepts a trailing comma and reads a `\u0000`
-  escape as U+FFFD where the CLI refuses both. Check hand-edited presets with `ronin-audio validate`.
 * Screen-reader use was not tested; the waveform and spectrum are canvases with text readouts beside them.
 
 ## Documentation

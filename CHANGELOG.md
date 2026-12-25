@@ -9,6 +9,46 @@ existing preset render different samples counts as a breaking change.
 
 Nothing yet.
 
+## 0.3.0 - 2026-12-26
+
+Wave-3 hygiene pass (see "Wave 3 improvements" in `VERIFICATION.md`). Not published to any registry; the
+release files were rebuilt locally.
+
+### Changed
+
+- **The Godot runtime reads preset JSON as the TypeScript validator does.** It used Godot's `JSON` class,
+  which accepts trailing commas, numbers such as `01`, `1.` and `-.5`, control characters as white space
+  and raw tabs and line breaks inside text, reads a `\u0000` escape as U+FFFD, reads 1e-999999999999 as
+  infinity and the subnormal numbers as 0, and rounds some long numbers to the neighbouring double. The
+  addon now has its own strict reader (`addons/ronin_audio/rjson.gd`): the grammar of `JSON.parse` and
+  correctly rounded numbers. **Breaking** for presets that relied on Godot's leniency (they are now
+  refused) and for numbers Godot's parser rounded differently (they can now snap to another 1/10 000 grid
+  value and render different samples). Every bundled preset renders the same samples as in 0.2.0.
+- **Preset files are decoded in Godot as Node decodes them** (`RoninAudio.load_preset()`, used by
+  `load_stream()`): invalid UTF-8 reads as U+FFFD exactly as the WHATWG decoder reads it, only one byte
+  order mark is dropped, and a NUL byte is refused instead of ending the text.
+- JSON errors from the Godot runtime give a line and a column: `preset: not valid JSON (line 3, column 8:
+  expected ':' after a key, found character '"')`.
+- `safeText()` (TypeScript) shortens long text by characters, as the Godot runtime does, never inside a
+  surrogate pair; an unknown key with emoji is now named the same way by both validators.
+
+### Added
+
+- `RoninAudio.load_preset(path)`: read and validate a preset file without rendering it.
+- `npm run parity:validator` (`scripts/validator-parity.ts`, `godot/tests/validator_parity.gd`): 3 084
+  preset files read by both validators, compared decision by decision, field by field and bit by bit.
+  `npm run test:all` runs it. 0.2.0's addon differed on 133 of them; 0.3.0 on none.
+- GDScript tests of the reader: 1 025 numbers against `JSON.parse`, the grammar, byte decoding and
+  `load_preset()`; `godot/tests/parse_bench.gd` measures reading time.
+- `THIRD_PARTY_NOTICES.md` inside the addon folder (and so inside the addon zip).
+- A test of the 10 000-file limit of folder input in the CLI.
+
+### Fixed
+
+- **Web tool**: the preset list shows the length the Length readout shows after the render (Body Blow
+  181 ms, not 180 ms; 6 of the 49 bundled one-shots differed by 1 ms), at the chosen sample rate; the DC
+  offset and normalisation gain readouts no longer show "-0.00" or "-0.0" for values that round to zero.
+
 ## 0.2.0 - 2026-12-25
 
 Fixes from the independent review of 0.1.0 (see `VERIFICATION.md` in the project root). Not published

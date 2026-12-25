@@ -137,6 +137,12 @@ are read to a depth of 8, and a batch holds at most 10 000 sounds.
 from `schema.ts`. All functions are static and keep no shared mutable state (the only static variables are
 tables built once at load), so renders may run on worker threads; the demo renders on one `Thread`.
 
+`rjson.gd` has no TypeScript twin: it is a strict JSON reader that reads what `JSON.parse` reads (same
+grammar, correctly rounded numbers), because Godot's `JSON` class is more lenient and rounds some numbers
+differently. `RPreset.parse_bytes` decodes file bytes as Node does. `scripts/validator-parity.ts` and
+`godot/tests/validator_parity.gd` give the same 3 084 files to both validators and compare the decisions,
+the normalised presets bit for bit, and the fields the errors name (D27 in `docs/DECISIONS.md`).
+
 ## Generated, checked-in files
 
 | File | Generator | Checked by |

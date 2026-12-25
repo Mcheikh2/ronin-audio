@@ -12,12 +12,13 @@ import { fileURLToPath } from "node:url";
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const GODOT_TIMEOUT_MS = 30 * 60 * 1000;
 
-export function runGodot(godotArgs: string[]): { status: number | null; output: string } {
+/** Run Godot with the given arguments in a project folder (godot/ unless another is given). */
+export function runGodot(godotArgs: string[], cwd: string = join(ROOT, "godot")): { status: number | null; output: string } {
   const iso = process.env.GODOT_ISO;
   const bash = process.env.RONIN_BASH ?? "C:/Program Files/Git/bin/bash.exe";
   // A script error in a headless Godot run can leave its main loop spinning: never wait forever.
   const options = {
-    cwd: join(ROOT, "godot"),
+    cwd,
     encoding: "utf8" as const,
     maxBuffer: 64 * 1024 * 1024,
     timeout: GODOT_TIMEOUT_MS,

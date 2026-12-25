@@ -24,7 +24,7 @@ The boundaries below are the ones this project defends. Each lists the test that
 | `ronin-audio serve` | Access from other machines, DNS rebinding, path traversal, content sniffing, framing | Binds 127.0.0.1 only (no option to change it); GET and HEAD only; the `Host` header must be `127.0.0.1:<port>` or `localhost:<port>`; paths with `..`, `.`, `:`, backslashes, NUL or bad encoding are refused; folders and symbolic links to files are not served, and a file is served only if its real path is inside the folder (0.1.0 served files through a directory junction inside the folder; fixed after the review); URLs over 2 048 bytes refused; CSP, `nosniff`, `no-referrer`, `same-origin` opener policy, `frame-ancestors 'none'` | `tests/cli/serve.test.ts` (headers, 405, 421, 13 traversal paths, folder 404, 414, a directory junction leading outside gives 404); symbolic links to files **not tested** |
 | Web tool, opened or dropped files | Script injection through preset names or keys; oversized files | Files over 64 KiB refused before reading; validation errors and names shown with `textContent`; Content-Security-Policy forbids inline and foreign scripts | `tests/e2e/ui.test.ts` (a preset with an `<img onerror>` name and a `<b>` key is shown as text and refused; a 70 KiB file is refused; dropped files; zero CSP violations) |
 | Web tool, saved session | A damaged or planted `localStorage` entry | The saved preset is validated like a file; other saved values are checked against fixed lists; on any doubt the tool starts clean | `tests/e2e/ui.test.ts` ("a damaged or hostile saved session is ignored") |
-| Godot runtime | The same preset threats; very large files | The same validator (generated from the same schema); `load_stream` refuses files over 64 KiB; `render` refuses sample rates outside 8 000 to 192 000 | `godot/tests/run_tests.gd` (invalid presets, newer version, unsafe text, length limit, bad sample rate, `load_stream` errors) |
+| Godot runtime | The same preset threats; very large files; JSON that one runtime accepts and the other refuses | The same validator (generated from the same schema) behind its own strict JSON reader (`rjson.gd`, since 0.3.0: the grammar of `JSON.parse`, correctly rounded numbers, nesting cut at 64 levels); files decoded as Node decodes them; `load_preset` and `load_stream` refuse files over 64 KiB; `render` refuses sample rates outside 8 000 to 192 000 | `godot/tests/run_tests.gd` (invalid presets, strict grammar, 1 025 numbers against `JSON.parse`, byte decoding, newer version, unsafe text, length limit, bad sample rate, `load_preset` and `load_stream` errors); `npm run parity:validator` (3 084 files, the same decision in both runtimes) |
 
 ## Worst case of one preset
 
@@ -52,7 +52,7 @@ not check free disk space; the person who starts a batch decides its size.
   held under the ceiling (-1 dBFS by default, sample peak).
 * **`serve` is not for networks.** It has no TLS and no authentication, and binds only to 127.0.0.1.
   Do not put it behind a proxy that exposes it.
-* **`load_stream(path)` in Godot opens the path it is given.** The game decides which paths it passes;
+* **`load_preset(path)` and `load_stream(path)` in Godot open the path they are given.** The game decides which paths it passes;
   the runtime does not sandbox them.
 * **Development dependencies** (Vite, Rolldown, TypeScript, Playwright, wavefile and their dependencies)
   run on contributors' machines. They are pinned to exact versions in `package-lock.json` and their

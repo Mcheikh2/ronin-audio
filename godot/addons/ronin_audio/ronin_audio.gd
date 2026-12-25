@@ -15,8 +15,8 @@ extends RefCounted
 const RPreset = preload("rpreset.gd")
 const RRender = preload("rrender.gd")
 
-const VERSION := "0.2.0"
-## Largest preset file load_stream() reads, in bytes.
+const VERSION := "0.3.0"
+## Largest preset file load_preset() and load_stream() read, in bytes.
 const MAX_FILE_BYTES: int = 65536
 
 
@@ -83,14 +83,29 @@ static func stream_from_text(text: String, sample_rate: int = 44100) -> AudioStr
 	return to_stream(rendered)
 
 
-## Load a preset file (res://, user:// or an absolute path) and render it; null on any error.
-static func load_stream(path: String, sample_rate: int = 44100) -> AudioStreamWAV:
+## Read and validate a preset file (res://, user:// or an absolute path) the way the TypeScript CLI reads
+## one: at most MAX_FILE_BYTES bytes, UTF-8 (an invalid sequence reads as U+FFFD), one byte order mark
+## dropped. Returns {"ok": true, "preset": Dictionary} or {"ok": false, "errors": PackedStringArray}.
+static func load_preset(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		push_error("RoninAudio: cannot open %s (error %d)" % [path, FileAccess.get_open_error()])
+		var err: Error = FileAccess.get_open_error()
+		return {"ok": false, "errors": PackedStringArray(["cannot read: error %d (%s)" % [err, error_string(err)]])}
+	var size: int = file.get_length()
+	if size > MAX_FILE_BYTES:
+		return {"ok": false, "errors": PackedStringArray(["larger than %d bytes" % MAX_FILE_BYTES])}
+	return RPreset.parse_bytes(file.get_buffer(size))
+
+
+## Load a preset file (res://, user:// or an absolute path) and render it; null (with the reasons pushed
+## as errors) on any error.
+static func load_stream(path: String, sample_rate: int = 44100) -> AudioStreamWAV:
+	var parsed: Dictionary = load_preset(path)
+	if not parsed["ok"]:
+		for message: String in parsed["errors"]:
+			push_error("RoninAudio: %s: %s" % [path, message])
 		return null
-	if file.get_length() > MAX_FILE_BYTES:
-		push_error("RoninAudio: %s is larger than %d bytes" % [path, MAX_FILE_BYTES])
+	var rendered: Dictionary = render(parsed["preset"], sample_rate)
+	if rendered.is_empty():
 		return null
-	var text := file.get_as_text()
-	return stream_from_text(text, sample_rate)
+	return to_stream(rendered)

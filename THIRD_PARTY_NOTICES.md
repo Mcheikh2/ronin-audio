@@ -11,8 +11,8 @@ The licences below were read from each package's own `package.json` and licence 
 
 | Artifact | Third-party material inside |
 | --- | --- |
-| npm package `ronin-audio-0.2.0.tgz` (`dist/`, `dist-app/`, `presets/`) | the Barlow Semi Condensed font files and their `@font-face` rules in `dist-app/` (OFL-1.1). The library, the CLI and the web tool's JavaScript are Ronin Audio's own code: the package has **no runtime dependencies** |
-| Godot addon zip (`addons/ronin_audio/`) | none |
+| npm package `ronin-audio-0.3.0.tgz` (`dist/`, `dist-app/`, `presets/`) | the Barlow Semi Condensed font files and their `@font-face` rules in `dist-app/` (OFL-1.1). The library, the CLI and the web tool's JavaScript are Ronin Audio's own code: the package has **no runtime dependencies** |
+| Godot addon zip (`addons/ronin_audio/`) | none; the folder carries its own `LICENSE` (MIT) and `THIRD_PARTY_NOTICES.md` |
 | Source repository | the above, plus the Barlow font files of the Godot demo and the studio's capture helper (both described below) |
 
 ## Fonts
@@ -104,6 +104,11 @@ These were implemented from their published descriptions. No code was copied.
 * **State-variable filter**: Andrew Simper's (Cytomic) trapezoidal form of the 2-pole filter.
 * **Loudness**: ITU-R BS.1770-4. The analog K-weighting parameters are those that reproduce the
   standard's 48 kHz coefficient table, as used by libebur128 and pyloudnorm.
+* **JSON in the Godot runtime** (`rjson.gd`): RFC 8259 as ECMAScript's `JSON.parse` reads it; decimal
+  numbers converted with correct rounding after William D. Clinger, "How to Read Floating Point Numbers
+  Accurately" (1990): the exact fast path, otherwise exact big-integer arithmetic.
+* **UTF-8 decoding in the Godot runtime**: invalid bytes read as U+FFFD as the WHATWG Encoding Standard's
+  UTF-8 decoder reads them.
 * **sfxr, bfxr, jsfxr, jfxr, ZzFX and ChipTone** were studied from their public descriptions for the
   research behind this project. None of their code, presets or parameter tables is used.
 

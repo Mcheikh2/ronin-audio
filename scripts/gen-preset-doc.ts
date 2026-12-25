@@ -137,9 +137,13 @@ Godot runtime read the same files and render them to the same samples.
 * Limits: ${MAX_VOICES} voices, ${MAX_SECONDS} s of sound (including delay echoes), 16 arpeggio steps, ${MAX_PRESET_BYTES / 1024} KiB of JSON.
 * The preset hash in a batch manifest is the SHA-256 of the preset's canonical JSON: every field
   present, keys sorted, no spaces.
-* Files are UTF-8; a byte order mark at the start is ignored. The Godot runtime reads JSON with
-  Godot's parser, which also accepts a few things the TypeScript validator refuses (a trailing comma, a
-  \`\\u0000\` escape, which it reads as U+FFFD): check a hand-edited preset with \`ronin-audio validate\`.
+* Files are UTF-8 (an invalid byte sequence reads as U+FFFD); a byte order mark at the start is
+  ignored. The JSON is read strictly, as JavaScript's \`JSON.parse\` reads it: no trailing commas, no
+  comments, no numbers such as \`01\`, \`1.\` or \`.5\`, no raw control characters in text. Every runtime
+  takes the same decision on a file and reads every number as the same double (the Godot runtime has
+  its own JSON reader for this since 0.3.0). The Godot runtime refuses three inputs as invalid JSON that
+  the TypeScript validator refuses for their content: a \`\\u0000\` escape, a lone UTF-16 surrogate such
+  as \`\\ud800\`, and nesting deeper than 64 levels.
 
 ## An example
 

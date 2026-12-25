@@ -1,6 +1,7 @@
 /**
  * Runs every check in order and saves the whole output to tests/last-run.txt:
- * typecheck, unit + CLI tests, the browser test, the GDScript tests and the parity test.
+ * typecheck, unit + CLI tests, the browser test, the GDScript tests, the render parity test and the
+ * validator parity test.
  *
  *   npm run test:all            (needs Chrome, and Godot 4.5 as for npm run parity)
  *
@@ -19,6 +20,7 @@ const STEPS: [name: string, script: string][] = [
   ["browser test", "test:ui"],
   ["GDScript tests", "test:godot"],
   ["parity", "parity"],
+  ["validator parity", "parity:validator"],
 ];
 
 const git = (args: string[]): string => {
@@ -61,6 +63,9 @@ for (const [name, script] of STEPS) {
   const f64 = output.match(/float64 samples bit-identical: (\d+\/\d+)/);
   const pcm = output.match(/16-bit PCM identical: (\d+\/\d+)/);
   if (f64 && pcm) counts.push(`float64 identical ${f64[1]}, PCM identical ${pcm[1]}`);
+  const decisions = output.match(/^decisions agree: (\d+\/\d+)\r?$/m);
+  const presets = output.match(/^accepted by both, normalised presets identical: (\d+\/\d+)\r?$/m);
+  if (decisions && presets) counts.push(`decisions agree ${decisions[1]}, accepted presets identical ${presets[1]}`);
   const ok = r.status === 0;
   failed ||= !ok;
   summary.push(`${ok ? "ok  " : "FAIL"} ${name.padEnd(20)} exit ${r.status}  ${seconds.toFixed(1).padStart(6)} s  ${counts.join("; ")}`);

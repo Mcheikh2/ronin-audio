@@ -20,10 +20,6 @@ order in which the maintainers would take them on.
 5. **A screen-reader pass of the web tool** with NVDA and VoiceOver. The controls have roles, labels and
    value text, but no screen reader was used to check them.
 6. **Firefox and Safari checks of the web tool.** Only Chrome 159 was tested.
-7. **One verdict for hand-edited presets in both runtimes.** Godot's JSON parser accepts a trailing comma
-   and reads a `\u0000` escape as U+FFFD, where the TypeScript validator refuses both (found by the
-   review of 0.1.0). Either the GDScript runtime gets its own strict JSON reader, or a test feeds the same
-   hostile files to both validators and the differences stay written down.
 
 ## Later
 

@@ -145,6 +145,15 @@ test("safeText escapes control and bidi characters", () => {
   assert.equal(safeText("abcdef", 3), "abc...");
 });
 
+test("safeText shortens by characters, as the Godot runtime does, never splitting a surrogate pair", () => {
+  // An unknown key of 30 emoji and a letter is 31 characters (61 UTF-16 units): within the 40 kept.
+  const key = "\u{1F600}".repeat(30) + "x";
+  assert.equal(safeText(key, 40), key);
+  assert.deepEqual(errorsOf({ ...base, [key]: 1 }), [`${key}: unknown key`]);
+  const long = "\u{1F600}".repeat(41);
+  assert.equal(safeText(long, 40), "\u{1F600}".repeat(40) + "...");
+});
+
 test("canonical JSON is stable and saving round-trips", () => {
   for (const [, text] of presetFiles()) {
     const r = parsePresetText(text);

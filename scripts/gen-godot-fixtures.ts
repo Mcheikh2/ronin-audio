@@ -21,6 +21,74 @@ function hex(x: number): string {
 
 type Case = [string, string]; // [input bits, output bits]
 
+/** x = m * 2^e exactly, for a positive finite double. */
+function decompose(x: number): { m: bigint; e: number } {
+  const b = new DataView(new ArrayBuffer(8));
+  b.setFloat64(0, x, false);
+  const bits = b.getBigUint64(0, false);
+  const be = Number((bits >> 52n) & 0x7ffn);
+  const frac = bits & ((1n << 52n) - 1n);
+  return be === 0 ? { m: frac, e: -1074 } : { m: frac | (1n << 52n), e: be - 1075 };
+}
+
+/**
+ * Number texts and the double JavaScript's JSON.parse reads from each (correctly rounded, ties to even).
+ * The GDScript reader (godot/addons/ronin_audio/rjson.gd) must read the same double from every text.
+ */
+function jsonNumbers(): Case[] {
+  const texts: string[] = [
+    "0", "-0", "0.0", "-0.0", "0e-999", "1", "-1", "0.1", "0.2", "0.3", "1e23", "1e22", "9007199254740993", "9007199254740995",
+    "1.7976931348623157e308", "1.7976931348623158e308", "1.7976931348623159e308", "2e308", "1e309", "8.98846567431158e307",
+    "4.9e-324", "5e-324", "2.4703282292062328e-324", "2.4703282292062327e-324", "1e-324", "2.2250738585072011e-308",
+    "2.2250738585072012e-308", "2.2250738585072014e-308", "7.038531e-26", "123456789012345678901234567890", "1e-400",
+    "1.00000000000000011102230246251565404236316680908203125", "1.00000000000000011102230246251565404236316680908203124",
+    "1.00000000000000011102230246251565404236316680908203126", "440.00005", "0.00005", "19999.99995", "1E2", "1e+2", "-1e-2",
+    "4.4e999999999999", "1e-999999999999", "0.000000000000000000000000000000000001", "100000000000000000000000000000000000000",
+  ];
+  // Exact midpoints between neighbouring doubles (ties: round half to even), and decimals just above and
+  // just below them, for doubles from the smallest subnormal up to about 2^60.
+  const rng = new Rng(20261226, 9);
+  const u32 = (): number => rng.nextU32();
+  const tie = (x: number): void => {
+    const { m, e } = decompose(x);
+    const odd = 2n * m + 1n; // midpoint = odd * 2^(e - 1)
+    let digits: string;
+    let exp10: number;
+    if (e - 1 >= 0) {
+      digits = (odd << BigInt(e - 1)).toString();
+      exp10 = 0;
+    } else {
+      digits = (odd * 5n ** BigInt(1 - e)).toString();
+      exp10 = e - 1;
+    }
+    texts.push(`${digits}e${exp10}`, `${digits}1e${exp10 - 1}`, `${(BigInt(digits) - 1n).toString()}9e${exp10 - 1}`);
+  };
+  for (const x of [Number.MIN_VALUE, 2 * Number.MIN_VALUE, 2.2250738585072009e-308, 2.2250738585072014e-308, 1, 0.1, 440]) tie(x);
+  for (let i = 0; i < 120; i++) {
+    const b = new DataView(new ArrayBuffer(8));
+    b.setUint32(0, ((1023 - 60 + (u32() % 120)) << 20) | (u32() & 0xfffff), false);
+    b.setUint32(4, u32(), false);
+    tie(b.getFloat64(0, false));
+  }
+  // Random decimals: 1 to 25 significant digits, exponents across the whole range, several spellings.
+  for (let i = 0; i < 600; i++) {
+    const nd = 1 + (u32() % 25);
+    let digits = String(1 + (u32() % 9));
+    for (let k = 1; k < nd; k++) digits += String(u32() % 10);
+    const sign = u32() % 4 === 0 ? "-" : "";
+    const e = (u32() % 660) - 340;
+    const form = u32() % 3;
+    if (form === 0 || Math.abs(e) > 30) texts.push(`${sign}${digits[0]}${nd > 1 ? "." + digits.slice(1) : ""}e${e}`);
+    else if (form === 1) texts.push(`${sign}${digits}e${e - nd}`);
+    else {
+      const point = e + 1; // digits[0] sits at 10^e
+      const text = point <= 0 ? "0." + "0".repeat(-point) + digits : point >= nd ? digits + "0".repeat(point - nd) : digits.slice(0, point) + "." + digits.slice(point);
+      texts.push(sign + text);
+    }
+  }
+  return texts.map((t) => [t, hex(JSON.parse(t) as number)]);
+}
+
 function cases(inputs: number[], f: (x: number) => number): Case[] {
   return inputs.map((x) => [hex(x), hex(f(x))]);
 }
@@ -104,6 +172,7 @@ export function generate(): string {
     loudnessGain,
     rng,
     hash32: hashes,
+    jsonNumbers: jsonNumbers(),
   };
   return JSON.stringify(fixture, null, 1) + "\n";
 }

@@ -23,30 +23,31 @@
     "Godot tools programmer"
   ],
   "status": "alpha",
-  "status_note": "Version 0.2.0, 2026-12-25. Reviewed independently (verify agent, wave 2): build, tests, parity and performance claims of 0.1.0 reproduced from a fresh clone, then four defects fixed (loudness normalisation up to 2.4 dB off target for presets with quiet tails, serve following a directory junction out of its folder, a byte-order-mark and lone-surrogate mismatch between the two validators, key hints in accessible names). 89 unit and CLI tests, 10 browser checks, 290 GDScript checks and 17 demo checks pass; parity 112 of 112 bundled renders and 708 of 708 on a 118-preset review corpus at 8 to 192 kHz. Release files rebuilt as 0.2.0. Tested on Windows 11 x64 only; no person has listened to the sounds; other systems, Godot exports and other browsers are untested.",
+  "status_note": "Version 0.3.0, 2026-12-26. Reviewed independently on 2026-12-25 (verify agent, wave 2), then a wave-3 hygiene pass on 2026-12-26: the Godot runtime now reads preset files as the TypeScript validator does (its own strict JSON reader with correctly rounded numbers, and Node's UTF-8 decoding); a new validator parity test gives 3 084 files to both and finds no difference, where 0.2.0 differed on 133. Also: both validators shorten text by characters, the web tool's preset list shows the rendered length and its readouts never show -0.00, the 10 000-file batch limit is tested, and the addon folder carries LICENSE and THIRD_PARTY_NOTICES.md. 94 unit and CLI tests, 11 browser checks, 389 GDScript checks and 17 demo checks pass; parity 112 of 112; validator parity 3 084 of 3 084. Release files rebuilt as 0.3.0. Tested on Windows 11 x64 only; no person has listened to the sounds; other systems, Godot exports and other browsers are untested.",
   "working": [
     "Deterministic TypeScript renderer with no Web Audio and no platform math in the render path: 3 voices; sine, triangle, PolyBLEP saw and square with duty; white, pink, brown and metal noise; ADSR with hold and curves; slide, vibrato, arpeggio; resonant low-, high- and band-pass filters; distortion, bit crusher with downsampling, delay; DC blocker, click-free ends, loop crossfade (tests/unit/synth.test.ts, dmath.test.ts, lint.test.ts)",
     "Loudness normalisation to -18 LUFS (BS.1770-style, defined for sounds under 400 ms) under a -1 dBFS ceiling, measured again after the gain so quiet tails crossing the -70 LUFS gate no longer pull it off target (tests/unit/loudness.test.ts, quality.test.ts; GDScript test_loudness_correction; fixed by the review in 0.2.0)",
     "Versioned JSON preset format with validation, defaults and grid snapping; a leading byte order mark is ignored and lone UTF-16 surrogates are refused in both runtimes; 56 original presets, 7 per category (tests/unit/preset.test.ts, docs/PRESET_FORMAT.md)",
+    "The Godot runtime reads preset files as the TypeScript validator does: a strict JSON reader with correctly rounded numbers (addons/ronin_audio/rjson.gd) and Node's UTF-8 decoding of the file bytes (RoninAudio.load_preset). On 3 084 files, from the bundled presets to invalid UTF-8, grammar edge cases, crafted numbers and seeded fuzz, both give the same decision, the same normalised preset to the bit and the same fields in their errors; 0.2.0 differed on 133 (npm run parity:validator; GDScript tests with 1 025 number texts read by V8; screenshots wave3-validator-parity and wave3-validator-parity-0.2.0)",
     "Seeded generators for hit, jump, pickup, laser, explosion, UI click, footstep and ambience, and seeded mutation (tests/unit/determinism.test.ts, tests/e2e/ui.test.ts)",
     "Own 16-bit PCM WAV encoder and decoder at 44.1 and 48 kHz with smpl loop points, checked byte for byte and against the wavefile decoder (tests/unit/wav.test.ts)",
-    "Batch CLI from a preset folder, a seed range or mutations, with manifest.json (seed, preset hash, loudness, WAV hash), byte-identical on re-runs; render, validate, measure (tests/cli/cli.test.ts, screenshot 08)",
-    "Web tool on 127.0.0.1:47340: category browser, keyboard-operable knobs and faders with readouts, randomise, mutate, undo, waveform, spectrum and spectrogram, playback, WAV export equal bit for bit to the Node render, preset open, save and drop (tests/e2e/ui.test.ts, screenshots 01 to 04 and review-web-hit; the review's 25-step browser walk-through)",
+    "Batch CLI from a preset folder (up to 10 000 files; one more is refused before any file is read), a seed range or mutations, with manifest.json (seed, preset hash, loudness, WAV hash), byte-identical on re-runs; render, validate, measure (tests/cli/cli.test.ts, screenshot 08)",
+    "Web tool on 127.0.0.1:47340: category browser, keyboard-operable knobs and faders with readouts, randomise, mutate, undo, waveform, spectrum and spectrogram, playback, WAV export equal bit for bit to the Node render, preset open, save and drop; the preset list gives the length the render has at the chosen rate (tests/e2e/ui.test.ts, tests/unit/format.test.ts, screenshots 01 to 04, review-web-hit and wave3-web-length-readout; the review's 25-step browser walk-through)",
     "Local server limits: 127.0.0.1 only, GET and HEAD only, Host check, no path outside the app folder and no file whose real path is outside it (a directory junction inside the folder gives 404 since 0.2.0), strict CSP (tests/cli/serve.test.ts, release check)",
     "Godot runtime rendering presets to AudioStreamWAV with loop points; 112 of 112 bundled renders bit-identical to TypeScript (npm run parity, docs/parity-report.json, screenshot 09), and 708 of 708 on the review corpus of 118 other presets at 8, 22.05, 44.1, 48, 96 and 192 kHz (node scripts/parity-corpus.ts, then node scripts/parity.ts --presets scratch/parity-corpus; screenshot review-parity-corpus)",
     "Godot demo scene rendering all 56 presets and playing them by key and list (godot/tests/demo_test.gd, screenshots 05 to 07 and review-godot-ambience-loop)",
     "Quality rules on every preset at both rates: no clipping, no DC, silent ends, loudness on target, even loop seams (tests/unit/quality.test.ts)",
     "Text contrast of at least 4.5:1 in the web tool and the Godot demo (tests/unit/contrast.test.ts)",
-    "Release files: npm tarball, Godot addon zip and source zip built by scripts/release.sh, reproducible; rebuilt as 0.2.0 by the review from its last commit and checked (builds/ronin-audio/BUILD.txt, VERIFICATION.md)"
+    "Release files: npm tarball, Godot addon zip (with LICENSE and THIRD_PARTY_NOTICES.md inside addons/ronin_audio/) and source zip built by scripts/release.sh, reproducible; rebuilt as 0.3.0 by the wave-3 pass from its last commit and checked (builds/ronin-audio/BUILD.txt, VERIFICATION.md)"
   ],
   "missing": [],
   "untested": [
     "Linux and macOS, and bit-identical parity on them",
     "The CI workflow in .github/workflows/ci.yml (written, never run)",
-    "Exported Godot games (no export templates on the build machine)",
+    "Exported Godot games (export templates are now in the workspace's tools folder, but no export was made)",
     "Browsers other than Chrome 159; screen readers, zoom and reflow, forced colours",
     "Memory use of the GDScript runtime",
-    "Symbolic links to files in serve and in batch input folders (directory junctions are tested), and the 10 000-file limit of batch input",
+    "Symbolic links to files in serve and in batch input folders (directory junctions are tested; Windows refuses to create a file symbolic link without administrator rights or Developer Mode)",
     "Listening: no person judged the sounds by ear"
   ],
   "known_limitations": [
@@ -56,7 +57,8 @@
     "The GDScript runtime is about 13 to 23 times slower than the TypeScript renderer; a 4 to 5 s ambience takes about half a second in Godot",
     "A looping preset with long attack or release ramps dips once per loop; the bundled presets and the generator use none, but the renderer does not prevent it",
     "No import of sfxr, bfxr or ZzFX parameter strings",
-    "The Godot runtime parses JSON with Godot's parser, which accepts a trailing comma and reads a \\u0000 escape as U+FFFD where the TypeScript validator refuses both; hand-edited presets should be checked with ronin-audio validate"
+    "Reading a preset in Godot takes about 0.47 ms instead of the 0.2 ms of Godot's own parser, because the strict reader is written in GDScript; the slowest 64 KiB file measured (thousands of long numbers) about 0.2 s",
+    "Three inputs a Godot string cannot hold (a \\u0000 escape, a lone surrogate, nesting past 64 levels) are refused as invalid JSON in Godot and for their content in TypeScript: the same decision, different messages"
   ],
   "dependencies": [
     "None at run time: the npm package has no dependencies",
@@ -65,24 +67,24 @@
     "Godot 4.5 for the addon",
     "Development only: typescript, vite, playwright-core, wavefile, @fontsource/barlow-semi-condensed, @types/node (THIRD_PARTY_NOTICES.md)"
   ],
-  "install": "npm install ./ronin-audio-0.2.0.tgz (from builds/ronin-audio). From source: npm ci && npm run build. Godot: unzip ronin-audio-godot-addon-0.2.0.zip into the project folder.",
+  "install": "npm install ./ronin-audio-0.3.0.tgz (from builds/ronin-audio). From source: npm ci && npm run build. Godot: unzip ronin-audio-godot-addon-0.3.0.zip into the project folder.",
   "launch": "npx ronin-audio serve (web tool on http://127.0.0.1:47340); npx ronin-audio batch <preset-folder> -o <out>; Godot demo: godot --path godot",
   "test_command": "npm run test:all",
   "build": {
     "ran": true,
     "ok": true,
     "command": "npm run build; release files: bash scripts/release.sh ../../builds/ronin-audio",
-    "artifact": "builds/ronin-audio/ronin-audio-0.2.0.tgz",
-    "date": "2026-12-25"
+    "artifact": "builds/ronin-audio/ronin-audio-0.3.0.tgz",
+    "date": "2026-12-26"
   },
   "tests": {
     "ran": true,
-    "passed": 406,
+    "passed": 511,
     "failed": 0,
     "skipped": 0,
     "command": "npm run test:all",
     "log": "tests/last-run.txt",
-    "date": "2026-12-25"
+    "date": "2026-12-26"
   },
   "screenshots": [
     {
@@ -168,6 +170,24 @@
       "caption": "Review: the Godot demo with the 0.2.0 GDScript runtime, windowed: Rain on Glass playing as a forward loop at -18.0 LUFS; 56 presets rendered, 53.1 s of audio in 5.07 s of GDScript time",
       "kind": "godot",
       "command": "cd godot && bash \"$GODOT_ISO\" --path . --resolution 1600x900 --audio-driver Dummy -- --ronin-shots=\"<absolute folder>\" (the tour's godot-3-ambience-loop.png, copied)"
+    },
+    {
+      "file": "docs/screenshots/wave3-web-length-readout.png",
+      "caption": "The 0.3.0 web tool with the Body Blow hit at 48 kHz: the preset list gives each sound the length the Length readout shows after the render (Body Blow 181 ms in both; 0.2.0 listed 180 ms, see review-web-hit)",
+      "kind": "browser",
+      "command": "npm run build && node dist/cli/main.js serve --port 47346, then node \"$RONIN_ROOT/tools/shot-web.mjs\" --url \"http://127.0.0.1:47346/?mute=1&preset=hit/body-blow\" --out docs/screenshots/wave3-web-length-readout.png --width 1440 --height 900 --wait-for \"body[data-ready=true]\" --wait-ms 600 --fail-on-error"
+    },
+    {
+      "file": "docs/screenshots/wave3-validator-parity.png",
+      "caption": "Validator parity at 0.3.0: 3 084 preset files read by the TypeScript validator and the Godot runtime, every group in agreement (3 084 of 3 084 decisions, 2 079 of 2 079 accepted presets identical bit for bit, 434 of 434 content refusals naming the same fields)",
+      "kind": "terminal",
+      "command": "node \"$RONIN_ROOT/tools/termshot.mjs\" --out docs/screenshots/wave3-validator-parity.png --cwd . --title \"npm run parity:validator at 0.3.0: 3 084 preset files read by the TypeScript validator and the Godot runtime\" -- \"node scripts/validator-parity.ts\""
+    },
+    {
+      "file": "docs/screenshots/wave3-validator-parity-0.2.0.png",
+      "caption": "The same corpus against the 0.2.0 Godot addon, before the fix: 133 files differ, 47 of them in the decision (the exit 0 shown is that of the sed and cut the output was piped through; the test exited 1)",
+      "kind": "terminal",
+      "command": "git archive e37bbd0 godot/project.godot godot/addons | tar -x -C scratch/addon-0.2.0 --strip-components=1, a copy of godot/tests/validator_parity.gd in its tests/, then node \"$RONIN_ROOT/tools/termshot.mjs\" --out docs/screenshots/wave3-validator-parity-0.2.0.png --cwd . --title \"the same corpus against the 0.2.0 Godot addon (before): the summary and the first differences\" -- \"node scripts/validator-parity.ts --godot-project=scratch/addon-0.2.0 | sed -n '1,30p' | cut -c1-190\""
     }
   ],
   "performance": [
@@ -242,6 +262,12 @@
       "value": "1156 s of audio in 90.6 s of GDScript time (12.8 times real time); TypeScript 3.46 s for the same",
       "method": "node scripts/parity.ts --presets scratch/parity-corpus --rates 8000,22050,44100,48000,96000,192000 (screenshot review-parity-corpus)",
       "date": "2026-12-25"
+    },
+    {
+      "metric": "Godot: reading preset JSON, Godot's parser (0.2.0) against the strict reader rjson.gd (0.3.0)",
+      "value": "56 demo presets: 1.1 ms against 11.0 to 12.7 ms, read and checked 10.6 to 12.9 ms against 26.0 to 26.3 ms; slowest 64 KiB text measured (81 numbers of 800 digits): under 0.1 ms against 99 to 193 ms; 32 466 one-digit numbers: 1.7 to 2.1 ms against 112 to 126 ms",
+      "method": "bash \"$GODOT_ISO\" --headless --path godot -s res://tests/parse_bench.gd: headless Godot 4.5.1, each set read five times and the median printed; three runs at 0df5899, range given (VERIFICATION.md, Wave 3 improvements)",
+      "date": "2026-12-26"
     }
   ],
   "blockers": [],
@@ -249,22 +275,21 @@
     "Run the CI workflow, and the parity test on Linux and macOS",
     "Loops that cannot dip: the renderer ignores envelope ramps on looping presets",
     "A Godot import plugin for preset files",
-    "Test exported Godot builds once export templates are available",
-    "A screen-reader pass of the web tool; Firefox and Safari",
-    "Make the Godot runtime refuse what the TypeScript validator refuses (trailing commas, \\u0000), or check both validators against the same hostile files in a test"
+    "Test exported Godot builds (export templates are now available in the workspace)",
+    "A screen-reader pass of the web tool; Firefox and Safari"
   ],
   "review": {
     "verdict": "verified-with-issues",
     "by": "verify agent, wave 2",
     "date": "2026-12-25",
     "open_issues": [
-      "low: the Godot runtime accepts a trailing comma and a \\u0000 escape (read as U+FFFD) that the TypeScript validator refuses; documented, not fixed",
       "low: tested on Windows 11 x64 only; Linux, macOS, Godot exports, other browsers and screen readers untested; the CI workflow never ran",
       "low: no person has listened to the sounds; quality is measured only",
-      "low: symbolic links to files and the 10 000-file batch limit are untested",
+      "low: symbolic links to files in serve and batch input are untested (Windows refuses to create one without administrator rights or Developer Mode); the 10 000-file batch limit is tested since 0.3.0",
       "low: very short random presets can keep a DC offset above the 0.003 limit the bundled presets meet (4.4e-3 for a 67 ms sound at 8 kHz in the review's fuzz)",
-      "low (cosmetic): the web tool's DC readout can show -0.00, and the preset list rounds lengths to 10 ms (180 ms) where the readout shows 181 ms"
+      "low: reading a preset in the Godot runtime is slower since 0.3.0 (about 0.47 ms instead of 0.2 ms per bundled preset, up to about 0.2 s for the slowest 64 KiB file measured)",
+      "low: a \\u0000 escape, a lone surrogate and nesting past 64 levels are refused as invalid JSON in Godot and for their content in TypeScript; same decision, different messages"
     ]
   },
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

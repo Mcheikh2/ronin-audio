@@ -143,7 +143,7 @@ $AudioStreamPlayer.play()
 
 GDScript renders about 10 times faster than real time on the test machine (53 s of audio in about 5 s),
 so render at load time or on a thread. The demo project in `godot/` does that for all 56 presets:
-`godot --path godot`. Exported games were not tested (no export templates on the build machine).
+`godot --path godot`. Exported games were not tested (no export has been made yet).
 
 ## Configuration
 

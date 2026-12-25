@@ -259,7 +259,7 @@ no difference in 3 084 files, and `npm run test:all` runs it.
   invalid JSON. `JSON.parse` accepts them and the TypeScript validator then refuses the preset for its
   content (a name with a control character, a name with a lone surrogate, an unknown key), so the
   decision is the same and only the message differs. Nesting is cut at 64 levels; a preset nests 5 deep.
-* The reader costs time: on the build machine the 56 demo presets take about 8 to 12 ms to read instead
+* The reader costs time: on the build machine the 56 demo presets take about 11 to 13 ms to read instead
   of about 1 ms with Godot's parser, and the slowest 64 KiB file measured (thousands of 17-digit or
   800-digit numbers) about 0.1 to 0.2 s instead of under 1 ms. Rendering one bundled preset takes 10 ms to
   0.5 s, so reading stays a small part of loading. Measured with `res://tests/parse_bench.gd`.

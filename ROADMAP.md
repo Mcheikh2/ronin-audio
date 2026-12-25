@@ -3,7 +3,7 @@
 This is a plan, not a promise. There are no dates. Each item says why it matters. The order is the
 order in which the maintainers would take them on.
 
-## Next (0.3)
+## Next (0.4)
 
 1. **Run the CI workflow and check parity off Windows.** `.github/workflows/ci.yml` is written but has
    never run. Bit-identical output was measured only on Windows x86-64. A run on Linux x86-64 and on
@@ -16,7 +16,8 @@ order in which the maintainers would take them on.
    time, so a game pays no render cost at run time and can still keep the small preset in version
    control.
 4. **Test exported Godot builds** (desktop and web). The runtime was tested only in the Godot 4.5.1
-   editor binary, headless and windowed, because no export templates were installed on the build machine.
+   editor binary, headless and windowed. Export templates are now in the workspace's tools folder, but no
+   export has been made yet.
 5. **A screen-reader pass of the web tool** with NVDA and VoiceOver. The controls have roles, labels and
    value text, but no screen reader was used to check them.
 6. **Firefox and Safari checks of the web tool.** Only Chrome 159 was tested.

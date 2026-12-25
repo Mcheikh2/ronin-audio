@@ -236,3 +236,130 @@ and `scratch/` was deleted.
 | low | Symbolic links to files (in `serve` and batch input) and the 10 000-file batch limit are untested. |
 | low | Very short random presets can keep a DC offset above the 0.003 the bundled presets meet (4.4e-3 for a 67 ms sound at 8 kHz). |
 | low | Cosmetic: the DC readout can show "-0.00"; the preset list and the readout round lengths differently. |
+
+## Wave 3 improvements (2026-12-26)
+
+The wave-3 hygiene pass (agent H2b: Godot, audio, TypeScript and release engineering) on the same
+Windows 11 machine, shared with other agents' builds, so times vary between runs. Starting point: 0.2.0 at
+e37bbd0, clean tree. Every number below comes from a command run in this pass; the commands ran from the
+project folder with `source tools/env.sh` of the workspace, and with TMP, TEMP and TMPDIR pointed at the
+git-ignored `scratch/tmp/`.
+
+### Changes and why
+
+1. **Validator parity between the Godot runtime and the TypeScript core** (the first open issue of
+   section 10). Before changing anything, a new test, `scripts/validator-parity.ts` with
+   `godot/tests/validator_parity.gd` (`npm run parity:validator`, now a step of `npm run test:all`), gives
+   the same 3 084 preset files to both validators: the bundled presets, the same presets in other layouts
+   and number spellings, JSON at and past the edges of the grammar, every schema field at and past its
+   limits, invalid UTF-8 (16 hand-picked and 1 500 seeded random byte sequences), the size limits,
+   numbers crafted on both sides of the 1/10 000 snapping grid, 200 long random numbers and 600 seeded
+   random edits of the bundled presets. It compares the decision, the normalised preset field by field
+   with every number as its IEEE-754 bits, and the fields the errors name. Against the 0.2.0 addon it
+   found **133 differences**, far more than the two documented: Godot's parser treats any control
+   character as white space, accepts `01`, `1.` and `-.5`, lets raw tabs into text, reads
+   1e-999999999999 as infinity and -5e-324 as -0, and rounds some long numbers to the neighbouring double,
+   so 9 of 21 crafted numbers snapped to another grid value than in TypeScript (a different sound);
+   `FileAccess.get_as_text()` drops a second byte order mark, stops at a NUL byte and reads the bytes F5
+   to FD as the start of a long UTF-8 sequence (65 of the 1 500 random byte sequences). The fix is a
+   strict JSON reader for the addon, `addons/ronin_audio/rjson.gd` (the grammar of `JSON.parse`, numbers
+   converted with correct rounding: Clinger's exact fast path, otherwise exact big-integer arithmetic,
+   round half to even), and `RPreset.parse_bytes()` with `RoninAudio.load_preset()`, which decode file
+   bytes as Node does. Three inputs a Godot string cannot hold (`\u0000`, a lone surrogate, nesting past
+   64 levels) are refused as invalid JSON in Godot and for their content in TypeScript: the same
+   decision, tagged in the corpus (12 files). Decision D27.
+2. **`safeText()` counts characters** (TypeScript): the parity test found that the two validators named an
+   unknown key of 30 emoji differently (TypeScript cut it at 40 UTF-16 units, GDScript at 40 characters).
+3. **Web tool, the two cosmetic issues** of section 10: the preset list now shows the length the Length
+   readout shows after the render, at the chosen sample rate, and the DC offset and normalisation gain
+   readouts never show "-0.00". The list had shown the sum of the envelope times, without the renderer's
+   minimum envelope times or the delay echoes: off by 1 ms for most presets, and by 120 ms for Shield
+   Block (130 ms listed, 250 ms rendered at 44.1 kHz).
+4. **The 10 000-file limit of folder input** (an untested item of section 10) now has a CLI test. The
+   behaviour was already right; nothing in the code changed.
+5. **Licence files inside the addon folder**: `addons/ronin_audio/` holds `LICENSE` (MIT, as before) and
+   now `THIRD_PARTY_NOTICES.md` (no third-party material; the algorithms and references the code
+   follows), so both are inside the addon zip.
+6. **Version 0.3.0** (D-026). Godot now refuses some files 0.2.0 accepted and reads a few numbers
+   differently, which the changelog counts as breaking. Every bundled preset renders the same samples:
+   parity 112 of 112.
+
+### Tests that failed before the change and pass after
+
+| Test | Before (0.2.0 code) | After (0.3.0) |
+| --- | --- | --- |
+| `node scripts/validator-parity.ts --godot-project=scratch/addon-0.2.0` (the 0.2.0 addon extracted with `git archive e37bbd0 godot/project.godot godot/addons \| tar -x -C scratch/addon-0.2.0 --strip-components=1`, the test script copied in), against `node scripts/validator-parity.ts` | exit 1: 133 of 3 084 files differ; decisions agree 3 037/3 084; accepted presets identical 2 004/2 078; content refusals naming the same fields 418/419 (screenshot `wave3-validator-parity-0.2.0.png`) | exit 0: all agree; 3 084/3 084; 2 079/2 079; 434/434 (screenshot `wave3-validator-parity.png`) |
+| GDScript `test_preset_json_is_read_as_javascript_reads_it` (13 checks through the public `parse_preset_text`), run against the 0.2.0 addon from a scratch copy | 12 of 13 failed (trailing commas, `0440`, `440.`, `-.5`, vertical tab, form feed and a raw tab accepted, `\u0000` accepted, 1e-999999999999 read as infinity, -5e-324 accepted, the midpoint number snapped to 440 instead of 440.0001) | 13 of 13 pass |
+| `tests/unit/preset.test.ts` "safeText shortens by characters..." | failed: 20 emoji and "..." | passes |
+| `tests/unit/format.test.ts` and the browser test "the preset list shows the length the Length readout shows" | the 0.2.0 list differed from the readout for 8 of the 49 bundled one-shots at 44.1 kHz and 18 at 48 kHz (computed by the unit test); `review-web-hit.png` shows Body Blow listed at 180 ms beside a 181 ms readout | equal for all 49 at both rates; the browser reads 181 ms in the list and in the readout (`wave3-web-length-readout.png`) |
+
+New tests of new code (they could not run before it existed): `test_json_numbers_match_javascript` (1 025
+number texts with the doubles V8's `JSON.parse` gives, from `scripts/gen-godot-fixtures.ts`: exact
+midpoints between doubles, decimals just above and below them, subnormals, overflow, 600 random
+decimals), `test_json_grammar_is_strict` (16 texts accepted, 52 refused, the error's line and column),
+`test_file_bytes_are_decoded_as_node_decodes_them` and `test_load_preset`. All pass.
+
+### Measurements
+
+Reading time in Godot, `godot/tests/parse_bench.gd` (headless Godot 4.5.1; each set read five times, the
+median printed; three runs of the script at 0df5899, the range given). "Godot JSON" is the reader of
+0.2.0, "rjson.gd" the reader of 0.3.0; "+ check" adds the validation both use.
+
+| Texts | Godot JSON (0.2.0) | rjson.gd (0.3.0) | Godot JSON + check | rjson + check |
+| --- | --- | --- | --- | --- |
+| the 56 demo presets, one read each | 1.1 ms | 11.0 to 12.7 ms | 10.6 to 12.9 ms | 26.0 to 26.3 ms |
+| 64 KiB: a preset and 65 000 spaces | 0.1 ms | 5.5 to 6.0 ms | 0.2 to 0.3 ms | 6.3 to 6.5 ms |
+| 64 KiB: 32 466 one-digit numbers | 1.7 to 2.1 ms | 112 to 126 ms | 2.0 to 2.2 ms | 119 to 142 ms |
+| 64 KiB: 3 246 numbers of 17 digits | 0.2 to 0.3 ms | 111 to 115 ms | 0.3 ms | 94 to 117 ms |
+| 64 KiB: 81 numbers of 800 digits | under 0.1 ms | 99 to 193 ms | 0.1 to 0.2 ms | 103 to 198 ms |
+| 64 KiB: a name of 65 000 letters | 0.8 to 1.2 ms | 5.2 to 10.6 ms | 1.1 to 1.4 ms | 5.5 to 9.7 ms |
+
+So reading and checking a bundled preset costs about 0.47 ms instead of about 0.2 ms, and the slowest
+64 KiB file measured about 0.2 s instead of about 2 ms. The Godot demo rendered the whole library of 56
+presets at 44.1 kHz in 4.35 s headless at 0.2.0 (section 4), about 78 ms a preset, so loading stays
+dominated by rendering. A first version of the number conversion, which
+divided bit by bit, took 385 ms on the 17-digit file; estimating the quotient in floating point and
+correcting it exactly brought that to about 0.1 s, with the same test results.
+
+Test counts: `npm run test:all` at 1246cf5 (0.2.0) counted 89 unit and CLI tests, 10 browser checks, 290
+GDScript checks and 17 demo checks (406); at 07c2c19 (0.3.0) 94, 11, 389 and 17 (511), plus parity 112 of
+112 and the new validator parity, 3 084 of 3 084.
+
+### Commands run and their results
+
+| Command | Result |
+| --- | --- |
+| `node scripts/validator-parity.ts --godot-project=scratch/addon-0.2.0` (before) | exit 1, 133 of 3 084 differ |
+| `node scripts/validator-parity.ts` (after) | exit 0, "validator parity: all agree" |
+| `node scripts/gen-godot-fixtures.ts` | wrote `godot/tests/fixtures/core.json` with the 1 025 JSON numbers; `tests/unit/lint.test.ts` checks it is current |
+| `bash "$GODOT_ISO" --headless --path . --import` (in `godot/`) | exit 0; wrote the `.uid` files of the three new scripts |
+| `bash "$GODOT_ISO" --headless --path . -s res://tests/parse_bench.gd`, three times | exit 0 each; the table above |
+| `bash "$RONIN_ROOT/tools/mem-guard.sh" 3`, then `npm run build` | 19 266 MB available; build exit 0 |
+| `npm run test:all` at 0df5899 | exit 0: typecheck ok; 94, 11, 389 and 17 passed, 0 failed; parity 112/112; validator parity 3 084/3 084 |
+| `npm run test:all` at 07c2c19 (`tests/last-run.txt`) | exit 0, "RESULT: ALL PASSED", the same counts |
+| `node dist/cli/main.js serve --port 47346`, then `shot-web` | the capture `wave3-web-length-readout.png`; the server stopped by its process id |
+| `fs.symlinkSync(target, link, "file")` in Node, to test symbolic links to files | EPERM: Windows makes file symbolic links only with administrator rights or Developer Mode; not tested |
+
+A first full run failed twice and was fixed before the runs above: the lint test that keeps engine math
+out of the addon flagged `pow()` in the reader's quotient estimate (replaced by exact scaling with powers
+of two), and the new browser check left the preset it clicked playing, which broke the next check (it now
+runs last and stops playback).
+
+### Release files
+
+Rebuilt from the commit that adds this section with `bash scripts/release.sh ../../builds/ronin-audio`;
+the 0.2.0 files were deleted. `builds/ronin-audio/BUILD.txt` gives the commit, the checksums, the exact
+commands and the checks on the files (the npm tarball installed into an empty project in a scratch
+folder, the addon zip imported into an empty Godot project through godot-iso, with `LICENSE` and
+`THIRD_PARTY_NOTICES.md` inside `addons/ronin_audio/`).
+
+### Still open
+
+| Severity | Issue |
+| --- | --- |
+| low | Tested on Windows 11 x64 only; Linux, macOS, parity there, other browsers and screen readers are untested; the CI workflow never ran (needs a CI remote). Godot export templates are now installed in the workspace (D-024), but no export of the demo was made in this pass. |
+| low | No person has listened to the sounds; quality is measured only. |
+| low | Symbolic links to files in `serve` and in batch input are untested: Windows refuses to make one without administrator rights or Developer Mode (EPERM). Directory junctions are tested. |
+| low | Very short random presets can keep a DC offset above the 0.003 the bundled presets meet (4.4e-3 for a 67 ms sound at 8 kHz). Not changed: a fix changes renders and needs its own version and decision. |
+| low | Reading a preset in Godot is slower than with Godot's parser: about 0.47 ms instead of 0.2 ms per bundled preset, read and checked, and up to about 0.2 s for the slowest 64 KiB file measured (table above). |
+| low | Three inputs are refused at different stages (Godot: invalid JSON; TypeScript: invalid content): a `\u0000` escape, a lone surrogate, nesting past 64 levels. The decision is the same; the messages differ. |

@@ -197,3 +197,25 @@ The editor looks like a bench oscilloscope and signal generator: charcoal panels
 signal-yellow trace, engraved labels in Barlow Semi Condensed (bundled, OFL), knobs and faders with
 numeric readouts, no glow or gradients. The Godot demo uses the same palette and font so the two read as
 one product.
+
+## Decisions taken by the independent review (2026-12-25)
+
+These were taken by the verify agent of wave 2, which reviewed 0.1.0 and fixed what it found. The
+review record is [VERIFICATION.md](../VERIFICATION.md) in the project root.
+
+## D25. Loudness normalisation measures again after its gain
+
+0.1.0 computed one gain from the loudness of the sound at its own level. BS.1770's absolute gate
+(-70 LUFS) does not move with the gain, so blocks of a quiet tail can enter or leave the measure once the
+gain is applied. The review found renders up to 2.4 dB off target (a mutated Electric Field ambience at
+-15.61 LUFS instead of -18; a sine with voice and master gain at -30 dB at -19.31 LUFS), and a sound
+entirely below the gate at its own level (both gains at -48 dB) was not normalised at all and stayed
+near -96 dBFS. Every bundled preset was on target, so the tests did not see it.
+
+Now the renderer measures the gated loudness again at the new gain and corrects the gain up to three
+times, keeping the gain that came closest; a sound with no block above the gate starts from the mean of
+all its blocks. The blocks are K-weighted once and only rescaled, so the extra measurements cost little.
+A sound whose gated blocks do not change keeps its first gain bit for bit: every bundled preset renders
+the same samples as in 0.1.0 (the pinned digests did not change). Presets that missed the target render
+differently, which the changelog counts as a breaking change, hence 0.2.0. Digital silence still stays
+silent.

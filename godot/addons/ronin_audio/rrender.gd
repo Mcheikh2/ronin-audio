@@ -20,6 +20,8 @@ const MIN_RELEASE_SECONDS: float = 1.0 / 1000.0
 const DC_CUTOFF_HZ: float = 15.0
 const FADE_IN_SECONDS: float = 1.0 / 1000.0
 const FADE_OUT_SECONDS: float = 5.0 / 1000.0
+const LOUDNESS_TOLERANCE_DB: float = 1.0 / 100.0
+const LOUDNESS_PASSES: int = 4
 const MAX_FREQ_RATIO: float = 45.0 / 100.0
 const DUTY_MIN: float = 5.0 / 100.0
 const DUTY_MAX: float = 95.0 / 100.0
@@ -450,6 +452,32 @@ static func _peak_of(x: PackedFloat64Array) -> float:
 	return peak
 
 
+## loudnessGain in render.ts: the first estimate (from all blocks when none passes the absolute gate),
+## then up to three corrections measured at the new gain (the absolute gate does not move with the gain);
+## the gain that came closest to the target wins.
+static func _loudness_gain(blocks: PackedFloat64Array, target: float) -> float:
+	var lufs: float = RLoudness.gated_loudness(blocks, 1.0)
+	if not (lufs > -INF):
+		lufs = RLoudness.ungated_loudness(blocks)
+	if not (lufs > -INF):
+		return 1.0
+	var gain: float = RMath.db_to_gain(target - lufs)
+	var best: float = gain
+	var best_miss: float = INF
+	for _attempt in LOUDNESS_PASSES:
+		var after: float = RLoudness.gated_loudness(blocks, gain * gain)
+		if not (after > -INF):
+			break
+		var miss: float = absf(target - after)
+		if miss < best_miss:
+			best = gain
+			best_miss = miss
+		if miss <= LOUDNESS_TOLERANCE_DB:
+			break
+		gain = gain * RMath.db_to_gain(target - after)
+	return best
+
+
 ## Render a normalised preset (from RPreset.parse). Returns
 ## {"samples": PackedFloat64Array, "sample_rate": int, "loop_end": int (-1 when not looping), "norm_gain": float}.
 @warning_ignore("integer_division")
@@ -494,9 +522,7 @@ static func render(p: Dictionary, sample_rate: int) -> Dictionary:
 		if mode == "peak":
 			gain = RMath.db_to_gain(master["target"]) / peak
 		elif mode == "loudness":
-			var lufs: float = RLoudness.loudness(x, sample_rate)
-			if lufs > -INF:
-				gain = RMath.db_to_gain(float(master["target"]) - lufs)
+			gain = _loudness_gain(RLoudness.loudness_blocks(x, sample_rate), float(master["target"]))
 		var ceiling: float = RMath.db_to_gain(master["ceiling"])
 		if peak * gain > ceiling:
 			gain = ceiling / peak

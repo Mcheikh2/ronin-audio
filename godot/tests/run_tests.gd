@@ -22,7 +22,7 @@ func _init() -> void:
 	_fixture = JSON.parse_string(text)
 	var tests := [
 		"test_constants", "test_sin2pi", "test_exp2", "test_log2", "test_tan_pi", "test_db_to_gain",
-		"test_snap", "test_curve", "test_soft_clip", "test_k_weighting", "test_loudness", "test_rng",
+		"test_snap", "test_curve", "test_soft_clip", "test_k_weighting", "test_loudness", "test_loudness_correction", "test_rng",
 		"test_hash32", "test_valid_presets_parse", "test_invalid_presets_are_refused",
 		"test_newer_version_is_refused", "test_unsafe_text_is_refused", "test_length_limit",
 		"test_stream_format_and_loop", "test_bad_sample_rate", "test_load_stream_errors",
@@ -142,6 +142,21 @@ func test_loudness() -> void:
 			var key := "%s-%d" % [spec[0], fs]
 			var got := to_hex(RLoudness.loudness(x, fs))
 			_check(got == _fixture["loudness"][key], "loudness %s: %s, expected %s" % [key, got, _fixture["loudness"][key]])
+
+
+func test_loudness_correction() -> void:
+	# The quiet sines of tests/unit/quality.test.ts: the gain moves quiet blocks across the absolute gate, so it
+	# is measured again (0.1.0 landed 1.3 dB low at -30 dB and left the -48 dB sine near silence).
+	for spec: Array in [[-30.0, 44100], [-30.0, 48000], [-48.0, 48000]]:
+		var db: float = spec[0]
+		var fs: int = spec[1]
+		var p: Dictionary = Api.parse_preset({"format": "ronin-audio-preset", "version": 1, "voices": [{"wave": "sine", "freq": 440.0, "gain": db, "env": {"attack": 0.01, "decay": 0.1, "sustain": 0.5, "sustainTime": 0.3, "release": 0.2}}], "master": {"gain": db}})["preset"]
+		var rendered: Dictionary = RRender.render(p, fs)
+		var key := "sine%ddB-%d" % [int(db), fs]
+		var got := to_hex(rendered["norm_gain"])
+		_check(got == _fixture["loudnessGain"][key], "gain of %s: %s, expected %s" % [key, got, _fixture["loudnessGain"][key]])
+		var lufs: float = RLoudness.loudness(rendered["samples"], fs)
+		_check(absf(lufs + 18.0) < 0.01, "%s: %.3f LUFS" % [key, lufs])
 
 
 func test_rng() -> void:

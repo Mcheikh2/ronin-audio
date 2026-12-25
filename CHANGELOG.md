@@ -7,7 +7,21 @@ existing preset render different samples counts as a breaking change.
 
 ## Unreleased
 
-Nothing yet.
+Fixes from the independent review of 0.1.0 (see `VERIFICATION.md`).
+
+### Fixed
+
+- **Loudness normalisation lands on its target.** 0.1.0 computed one gain at the sound's own level; the
+  -70 LUFS absolute gate does not move with the gain, so presets with quiet tails landed up to 2.4 dB off
+  target, and a sound entirely below the gate was not normalised at all. The gain is now measured again
+  and corrected, in TypeScript and GDScript alike. Every bundled preset renders the same samples as in
+  0.1.0; presets that missed the target render differently (a breaking change by the rule above).
+
+### Added
+
+- `node scripts/parity.ts --presets <folder>` runs the parity test on any folder of presets, and
+  `node scripts/parity-corpus.ts` writes a corpus of 118 presets the bundled set does not cover
+  (generated, mutated, random, hand-made extremes, and presets that exercise the loudness correction).
 
 ## 0.1.0 - 2026-12-25
 

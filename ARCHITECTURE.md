@@ -62,8 +62,11 @@ flowchart LR
   and filter coefficients are held. The oscillator phase advances every sample.
 * Envelope stages have minimum lengths (attack 0.5 ms, decay 1 ms, release 1 ms), and one-shots get a
   1 ms fade-in and a 5 ms smoothstep fade-out with exact zeros at both ends: a preset cannot click.
-* Normalisation measures the integrated loudness (or the peak), computes one gain, and lowers it if the
-  peak would pass the ceiling. The gain is reported as `normGain`.
+* Normalisation measures the integrated loudness (or the peak) and computes a gain. For loudness it then
+  measures the gated loudness again at that gain and corrects it up to three times, because the -70 LUFS
+  absolute gate does not move with the gain; a sound with no block above the gate starts from the mean of
+  all its blocks ([D25](docs/DECISIONS.md)). The gain is lowered if the peak would pass the ceiling, and
+  is reported as `normGain`.
 * Loops skip the delay (an echo tail cannot wrap), and cross-fade their last `crossfade` seconds into the
   start with an equal-power curve; the loop is the whole result.
 * Length: the longest voice (start + stages), plus the delay tail for one-shots. The validator refuses

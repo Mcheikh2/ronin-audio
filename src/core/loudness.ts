@@ -85,41 +85,51 @@ function kWeightedSquares(x: Float64Array, sampleRate: number): Float64Array {
 }
 
 /**
- * Loudness in LUFS of a mono signal, or -Infinity when nothing passes the absolute gate (silence).
+ * Mean squares of the K-weighted 400 ms blocks (100 ms step), or a single block over the whole sound
+ * when it is shorter than one block. Empty for an empty signal.
  */
-export function loudness(x: Float64Array, sampleRate: number): number {
+export function loudnessBlocks(x: Float64Array, sampleRate: number): Float64Array {
   const n = x.length;
-  if (n === 0) return -Infinity;
+  if (n === 0) return new Float64Array(0);
   const sq = kWeightedSquares(x, sampleRate);
   const step = secondsToSamples(0.1, sampleRate);
   const block = step * 4;
+  if (n < block) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum = sum + sq[i]!;
+    const whole = new Float64Array(1);
+    whole[0] = sum / n;
+    return whole;
+  }
+  const steps = Math.floor(n / step);
+  const sub = new Float64Array(steps);
+  for (let k = 0; k < steps; k++) {
+    let sum = 0;
+    const from = k * step;
+    for (let i = from; i < from + step; i++) sum = sum + sq[i]!;
+    sub[k] = sum;
+  }
+  const blocks = new Float64Array(steps - 3);
+  for (let j = 0; j < steps - 3; j++) {
+    blocks[j] = (sub[j]! + sub[j + 1]! + sub[j + 2]! + sub[j + 3]!) / block;
+  }
+  return blocks;
+}
+
+/**
+ * Gated loudness in LUFS of blocks from loudnessBlocks, each multiplied by `power` (the square of a gain
+ * the signal would get; 1 measures the signal as it is), or -Infinity when nothing passes the absolute
+ * gate (silence).
+ */
+export function gatedLoudness(blocks: Float64Array, power: number): number {
   // Absolute gate as a mean-square threshold: 10^((-70 - LUFS_OFFSET) / 10).
   const absGate = exp2(((-70 - LUFS_OFFSET) / 10) * LOG2_10);
   let gatedSum = 0;
   let gatedCount = 0;
-  let blocks: Float64Array;
-  if (n < block) {
-    let sum = 0;
-    for (let i = 0; i < n; i++) sum = sum + sq[i]!;
-    blocks = new Float64Array(1);
-    blocks[0] = sum / n;
-  } else {
-    const steps = Math.floor(n / step);
-    const sub = new Float64Array(steps);
-    for (let k = 0; k < steps; k++) {
-      let sum = 0;
-      const from = k * step;
-      for (let i = from; i < from + step; i++) sum = sum + sq[i]!;
-      sub[k] = sum;
-    }
-    blocks = new Float64Array(steps - 3);
-    for (let j = 0; j < steps - 3; j++) {
-      blocks[j] = (sub[j]! + sub[j + 1]! + sub[j + 2]! + sub[j + 3]!) / block;
-    }
-  }
   for (let j = 0; j < blocks.length; j++) {
-    if (blocks[j]! > absGate) {
-      gatedSum = gatedSum + blocks[j]!;
+    const z = blocks[j]! * power;
+    if (z > absGate) {
+      gatedSum = gatedSum + z;
       gatedCount = gatedCount + 1;
     }
   }
@@ -129,7 +139,7 @@ export function loudness(x: Float64Array, sampleRate: number): number {
   let sum = 0;
   let count = 0;
   for (let j = 0; j < blocks.length; j++) {
-    const z = blocks[j]!;
+    const z = blocks[j]! * power;
     if (z > absGate && z > relGate) {
       sum = sum + z;
       count = count + 1;
@@ -137,4 +147,22 @@ export function loudness(x: Float64Array, sampleRate: number): number {
   }
   if (count === 0) return -Infinity;
   return LUFS_OFFSET + (10 * log2(sum / count)) / LOG2_10;
+}
+
+/**
+ * Loudness in LUFS of the mean of all blocks, without the gates, or -Infinity for digital silence.
+ * Normalisation starts from it when nothing passes the absolute gate at the sound's own level.
+ */
+export function ungatedLoudness(blocks: Float64Array): number {
+  let sum = 0;
+  for (let j = 0; j < blocks.length; j++) sum = sum + blocks[j]!;
+  if (!(sum > 0)) return -Infinity;
+  return LUFS_OFFSET + (10 * log2(sum / blocks.length)) / LOG2_10;
+}
+
+/**
+ * Loudness in LUFS of a mono signal, or -Infinity when nothing passes the absolute gate (silence).
+ */
+export function loudness(x: Float64Array, sampleRate: number): number {
+  return gatedLoudness(loudnessBlocks(x, sampleRate), 1);
 }

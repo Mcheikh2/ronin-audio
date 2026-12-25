@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { dmath, hash32, kWeighting, loudness, Rng } from "../src/core/index.ts";
+import { dmath, hash32, kWeighting, loudness, parsePreset, PRESET_FORMAT, PRESET_VERSION, render, Rng } from "../src/core/index.ts";
 
 export const FIXTURE_PATH = fileURLToPath(new URL("../godot/tests/fixtures/core.json", import.meta.url));
 
@@ -66,6 +66,20 @@ export function generate(): string {
       loud[`${name}-${fs}`] = hex(loudness(x, fs));
     }
   }
+  // Loudness normalisation whose gain moves quiet blocks across the absolute gate, so the gain is measured
+  // again (the quiet sines of tests/unit/quality.test.ts; at -48 dB nothing passes the gate before the
+  // gain): the final gain, bit for bit.
+  const loudnessGain: Record<string, string> = {};
+  for (const [db, fs] of [[-30, 44100], [-30, 48000], [-48, 48000]] as const) {
+    const quiet = parsePreset({
+      format: PRESET_FORMAT,
+      version: PRESET_VERSION,
+      voices: [{ wave: "sine", freq: 440, gain: db, env: { attack: 0.01, decay: 0.1, sustain: 0.5, sustainTime: 0.3, release: 0.2 } }],
+      master: { gain: db },
+    });
+    if (!quiet.ok) throw new Error(quiet.errors.join("; "));
+    loudnessGain[`sine${db}dB-${fs}`] = hex(render(quiet.preset, fs).normGain);
+  }
   const rng: Record<string, number[]> = {};
   for (const [seed, stream] of [[0, 0], [1, 1], [4294967295, 7], [123456789, 3]] as const) {
     const r = new Rng(seed, stream);
@@ -87,6 +101,7 @@ export function generate(): string {
     softClip: cases([-4, -3, -1.5, -0.2, 0, 0.7, 2.9, 3, 10], dmath.softClip),
     kWeighting: kw,
     loudness: loud,
+    loudnessGain,
     rng,
     hash32: hashes,
   };

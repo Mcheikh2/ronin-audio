@@ -72,40 +72,49 @@ static func _k_weighted_squares(x: PackedFloat64Array, sample_rate: float) -> Pa
 	return out
 
 
-## Loudness in LUFS, or -INF when nothing passes the absolute gate.
-static func loudness(x: PackedFloat64Array, sample_rate: int) -> float:
+## Mean squares of the K-weighted 400 ms blocks (100 ms step), or a single block over the whole sound
+## when it is shorter than one block. Empty for an empty signal.
+@warning_ignore("integer_division")
+static func loudness_blocks(x: PackedFloat64Array, sample_rate: int) -> PackedFloat64Array:
+	var blocks := PackedFloat64Array()
 	var n: int = x.size()
 	if n == 0:
-		return -INF
+		return blocks
 	var fs: float = float(sample_rate)
 	var sq: PackedFloat64Array = _k_weighted_squares(x, fs)
 	var step: int = RMath.seconds_to_samples(1.0 / 10.0, fs)
 	var block: int = step * 4
-	var abs_gate: float = RMath.exp2(((-70.0 - LUFS_OFFSET) / 10.0) * RMath.LOG2_10)
-	var blocks := PackedFloat64Array()
 	if n < block:
 		var sum: float = 0.0
 		for i in n:
 			sum = sum + sq[i]
 		blocks.append(sum / float(n))
-	else:
-		var steps: int = n / step
-		var sub := PackedFloat64Array()
-		sub.resize(steps)
-		for k in steps:
-			var s: float = 0.0
-			var from: int = k * step
-			for i in range(from, from + step):
-				s = s + sq[i]
-			sub[k] = s
-		blocks.resize(steps - 3)
-		for j in steps - 3:
-			blocks[j] = (sub[j] + sub[j + 1] + sub[j + 2] + sub[j + 3]) / float(block)
+		return blocks
+	var steps: int = n / step
+	var sub := PackedFloat64Array()
+	sub.resize(steps)
+	for k in steps:
+		var s: float = 0.0
+		var from: int = k * step
+		for i in range(from, from + step):
+			s = s + sq[i]
+		sub[k] = s
+	blocks.resize(steps - 3)
+	for j in steps - 3:
+		blocks[j] = (sub[j] + sub[j + 1] + sub[j + 2] + sub[j + 3]) / float(block)
+	return blocks
+
+
+## Gated loudness in LUFS of blocks from loudness_blocks, each multiplied by power (the square of a gain
+## the signal would get; 1.0 measures the signal as it is), or -INF when nothing passes the absolute gate.
+static func gated_loudness(blocks: PackedFloat64Array, power: float) -> float:
+	var abs_gate: float = RMath.exp2(((-70.0 - LUFS_OFFSET) / 10.0) * RMath.LOG2_10)
 	var gated_sum: float = 0.0
 	var gated_count: int = 0
 	for j in blocks.size():
-		if blocks[j] > abs_gate:
-			gated_sum = gated_sum + blocks[j]
+		var z: float = blocks[j] * power
+		if z > abs_gate:
+			gated_sum = gated_sum + z
 			gated_count = gated_count + 1
 	if gated_count == 0:
 		return -INF
@@ -113,10 +122,26 @@ static func loudness(x: PackedFloat64Array, sample_rate: int) -> float:
 	var total: float = 0.0
 	var count: int = 0
 	for j in blocks.size():
-		var zj: float = blocks[j]
+		var zj: float = blocks[j] * power
 		if zj > abs_gate and zj > rel_gate:
 			total = total + zj
 			count = count + 1
 	if count == 0:
 		return -INF
 	return LUFS_OFFSET + (10.0 * RMath.log2(total / float(count))) / RMath.LOG2_10
+
+
+## Loudness in LUFS of the mean of all blocks, without the gates, or -INF for digital silence.
+## Normalisation starts from it when nothing passes the absolute gate at the sound's own level.
+static func ungated_loudness(blocks: PackedFloat64Array) -> float:
+	var total: float = 0.0
+	for j in blocks.size():
+		total = total + blocks[j]
+	if not (total > 0.0):
+		return -INF
+	return LUFS_OFFSET + (10.0 * RMath.log2(total / float(blocks.size()))) / RMath.LOG2_10
+
+
+## Loudness in LUFS, or -INF when nothing passes the absolute gate.
+static func loudness(x: PackedFloat64Array, sample_rate: int) -> float:
+	return gated_loudness(loudness_blocks(x, sample_rate), 1.0)

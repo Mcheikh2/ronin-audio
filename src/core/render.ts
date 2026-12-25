@@ -22,7 +22,7 @@ import {
   TWO_PI,
   pow2Int,
 } from "./dmath.ts";
-import { loudness } from "./loudness.ts";
+import { gatedLoudness, loudnessBlocks, ungatedLoudness } from "./loudness.ts";
 import { delayRepeats, type Preset, type Voice } from "./preset.ts";
 import { MAX_SECONDS } from "./schema.ts";
 import { Rng } from "./prng.ts";
@@ -402,6 +402,43 @@ function peakOf(x: Float64Array): number {
   return peak;
 }
 
+/** Loudness normalisation stops correcting its gain once the result is this close to the target, in dB. */
+const LOUDNESS_TOLERANCE_DB = 1 / 100;
+/** Measurements of the gated loudness at a candidate gain, at most (the first one checks the estimate). */
+const LOUDNESS_PASSES = 4;
+
+/**
+ * The gain that brings the gated loudness of the blocks to the target, or 1 for digital silence.
+ *
+ * The first estimate assumes the same blocks pass the gates once the gain is applied. The absolute gate
+ * (-70 LUFS) does not move with the gain, so the quiet blocks of a tail can enter or leave the measure,
+ * and a sound measured at -60 LUFS could land a dB or two off target after the gain. Up to three
+ * corrections measure the blocks again at the new gain; the gain that came closest wins. A sound whose
+ * gated blocks do not change keeps its first gain exactly (every bundled preset does). A sound that is
+ * entirely below the absolute gate at its own level starts from the mean of all its blocks, so it is
+ * normalised too instead of being left near silence.
+ */
+function loudnessGain(blocks: Float64Array, target: number): number {
+  let lufs = gatedLoudness(blocks, 1);
+  if (!(lufs > -Infinity)) lufs = ungatedLoudness(blocks);
+  if (!(lufs > -Infinity)) return 1;
+  let gain = dbToGain(target - lufs);
+  let best = gain;
+  let bestError = Infinity;
+  for (let pass = 0; pass < LOUDNESS_PASSES; pass++) {
+    const after = gatedLoudness(blocks, gain * gain);
+    if (!(after > -Infinity)) break;
+    const error = Math.abs(target - after);
+    if (error < bestError) {
+      best = gain;
+      bestError = error;
+    }
+    if (error <= LOUDNESS_TOLERANCE_DB) break;
+    gain = gain * dbToGain(target - after);
+  }
+  return best;
+}
+
 /** Render a normalised preset (from parsePreset) at the given sample rate. */
 export function render(p: Preset, sampleRate: number): RenderResult {
   checkSampleRate(sampleRate);
@@ -434,8 +471,7 @@ export function render(p: Preset, sampleRate: number): RenderResult {
     if (p.master.normalize === "peak") {
       gain = dbToGain(p.master.target) / peak;
     } else if (p.master.normalize === "loudness") {
-      const lufs = loudness(x, fs);
-      if (lufs > -Infinity) gain = dbToGain(p.master.target - lufs);
+      gain = loudnessGain(loudnessBlocks(x, fs), p.master.target);
     }
     const ceiling = dbToGain(p.master.ceiling);
     if (peak * gain > ceiling) gain = ceiling / peak;

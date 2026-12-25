@@ -1,7 +1,10 @@
 # Verification
 
 The builder's record of Ronin Audio 0.1.0: what was run, what it showed, which defects the checks found,
-and what was not checked. No independent review has been made yet.
+and what was not checked. No independent review had been made when it was written.
+
+> The independent review of 0.1.0 (2026-12-25) is recorded in [VERIFICATION.md](../VERIFICATION.md) in the
+> project root. It reproduced this record's results and fixed four defects in 0.2.0.
 
 Everything below ran on 2026-12-25 on one machine: Windows 11 Pro 10.0.26300 (x64), AMD Ryzen 9 7900X,
 63 GB of RAM, Node 24.21.0 with npm 11.6.2, git 2.46.2.windows.1, Google Chrome 159.0.8154.113 driven by

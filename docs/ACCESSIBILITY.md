@@ -38,7 +38,10 @@ file can be dropped anywhere on the window; the **Open** button does the same fr
   and an `aria-valuetext` with the unit ("1.25 kHz", "150 ms", "-12 dB").
 * Choice rows are radio groups, on and off switches are `role="switch"` with `aria-checked`, and the
   category bar and the parameter pages are tab lists.
-* The play button has `aria-pressed`. Buttons with a shortcut have `aria-keyshortcuts`.
+* The play button has `aria-pressed`. Buttons with a shortcut have `aria-keyshortcuts`; the key hint
+  drawn on them (SPACE, E, M, R) is hidden from assistive technology, so they are named "Play",
+  "Export WAV", "Mutate" and "Generate Laser" (0.1.0 read the hint into the name, "PlaySPACE"; fixed
+  after the review).
 * Invalid input (a seed out of range, arpeggio steps that do not parse) sets `aria-invalid`, and the
   field gets a border in the warning colour.
 * After each render, a polite live region reads the preset name, the length and the loudness, for

@@ -23,6 +23,9 @@ Fixes from the independent review of 0.1.0 (see `VERIFICATION.md`).
   with a UTF-8 byte order mark (Godot accepted it); both runtimes now drop the mark before parsing.
 - **A lone UTF-16 surrogate in a name is refused** by the TypeScript validator, as Godot's JSON parser
   already did, so a preset valid in one runtime is valid in the other.
+- **Buttons with a shortcut are named by their label.** The key hint drawn on Play, Export WAV, Mutate
+  and Generate was part of their accessible name ("PlaySPACE"); it is now hidden from assistive
+  technology, and the shortcut stays in `aria-keyshortcuts`.
 
 ### Added
 

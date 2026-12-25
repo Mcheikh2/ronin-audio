@@ -599,14 +599,14 @@ const rateSeg = segmented("Sample rate", ["44100", "48000"], { "44100": "44.1 kH
   saveSession();
 });
 const playLabel = el("span", { text: "Play" });
-const playButton = el("button", { type: "button", class: "btn primary", "aria-pressed": "false", "aria-keyshortcuts": "Space", "data-action": "play" }, playLabel, el("span", { class: "key", text: "SPACE" }));
+const playButton = el("button", { type: "button", class: "btn primary", "aria-pressed": "false", "aria-keyshortcuts": "Space", "data-action": "play" }, playLabel, el("span", { class: "key", "aria-hidden": "true", text: "SPACE" }));
 playButton.addEventListener("click", togglePlay);
 const loopToggle = toggle("Loop", (on) => {
   state.loopPlayback = on;
 });
 loopToggle.set(true);
 loopToggle.root.setAttribute("aria-label", "Loop playback of looping presets");
-const exportButton = el("button", { type: "button", class: "btn", "aria-keyshortcuts": "E", "data-action": "export" }, "Export WAV", el("span", { class: "key", text: "E" }));
+const exportButton = el("button", { type: "button", class: "btn", "aria-keyshortcuts": "E", "data-action": "export" }, "Export WAV", el("span", { class: "key", "aria-hidden": "true", text: "E" }));
 exportButton.addEventListener("click", () => void exportWav());
 const saveButton = el("button", { type: "button", class: "btn small", "data-action": "save", text: "Save" });
 saveButton.setAttribute("aria-label", "Save preset as JSON");
@@ -709,7 +709,7 @@ generateButton.addEventListener("click", () => {
 const amountField: NumberField = { kind: "number", min: 0.05, max: 1, default: 0.15, label: "Mutation amount", unit: "", step: 0.05 };
 const amountKnob = knob({ field: amountField, label: "Mutation amount", short: "Amount", onInput: (val) => (state.mutateAmount = val) });
 amountKnob.set(state.mutateAmount);
-const mutateButton = el("button", { type: "button", class: "btn", "aria-keyshortcuts": "M", "data-action": "mutate" }, "Mutate", el("span", { class: "key", text: "M" }));
+const mutateButton = el("button", { type: "button", class: "btn", "aria-keyshortcuts": "M", "data-action": "mutate" }, "Mutate", el("span", { class: "key", "aria-hidden": "true", text: "M" }));
 mutateButton.addEventListener("click", mutate);
 const genNote = el("div", { class: "note", "aria-live": "polite" });
 
@@ -848,7 +848,7 @@ function refreshBrowser(): void {
   const sel = state.selectedId ? `preset-${state.selectedId.replace(/\//g, "-")}` : "";
   if (sel) presetList.setAttribute("aria-activedescendant", sel);
   else presetList.removeAttribute("aria-activedescendant");
-  generateButton.replaceChildren(`Generate ${CATEGORY_NAMES[state.category] ?? state.category}`, el("span", { class: "key", text: "R" }));
+  generateButton.replaceChildren(`Generate ${CATEGORY_NAMES[state.category] ?? state.category}`, el("span", { class: "key", "aria-hidden": "true", text: "R" }));
   genSeedInput.value = String(state.genSeed);
 }
 

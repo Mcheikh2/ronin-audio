@@ -93,6 +93,19 @@ test("loads with the first laser preset and measures it", async () => {
   assert.match(loud ?? "", /-18\.0\s*LUFS/);
 });
 
+test("buttons with a shortcut are named by their label, not by the key hint drawn on them", async () => {
+  // 0.1.0 read the hints into the names ("PlaySPACE", "Export WAVE", "MutateM"); found by the review.
+  for (const [action, name, keys] of [
+    ["play", "Play", "Space"],
+    ["export", "Export WAV", "E"],
+    ["mutate", "Mutate", "M"],
+    ["generate", "Generate Laser", "R"],
+  ] as const) {
+    assert.equal(await page.getAttribute(`[data-action=${action}]`, "aria-keyshortcuts"), keys);
+    assert.equal(await page.getByRole("button", { name, exact: true }).count(), 1, `the ${action} button is named "${name}"`);
+  }
+});
+
 test("a parameter changed with the keyboard re-renders the sound", async () => {
   const freq = page.locator('[role=slider][aria-label="Frequency"]');
   const before = Number(await freq.getAttribute("aria-valuenow"));

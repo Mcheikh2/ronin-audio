@@ -45,9 +45,12 @@ release files were rebuilt locally.
 
 ### Fixed
 
-- **Web tool**: the preset list shows the length the Length readout shows after the render (Body Blow
-  181 ms, not 180 ms; 6 of the 49 bundled one-shots differed by 1 ms), at the chosen sample rate; the DC
-  offset and normalisation gain readouts no longer show "-0.00" or "-0.0" for values that round to zero.
+- **Web tool**: the preset list shows the length the Length readout shows after the render, at the
+  chosen sample rate. It showed the sum of the envelope times, without the renderer's minimum envelope
+  times or the delay echoes: 8 of the 49 bundled one-shots at 44.1 kHz and 18 at 48 kHz were listed with
+  another length, most by 1 ms (Body Blow 180 ms for 181 ms), Shield Block by 120 ms (130 ms listed,
+  250 ms rendered). The DC offset and normalisation gain readouts no longer show "-0.00" or "-0.0" for
+  values that round to zero.
 
 ## 0.2.0 - 2026-12-25
 

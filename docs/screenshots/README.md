@@ -73,6 +73,17 @@ Taken by the independent review (verify agent, wave 2) on the same machine, afte
 | `review-web-hit.png` | The 0.2.0 web tool with the Body Blow hit: brown-noise voice, waveform and spectrum, readouts (181 ms, peak -3.6 dBFS, -18.0 LUFS, normalisation gain -3.4 dB, 5.0 ms to render) | `npm run build`, `node dist/cli/main.js serve --port 47346` (stopped afterwards), then `node "$RONIN_ROOT/tools/shot-web.mjs" --url "http://127.0.0.1:47346/?mute=1&preset=hit/body-blow" --out docs/screenshots/review-web-hit.png --width 1440 --height 900 --wait-for "body[data-ready=true]" --wait-ms 600 --fail-on-error` |
 | `review-godot-ambience-loop.png` | The Godot demo with the 0.2.0 GDScript runtime, windowed at 1600 x 900: Rain on Glass playing as a forward loop (0 to 172 100, -18.0 LUFS), the library rendered on one thread (56 presets, 53.1 s of audio in 5.07 s of GDScript time) | `cd godot && bash "$GODOT_ISO" --path . --resolution 1600x900 --audio-driver Dummy -- --ronin-shots="<absolute folder>"`; the tour's `godot-3-ambience-loop.png`, copied here |
 
+## Wave 3 captures (2026-12-26)
+
+Taken by the wave-3 hygiene pass on the same machine, from commit 0df5899 (version 0.3.0). Each picture was
+opened and checked after capture.
+
+| File | What it shows | Command |
+| --- | --- | --- |
+| `wave3-web-length-readout.png` | The 0.3.0 web tool with the Body Blow hit at 48 kHz: the preset list now gives each sound the length the Length readout shows after the render (Body Blow 181 ms in both, Shield Block 251 ms with its delay echoes). `review-web-hit.png` above is the same page in 0.2.0, whose list said 180 ms and 130 ms | `npm run build`, `node dist/cli/main.js serve --port 47346` (stopped by its process id afterwards), then `node "$RONIN_ROOT/tools/shot-web.mjs" --url "http://127.0.0.1:47346/?mute=1&preset=hit/body-blow" --out docs/screenshots/wave3-web-length-readout.png --width 1440 --height 900 --wait-for "body[data-ready=true]" --wait-ms 600 --fail-on-error` |
+| `wave3-validator-parity.png` | The validator parity test: 3 084 preset files read by the TypeScript validator and by the 0.3.0 Godot runtime, every group in agreement: 3 084 of 3 084 decisions, 2 079 of 2 079 accepted presets identical bit for bit, 434 of 434 content refusals naming the same fields | `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/wave3-validator-parity.png --cwd . --title "npm run parity:validator at 0.3.0: 3 084 preset files read by the TypeScript validator and the Godot runtime" -- "node scripts/validator-parity.ts"` |
+| `wave3-validator-parity-0.2.0.png` | The same corpus against the 0.2.0 addon (the "before"): 133 files differ, 47 of them in the decision. The "exit 0" in the corner is the exit code of the `sed` and `cut` the output was piped through; the test itself exited 1 | the 0.2.0 addon extracted to `scratch/addon-0.2.0` (`git archive e37bbd0 godot/project.godot godot/addons \| tar -x -C scratch/addon-0.2.0 --strip-components=1`, plus a copy of `godot/tests/validator_parity.gd` in its `tests/`), then `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/wave3-validator-parity-0.2.0.png --cwd . --title "the same corpus against the 0.2.0 Godot addon (before): the summary and the first differences" -- "node scripts/validator-parity.ts --godot-project=scratch/addon-0.2.0 \| sed -n '1,30p' \| cut -c1-190"` |
+
 ## Rejected and redone
 
 * Early web captures had time-axis labels that ran into the end label (for example "400 ms" over

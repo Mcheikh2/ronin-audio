@@ -1,0 +1,62 @@
+{
+  "name": "ronin-audio",
+  "version": "0.1.0",
+  "description": "Procedural game sound generator with a deterministic core: the same preset renders to the same samples in Node, the browser and Godot.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "ronin-audio": "dist/cli/main.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "dist-app/",
+    "presets/",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "dev": "vite --config app/vite.config.ts",
+    "build": "npm run build:lib && npm run build:app",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:app": "vite build --config app/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "cli": "node src/cli/main.ts",
+    "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.ts\" \"tests/cli/**/*.test.ts\"",
+    "test:ui": "node --test --test-reporter=spec \"tests/e2e/**/*.test.ts\"",
+    "parity": "node scripts/parity.ts",
+    "measure": "node scripts/measure-presets.ts",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "sfx",
+    "sound-effects",
+    "synthesizer",
+    "procedural-audio",
+    "game-audio",
+    "wav",
+    "godot",
+    "deterministic"
+  ],
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "6.0.0",
+    "@types/node": "24.19.5",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "wavefile": "11.0.0"
+  }
+}

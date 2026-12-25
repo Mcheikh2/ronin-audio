@@ -90,8 +90,11 @@ func _ready() -> void:
 	for c: String in order:
 		for id: String in ids_in[c]:
 			_request(id, false)
-	if RoninCapture.enabled:
-		_tour()
+	# The capture autoload is looked up, not named, so the scene also loads where it is not registered
+	# (a -s test script, or a game that copies only the runtime addon).
+	var capture := get_node_or_null("/root/RoninCapture")
+	if capture != null and capture.enabled:
+		_tour(capture)
 
 
 func _exit_tree() -> void:
@@ -653,24 +656,24 @@ static func _group(n: int) -> String:
 
 # --- capture tour (RONIN Labs screenshots) -------------------------------------------------------
 
-func _tour() -> void:
+func _tour(capture: Node) -> void:
 	var waited := 0
 	while renders.size() < presets.size() and waited < 5400:
-		await RoninCapture.frames(10)
+		await capture.frames(10)
 		waited += 10
 	if renders.size() < presets.size():
 		printerr("[demo] tour: library did not finish rendering")
-	await RoninCapture.frames(30)
+	await capture.frames(30)
 	_choose_id("laser/coil-snap")
 	_play_chosen()
-	await RoninCapture.shot("godot-1-laser", 5)
-	await RoninCapture.frames(40)
+	await capture.shot("godot-1-laser", 5)
+	await capture.frames(40)
 	_choose_id("explosion/barrel-burst")
 	_fire_pad(4)
-	await RoninCapture.shot("godot-2-explosion-pad", 16)
-	await RoninCapture.frames(90)
+	await capture.shot("godot-2-explosion-pad", 16)
+	await capture.frames(90)
 	_choose_id("ambience/rain-on-glass")
 	_play_chosen()
-	await RoninCapture.shot("godot-3-ambience-loop", 70)
+	await capture.shot("godot-3-ambience-loop", 70)
 	_stop_all()
-	RoninCapture.finish()
+	capture.finish()

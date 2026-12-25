@@ -52,9 +52,15 @@ function niceTimeStep(seconds: number): number {
   return steps.find((s) => s >= target) ?? 10;
 }
 
+/** A tick label: milliseconds for short steps, otherwise seconds with as many decimals as the step needs. */
 function formatTime(t: number, step: number): string {
-  if (step < 1) return `${Math.round(t * 1000)} ms`;
-  return `${t.toFixed(step < 1 ? 1 : 0)} s`;
+  if (step < 0.1) return `${Math.round(t * 1000)} ms`;
+  return `${t.toFixed(step >= 1 ? 0 : step === 0.25 ? 2 : 1)} s`;
+}
+
+/** The total length at the right end of the time axis, in the same unit as the ticks. */
+function formatLength(seconds: number, step: number): string {
+  return step < 0.1 ? `${Math.round(seconds * 1000)} ms` : `${seconds.toFixed(2)} s`;
 }
 
 export interface WaveData {
@@ -127,15 +133,19 @@ export class Scope {
     ctx.fillStyle = LABEL;
     ctx.textBaseline = "alphabetic";
     const step = niceTimeStep(seconds);
+    // The total length is labelled at the right edge; tick labels stop before they would touch it.
+    const endLabel = formatLength(seconds, step);
+    const endLeft = w - 3 - ctx.measureText(endLabel).width;
     for (let t = 0; t <= seconds + 1e-9; t += step) {
       const x = (t / seconds) * w;
-      if (x > w - 30) break;
+      const label = formatTime(t, step);
+      if (Math.round(x) + 3 + ctx.measureText(label).width > endLeft - 12) break;
       ctx.strokeStyle = GRID_MAJOR;
       line(ctx, Math.round(x) + 0.5, plotH, Math.round(x) + 0.5, plotH + 4);
-      ctx.fillText(formatTime(t, step), Math.round(x) + 3, h - 4);
+      ctx.fillText(label, Math.round(x) + 3, h - 4);
     }
     ctx.textAlign = "right";
-    ctx.fillText(formatTime(seconds, step), w - 3, h - 4);
+    ctx.fillText(endLabel, w - 3, h - 4);
     ctx.textAlign = "left";
     // Loop markers.
     if (d.loop) {

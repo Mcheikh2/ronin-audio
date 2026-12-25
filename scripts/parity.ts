@@ -1,7 +1,9 @@
 /**
  * Parity test: the GDScript runtime against the TypeScript renderer, on every preset in presets/.
  *
- *   node scripts/parity.ts [--rates 44100,48000] [--keep]
+ *   node scripts/parity.ts [--rates 44100,48000] [--keep] [--summary]
+ *
+ * --summary prints one line per category instead of one line per render.
  *
  * Needs Godot 4.5. In the RONIN workspace, source tools/env.sh first: Godot then runs through
  * tools/godot-iso.sh ($GODOT_ISO). Elsewhere set GODOT to a Godot 4.5 binary.
@@ -24,6 +26,7 @@ const args = process.argv.slice(2);
 const ratesArg = args.includes("--rates") ? args[args.indexOf("--rates") + 1]! : "44100,48000";
 const rates = ratesArg.split(",").map((s) => Number(s.trim()));
 const keep = args.includes("--keep");
+const summaryOnly = args.includes("--summary");
 
 function presetFiles(dir: string): string[] {
   const out: string[] = [];
@@ -133,13 +136,26 @@ for (const rate of rates) {
 
 const pad = (s: string, n: number): string => (s.length >= n ? s : s + " ".repeat(n - s.length));
 console.log("");
-console.log(pad("preset", 34) + pad("rate", 7) + pad("samples", 9) + pad("float64", 11) + pad("pcm16", 9) + pad("loop", 6) + pad("TS ms", 8) + "GDScript ms");
-for (const r of rows) {
-  console.log(
-    pad(r.preset, 34) + pad(String(r.rate), 7) + pad(String(r.samples), 9) +
-      pad(r.f64Identical ? "identical" : `${r.f64Differing} diff`, 11) + pad(r.pcmIdentical ? "same" : `${r.pcmDiffering} diff`, 9) +
-      pad(r.loopOk ? "ok" : "BAD", 6) + pad(r.tsMs.toFixed(2), 8) + r.gdMs.toFixed(1),
-  );
+if (summaryOnly) {
+  console.log(pad("category", 12) + pad("renders", 9) + pad("float64 identical", 19) + pad("pcm16 identical", 17) + pad("loops ok", 10) + pad("TS ms", 9) + "GDScript ms");
+  const categories = [...new Set(rows.map((r) => r.preset.split("/")[0]!))];
+  for (const c of categories) {
+    const group = rows.filter((r) => r.preset.startsWith(c + "/"));
+    const count = (ok: (r: Row) => boolean): string => `${group.filter(ok).length}/${group.length}`;
+    console.log(
+      pad(c, 12) + pad(String(group.length), 9) + pad(count((r) => r.f64Identical), 19) + pad(count((r) => r.pcmIdentical), 17) +
+        pad(count((r) => r.loopOk), 10) + pad(group.reduce((t, r) => t + r.tsMs, 0).toFixed(1), 9) + group.reduce((t, r) => t + r.gdMs, 0).toFixed(1),
+    );
+  }
+} else {
+  console.log(pad("preset", 34) + pad("rate", 7) + pad("samples", 9) + pad("float64", 11) + pad("pcm16", 9) + pad("loop", 6) + pad("TS ms", 8) + "GDScript ms");
+  for (const r of rows) {
+    console.log(
+      pad(r.preset, 34) + pad(String(r.rate), 7) + pad(String(r.samples), 9) +
+        pad(r.f64Identical ? "identical" : `${r.f64Differing} diff`, 11) + pad(r.pcmIdentical ? "same" : `${r.pcmDiffering} diff`, 9) +
+        pad(r.loopOk ? "ok" : "BAD", 6) + pad(r.tsMs.toFixed(2), 8) + r.gdMs.toFixed(1),
+    );
+  }
 }
 const total = rows.length;
 const f64Same = rows.filter((r) => r.f64Identical).length;

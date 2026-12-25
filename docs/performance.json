@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-25",
+  "environment": {
+    "node": "v24.21.0",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+    "chrome": "159.0.8154.113"
+  },
+  "cliStartupMedianMs": {
+    "built": 88.6,
+    "source": 115.2
+  },
+  "cliBatch": {
+    "presets": 56,
+    "audioSeconds": 53.1,
+    "sampleRate": 44100,
+    "runs": 5,
+    "medianWallMs": 610,
+    "peakRssMb": 115.1
+  },
+  "web": {
+    "default preset": {
+      "firstRenderMs": 124.6,
+      "workerRenderMs": 6.1,
+      "jsHeapMb": 3.1,
+      "loads": 5
+    },
+    "ocean swell (5.0 s loop)": {
+      "firstRenderMs": 196.5,
+      "workerRenderMs": 59.9,
+      "jsHeapMb": 3,
+      "loads": 5
+    }
+  },
+  "bundle": {
+    "files": [
+      {
+        "file": "assets/barlow-semi-condensed-extra-400-normal-fsEhw0dG.woff2",
+        "bytes": 7212,
+        "gzipBytes": 7235
+      },
+      {
+        "file": "assets/barlow-semi-condensed-extra-500-normal-B4xYqYNo.woff2",
+        "bytes": 7284,
+        "gzipBytes": 7307
+      },
+      {
+        "file": "assets/barlow-semi-condensed-extra-600-normal-3zQeh0qX.woff2",
+        "bytes": 7448,
+        "gzipBytes": 7471
+      },
+      {
+        "file": "assets/barlow-semi-condensed-extra-700-normal-V4B-W2MK.woff2",
+        "bytes": 7444,
+        "gzipBytes": 7467
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-400-normal-hvFmwPWG.woff2",
+        "bytes": 21528,
+        "gzipBytes": 21556
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-500-normal-Cu1fsg-P.woff2",
+        "bytes": 21508,
+        "gzipBytes": 21536
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-600-normal-_GFWJS2U.woff2",
+        "bytes": 22044,
+        "gzipBytes": 22072
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-700-normal-BpK2bxWS.woff2",
+        "bytes": 22280,
+        "gzipBytes": 22308
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-ext-400-normal-fFaoZcvP.woff2",
+        "bytes": 13416,
+        "gzipBytes": 13439
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-ext-500-normal-Ch6H8-jS.woff2",
+        "bytes": 13508,
+        "gzipBytes": 13531
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-ext-600-normal-D08uNMkg.woff2",
+        "bytes": 13796,
+        "gzipBytes": 13819
+      },
+      {
+        "file": "assets/barlow-semi-condensed-latin-ext-700-normal-Jg73zJod.woff2",
+        "bytes": 14024,
+        "gzipBytes": 14047
+      },
+      {
+        "file": "assets/barlow-semi-condensed-vietnamese-400-normal-DL-ny2_M.woff2",
+        "bytes": 7152,
+        "gzipBytes": 7175
+      },
+      {
+        "file": "assets/barlow-semi-condensed-vietnamese-500-normal-Bs3szz4l.woff2",
+        "bytes": 7176,
+        "gzipBytes": 7199
+      },
+      {
+        "file": "assets/barlow-semi-condensed-vietnamese-600-normal-y1Z-QfC3.woff2",
+        "bytes": 7352,
+        "gzipBytes": 7375
+      },
+      {
+        "file": "assets/barlow-semi-condensed-vietnamese-700-normal-lx2Zg1q6.woff2",
+        "bytes": 7328,
+        "gzipBytes": 7351
+      },
+      {
+        "file": "assets/index-DkKLo-gG.js",
+        "bytes": 100089,
+        "gzipBytes": 23428
+      },
+      {
+        "file": "assets/index-TWpxEwSj.css",
+        "bytes": 19485,
+        "gzipBytes": 4194
+      },
+      {
+        "file": "assets/render.worker-BJinZRxS.js",
+        "bytes": 10829,
+        "gzipBytes": 4901
+      },
+      {
+        "file": "favicon.svg",
+        "bytes": 252,
+        "gzipBytes": 195
+      },
+      {
+        "file": "index.html",
+        "bytes": 1047,
+        "gzipBytes": 543
+      }
+    ],
+    "total": {
+      "bytes": 332202,
+      "gzipBytes": 234149
+    }
+  }
+}

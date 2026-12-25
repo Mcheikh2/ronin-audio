@@ -116,6 +116,9 @@ function showResult(r: RenderResult): void {
   setReadout("samples", String(s.samples), r.loop ? "loop" : "");
   scopeAside.textContent = `${(r.sampleRate / 1000).toFixed(1)} kHz · 16-bit export · ${r.loop ? "seamless loop" : "one-shot"}`;
   document.body.dataset.renderCount = String(state.renders);
+  document.body.dataset.renderMs = r.renderMs.toFixed(2);
+  // Read by scripts/perf.ts: time from navigation to the first finished render.
+  if (state.renders === 1) performance.mark("ronin-audio:first-render");
   document.body.dataset.ready = "true";
   app.setAttribute("aria-busy", "false");
   live.textContent = `${state.preset.name}: ${s.seconds.toFixed(2)} seconds, ${Number.isFinite(s.loudnessLufs) ? s.loudnessLufs.toFixed(1) : "silent"} LUFS`;

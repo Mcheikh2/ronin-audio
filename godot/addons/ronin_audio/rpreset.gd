@@ -18,7 +18,8 @@ static func parse_text(text: String) -> Dictionary:
 	var json := JSON.new()
 	var err: Error = json.parse(text)
 	if err != OK:
-		var message: String = "preset: not valid JSON (line %d: %s)" % [json.get_error_line(), safe_text(json.get_error_message())]
+		# Godot counts lines from 0; editors, V8 and the TypeScript message count from 1.
+		var message: String = "preset: not valid JSON (line %d: %s)" % [json.get_error_line() + 1, safe_text(json.get_error_message())]
 		return {"ok": false, "errors": PackedStringArray([message])}
 	return parse(json.data)
 

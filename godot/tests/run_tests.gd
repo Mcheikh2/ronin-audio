@@ -197,6 +197,7 @@ func _refused(text: String, fragment: String) -> void:
 func test_invalid_presets_are_refused() -> void:
 	_refused("", "not valid JSON")
 	_refused("{\"name\": \"cut", "not valid JSON")
+	_refused("{\n\n\"name\" \"cut\"}", "not valid JSON (line 3:")
 	_refused("[1, 2, 3]", "expected an object")
 	_refused("{\"voices\": []}", "needs 1 to 3 items")
 	_refused("{\"voices\": [{}, {}, {}, {}]}", "needs 1 to 3 items")

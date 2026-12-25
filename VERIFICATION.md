@@ -205,7 +205,28 @@ in all; log in `tests/last-run.txt`, capture `docs/screenshots/review-test-run.p
 rewrote `docs/parity-report.json` with the same results and new timings; the builder's file was kept.
 The windowed Godot capture tour also ran on 0.2.0 (exit 0, three frames, all 56 presets rendered).
 
-## 9. Open issues
+## 9. Release files (0.2.0)
+
+The 0.1.0 tarball and zips in `builds/ronin-audio/` were deleted and the release rebuilt with the
+project's own script, run from the repository folder: `bash scripts/release.sh ../../builds/ronin-audio`
+(exit 0). Checks on the build from 86f1a69:
+
+| Check | Result |
+| --- | --- |
+| `sha256sum -c SHA256SUMS.txt` | all six OK |
+| `ronin-audio-0.2.0.tgz` (296 604 bytes, 115 files) installed into an empty npm project with `npm install <tgz>` | 1 package; `npx ronin-audio --version` 0.2.0; `validate` on the packaged presets: 56 valid, 0 invalid |
+| the installed package renders a preset saved with a byte order mark, and the sine with voice and master gain at -30 dB that 0.1.0 left at -19.31 LUFS | 0.355 s, -18.0 LUFS, peak -10.1 dBFS; 0.610 s, -18.0 LUFS, peak -7.8 dBFS |
+| the installed package's `serve --port 47345`, with a directory junction inside its web folder pointing outside it | `/` 200, `/linked/secret.txt` 404, `/linked` 404, `/../package.json` 400, a foreign Host 421; stopped by its process id, junction removed |
+| `ronin-audio-godot-addon-0.2.0.zip` (17 entries) unzipped into an empty Godot 4.5 project | no CR bytes; `--import` exit 0 with no error lines; a 31-line check script printed `VERSION` 0.2.0, accepted a byte order mark and ended "CHECK OK" |
+| SHA-256 of the 16-bit PCM of five renders at 44.1 kHz, Godot addon against the npm package | the same for Coil Snap, Power-Up Rise, Debris Rumble, Ocean Swell and the quiet sine (-18.00 LUFS in Godot); the four bundled ones also equal the hashes in the builder's 0.1.0 BUILD.txt, as expected when bundled renders do not change |
+| `ronin-audio-0.2.0-source.zip` (256 files, the same as `git ls-files`; the zip comment is the commit id) unzipped where no git repository was visible | `npm ci` 22 packages; `npm run build` exit 0; `--version` 0.2.0; `npm run test:all` exit 0, "RESULT: ALL PASSED": typecheck ok, 89, 10, 290 and 17 passed, parity 112/112 (TypeScript 0.51 s, GDScript 7.7 s) |
+
+The release files were built again from the commit that adds this section, so that the source zip holds
+it; `builds/ronin-audio/BUILD.txt` gives that commit, the checksums and the checks repeated on those
+files. Every server the review started was stopped by its process id, every Godot run ended by itself,
+and `scratch/` was deleted.
+
+## 10. Open issues
 
 | Severity | Issue |
 | --- | --- |

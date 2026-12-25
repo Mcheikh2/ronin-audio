@@ -67,6 +67,9 @@ npm install ./ronin-audio-0.1.0.tgz      # or: npm install -g ./ronin-audio-0.1.
 npx ronin-audio --help
 ```
 
+The tarball is about 290 kB (540 kB unpacked): the CLI, the library with its type definitions, the
+built web tool and the 56 presets. It is not published to the npm registry.
+
 From source:
 
 ```sh
@@ -126,7 +129,9 @@ The core uses no DOM and no Node APIs, so the same module runs in browsers, work
 
 ## Godot
 
-Copy `godot/addons/ronin_audio/` into your project (MIT licence, [its README](godot/addons/ronin_audio/README.md)):
+Copy `godot/addons/ronin_audio/` into your project, or unzip the release file
+`ronin-audio-godot-addon-0.1.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
+[its README](godot/addons/ronin_audio/README.md):
 
 ```gdscript
 var stream := RoninAudio.load_stream("res://sfx/coil-snap.json")   # AudioStreamWAV, or null if invalid

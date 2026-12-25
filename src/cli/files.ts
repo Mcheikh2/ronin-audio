@@ -23,13 +23,17 @@ export function slug(text: string): string {
   return s.length > 0 ? s : "sound";
 }
 
-/** Distinct stems: "a", "a-2", "a-3", ... */
+/**
+ * Distinct stems in order: a repeated stem becomes "a-2", "a-3", ..., skipping any name already taken
+ * (so ["a", "a", "a-2"] gives "a", "a-2", "a-2-2"). Compared case-insensitively for Windows and macOS.
+ */
 export function uniqueStems(stems: string[]): string[] {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
   return stems.map((stem) => {
-    const n = (seen.get(stem) ?? 0) + 1;
-    seen.set(stem, n);
-    return n === 1 ? stem : `${stem}-${n}`;
+    let name = stem;
+    for (let n = 2; used.has(name.toLowerCase()); n++) name = `${stem}-${n}`;
+    used.add(name.toLowerCase());
+    return name;
   });
 }
 
@@ -57,10 +61,9 @@ export function ensureFolder(path: string): void {
 /** An expected failure with a message for the user (exit code 1, no stack trace). */
 export class CliError extends Error {
   override name = "CliError";
-  constructor(
-    message: string,
-    readonly exitCode = 1,
-  ) {
+  readonly exitCode: number;
+  constructor(message: string, exitCode = 1) {
     super(message);
+    this.exitCode = exitCode;
   }
 }

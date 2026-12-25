@@ -124,7 +124,11 @@ function defaultFor(field: Field): unknown {
 }
 
 function check(field: Field, value: unknown, path: string, errors: string[]): unknown {
-  if (value === undefined) return defaultFor(field);
+  if (value === undefined) {
+    // "format" and "version" identify the file: they are required. Everything else has a default.
+    if (field.kind === "const") errors.push(`${path}: missing (expected ${JSON.stringify(field.value)})`);
+    return defaultFor(field);
+  }
   switch (field.kind) {
     case "number": {
       if (typeof value !== "number" || !Number.isFinite(value)) {

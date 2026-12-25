@@ -3,7 +3,8 @@
  *
  * Encoder: mono 16-bit PCM, little endian, with an optional `smpl` chunk carrying one forward loop.
  * Decoder: PCM 8/16/24/32-bit and IEEE float 32/64, plain or WAVE_FORMAT_EXTENSIBLE, 1 to 8 channels.
- * It checks every chunk size against the buffer and throws WavError (never anything else) on bad input.
+ * It checks every chunk size against the buffer, refuses NaN and infinite float samples, and throws
+ * WavError (never anything else) on bad input.
  */
 
 export class WavError extends Error {
@@ -166,6 +167,7 @@ export function decodeWav(input: Uint8Array): DecodedWav {
       let v: number;
       if (format === 3) {
         v = bits === 32 ? view.getFloat32(p, true) : view.getFloat64(p, true);
+        if (!Number.isFinite(v)) throw new WavError(`sample ${f} of channel ${c} is not a finite number`);
       } else if (bits === 8) {
         v = (bytes[p]! - 128) / 128;
       } else if (bits === 16) {

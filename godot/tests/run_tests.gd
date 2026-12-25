@@ -180,8 +180,8 @@ func test_valid_presets_parse() -> void:
 	for path in files:
 		var parsed: Dictionary = Api.parse_preset_text(FileAccess.get_file_as_string(path))
 		_check(parsed["ok"], "%s: %s" % [path, str(parsed.get("errors", ""))])
-	var minimal: Dictionary = Api.parse_preset({})
-	_check(minimal["ok"], "an empty object is the default preset")
+	var minimal: Dictionary = Api.parse_preset({"format": "ronin-audio-preset", "version": 1})
+	_check(minimal["ok"], "format and version alone give the default preset")
 	_check(minimal["preset"]["voices"].size() == 1, "default preset has one voice")
 
 
@@ -208,6 +208,8 @@ func test_invalid_presets_are_refused() -> void:
 	_refused("{\"seed\": 1.5}", "whole number")
 	_refused("{\"seed\": -1}", "outside")
 	_refused("{\"format\": \"something-else\"}", "expected")
+	_refused("{}", "format: missing")
+	_refused("{\"format\": \"ronin-audio-preset\"}", "version: missing")
 	_refused("{\"master\": {\"loop\": \"yes\"}}", "true or false")
 	_refused("{\"voices\": [{\"arp\": {\"steps\": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}}]}", "needs 0 to 16 items")
 	_refused("{\"voices\": [{\"env\": null}]}", "expected an object")
@@ -227,7 +229,7 @@ func test_unsafe_text_is_refused() -> void:
 
 
 func test_length_limit() -> void:
-	_refused("{\"voices\": [{\"env\": {\"attack\": 10, \"decay\": 10, \"sustainTime\": 15}}]}", "the limit is 30 s")
+	_refused("{\"format\": \"ronin-audio-preset\", \"version\": 1, \"voices\": [{\"env\": {\"attack\": 10, \"decay\": 10, \"sustainTime\": 15}}]}", "the limit is 30 s")
 
 
 func test_stream_format_and_loop() -> void:
@@ -248,7 +250,7 @@ func test_stream_format_and_loop() -> void:
 
 
 func test_bad_sample_rate() -> void:
-	var p: Dictionary = Api.parse_preset({})["preset"]
+	var p: Dictionary = Api.parse_preset({"format": "ronin-audio-preset", "version": 1})["preset"]
 	_check(Api.render(p, 7999).is_empty(), "7999 Hz refused")
 	_check(Api.render(p, 192001).is_empty(), "192001 Hz refused")
 	_check(not Api.render(p, 8000).is_empty(), "8000 Hz accepted")

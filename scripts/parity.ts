@@ -11,11 +11,11 @@
  * chunk of encodeWav(), (3) length and loop points. Writes docs/parity-report.json and prints a table.
  * Exit code 1 if any preset differs.
  */
-import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { encodeWav, parsePresetText, render } from "../src/core/index.ts";
+import { runGodot } from "./godot.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const presetsDir = join(root, "presets");
@@ -24,7 +24,6 @@ const args = process.argv.slice(2);
 const ratesArg = args.includes("--rates") ? args[args.indexOf("--rates") + 1]! : "44100,48000";
 const rates = ratesArg.split(",").map((s) => Number(s.trim()));
 const keep = args.includes("--keep");
-const GODOT_TIMEOUT_MS = 30 * 60 * 1000;
 
 function presetFiles(dir: string): string[] {
   const out: string[] = [];
@@ -34,23 +33,6 @@ function presetFiles(dir: string): string[] {
     else if (name.endsWith(".json")) out.push(p);
   }
   return out;
-}
-
-function runGodot(godotArgs: string[]): { status: number | null; output: string } {
-  const iso = process.env.GODOT_ISO;
-  const bash = process.env.RONIN_BASH ?? "C:/Program Files/Git/bin/bash.exe";
-  // A script error in a headless Godot run can leave its main loop spinning: never wait forever.
-  const options = { cwd: join(root, "godot"), encoding: "utf8" as const, maxBuffer: 64 * 1024 * 1024, timeout: GODOT_TIMEOUT_MS, killSignal: "SIGKILL" as const };
-  let result;
-  if (iso) {
-    result = spawnSync(bash, [iso, ...godotArgs], options);
-  } else if (process.env.GODOT) {
-    result = spawnSync(process.env.GODOT, godotArgs, options);
-  } else {
-    console.error("Set GODOT_ISO (RONIN workspace: source tools/env.sh) or GODOT (path to a Godot 4.5 binary).");
-    process.exit(2);
-  }
-  return { status: result.status, output: (result.stdout ?? "") + (result.stderr ?? "") };
 }
 
 interface Row {

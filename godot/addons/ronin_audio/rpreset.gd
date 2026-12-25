@@ -207,6 +207,9 @@ static func _check(field: Dictionary, value: Variant, path: String, errors: Pack
 				if dict.has(key):
 					out[key] = _check(fields[key], dict[key], sub_path, errors)
 				else:
+					# "format" and "version" identify the file: they are required. Everything else has a default.
+					if fields[key]["kind"] == "const":
+						errors.append("%s: missing (expected %s)" % [sub_path, JSON.stringify(fields[key]["value"])])
 					out[key] = default_for(fields[key])
 			return out
 		"array":

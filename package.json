@@ -37,6 +37,7 @@
     "cli": "node src/cli/main.ts",
     "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.ts\" \"tests/cli/**/*.test.ts\"",
     "test:ui": "node --test --test-reporter=spec \"tests/e2e/**/*.test.ts\"",
+    "test:godot": "node scripts/godot-tests.ts",
     "parity": "node scripts/parity.ts",
     "measure": "node scripts/measure-presets.ts",
     "prepack": "npm run build"

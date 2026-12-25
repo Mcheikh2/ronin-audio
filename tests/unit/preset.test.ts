@@ -18,7 +18,7 @@ const errorsOf = (value: unknown): string[] => {
   return r.ok ? [] : r.errors;
 };
 
-test("the bundled presets are valid, original and evenly spread over the categories", () => {
+test("the bundled presets are valid, uniquely named and evenly spread over the categories", () => {
   const files = presetFiles();
   assert.ok(files.length >= 50, `${files.length} presets`);
   const perCategory = new Map<string, number>();

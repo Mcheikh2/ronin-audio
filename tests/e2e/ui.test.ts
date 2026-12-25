@@ -188,6 +188,36 @@ test("opening a preset file loads it; a hostile file is refused and shown as pla
   assert.match((await page.textContent(".alert")) ?? "", /larger than 65536 bytes/);
 });
 
+test("a preset file dropped on the window is opened", async () => {
+  const text = readFileSync(join(ROOT, "presets/jump/spring-hop.json"), "utf8");
+  const count = await renderCount();
+  await page.evaluate((json) => {
+    const data = new DataTransfer();
+    data.items.add(new File([json], "spring-hop.json", { type: "application/json" }));
+    window.dispatchEvent(new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true }));
+    document.body.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
+  }, text);
+  await waitForRenderAfter(count);
+  assert.equal(await page.inputValue('input[aria-label="Preset name"]'), "Spring Hop");
+});
+
+test("a damaged or hostile saved session is ignored and the tool starts clean", async () => {
+  const hostile = JSON.stringify({
+    preset: JSON.stringify({ format: "ronin-audio-preset", version: 1, name: '<img src=x onerror="window.__pwned=2">', voices: [{ freq: 1e9 }] }),
+    sampleRate: 1,
+    category: "__proto__",
+    selectedId: "../../etc/passwd",
+  });
+  for (const stored of ["{not json", hostile, JSON.stringify({ preset: 42 })]) {
+    await page.evaluate((value) => localStorage.setItem("ronin-audio.session.v1", value), stored);
+    await page.goto(URL_BASE, { waitUntil: "load" });
+    await page.waitForSelector("body[data-ready=true]", { timeout: 30000 });
+    assert.equal(await page.inputValue('input[aria-label="Preset name"]'), "Coil Snap", `restored from ${stored.slice(0, 20)}`);
+    assert.equal(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned), undefined);
+    assert.equal(await page.locator(".alert:not([hidden])").count(), 0);
+  }
+});
+
 test("no console errors and no Content-Security-Policy violations", async () => {
   const csp = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
   assert.deepEqual(csp, []);

@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-25",
+  "node": "v24.21.0",
+  "presetSeconds": 30,
+  "preset": {
+    "category": "other",
+    "format": "ronin-audio-preset",
+    "fx": {
+      "crush": {
+        "bits": 4,
+        "downsample": 3
+      },
+      "delay": {
+        "feedback": 0.3,
+        "mix": 0,
+        "time": 0.12
+      },
+      "distortion": {
+        "drive": 36,
+        "mix": 1
+      }
+    },
+    "master": {
+      "ceiling": -1,
+      "crossfade": 0.25,
+      "gain": 0,
+      "loop": false,
+      "normalize": "loudness",
+      "target": -18
+    },
+    "name": "Worst case",
+    "seed": 1,
+    "version": 1,
+    "voices": [
+      {
+        "arp": {
+          "loop": true,
+          "stepTime": 0.05,
+          "steps": [
+            0,
+            3,
+            7,
+            10,
+            12,
+            15,
+            19,
+            22,
+            24,
+            22,
+            19,
+            15,
+            12,
+            10,
+            7,
+            3
+          ]
+        },
+        "duty": 0.3,
+        "dutySweep": 0.05,
+        "env": {
+          "attack": 10,
+          "attackCurve": 0.5,
+          "decay": 10,
+          "decayCurve": -0.5,
+          "release": 5,
+          "releaseCurve": 0.5,
+          "sustain": 0.8,
+          "sustainTime": 5
+        },
+        "filter": {
+          "cutoff": 800,
+          "envAmount": 2,
+          "resonance": 1,
+          "sweep": 0.2,
+          "type": "bandpass"
+        },
+        "freq": 110,
+        "gain": 0,
+        "noise": "pink",
+        "slide": {
+          "curve": 0.5,
+          "semitones": 24,
+          "time": 10
+        },
+        "start": 0,
+        "vibrato": {
+          "delay": 0.5,
+          "depth": 1,
+          "rate": 7
+        },
+        "wave": "saw"
+      },
+      {
+        "arp": {
+          "loop": true,
+          "stepTime": 0.05,
+          "steps": [
+            0,
+            3,
+            7,
+            10,
+            12,
+            15,
+            19,
+            22,
+            24,
+            22,
+            19,
+            15,
+            12,
+            10,
+            7,
+            3
+          ]
+        },
+        "duty": 0.3,
+        "dutySweep": 0.05,
+        "env": {
+          "attack": 10,
+          "attackCurve": 0.5,
+          "decay": 10,
+          "decayCurve": -0.5,
+          "release": 5,
+          "releaseCurve": 0.5,
+          "sustain": 0.8,
+          "sustainTime": 5
+        },
+        "filter": {
+          "cutoff": 800,
+          "envAmount": 2,
+          "resonance": 1,
+          "sweep": 0.2,
+          "type": "bandpass"
+        },
+        "freq": 220,
+        "gain": 0,
+        "noise": "pink",
+        "slide": {
+          "curve": 0.5,
+          "semitones": 24,
+          "time": 10
+        },
+        "start": 0,
+        "vibrato": {
+          "delay": 0.5,
+          "depth": 1,
+          "rate": 7
+        },
+        "wave": "square"
+      },
+      {
+        "arp": {
+          "loop": true,
+          "stepTime": 0.05,
+          "steps": [
+            0,
+            3,
+            7,
+            10,
+            12,
+            15,
+            19,
+            22,
+            24,
+            22,
+            19,
+            15,
+            12,
+            10,
+            7,
+            3
+          ]
+        },
+        "duty": 0.3,
+        "dutySweep": 0.05,
+        "env": {
+          "attack": 10,
+          "attackCurve": 0.5,
+          "decay": 10,
+          "decayCurve": -0.5,
+          "release": 5,
+          "releaseCurve": 0.5,
+          "sustain": 0.8,
+          "sustainTime": 5
+        },
+        "filter": {
+          "cutoff": 800,
+          "envAmount": 2,
+          "resonance": 1,
+          "sweep": 0.2,
+          "type": "bandpass"
+        },
+        "freq": 12000,
+        "gain": 0,
+        "noise": "pink",
+        "slide": {
+          "curve": 0.5,
+          "semitones": 24,
+          "time": 10
+        },
+        "start": 0,
+        "vibrato": {
+          "delay": 0.5,
+          "depth": 1,
+          "rate": 7
+        },
+        "wave": "noise"
+      }
+    ]
+  },
+  "renders": [
+    {
+      "rate": 44100,
+      "samples": 1323000,
+      "ms": 200,
+      "peakRssMb": 102
+    },
+    {
+      "rate": 48000,
+      "samples": 1440000,
+      "ms": 208,
+      "peakRssMb": 104
+    },
+    {
+      "rate": 96000,
+      "samples": 2880000,
+      "ms": 399,
+      "peakRssMb": 126
+    },
+    {
+      "rate": 192000,
+      "samples": 5760000,
+      "ms": 738,
+      "peakRssMb": 170
+    }
+  ],
+  "godot": {
+    "rate": 48000,
+    "samples": 1440000,
+    "ms": 4243
+  }
+}

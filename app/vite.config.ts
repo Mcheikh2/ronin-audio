@@ -26,6 +26,8 @@ export default defineConfig({
     outDir: fileURLToPath(new URL("../dist-app", import.meta.url)),
     emptyOutDir: true,
     assetsInlineLimit: 0,
+    // Every browser that runs module workers also supports modulepreload: ship no polyfill.
+    modulePreload: { polyfill: false },
     sourcemap: false,
     reportCompressedSize: true,
   },

@@ -240,3 +240,20 @@ test("output to a path that is a file is refused", () => {
   assert.match(r.err, /is a file, not a folder/);
   assert.equal(statSync(file).size, 1);
 });
+
+test("folders are read 8 levels deep and no deeper; oversized preset files are refused unread", () => {
+  const root = join(dir, "deep");
+  const level8 = join(root, "1", "2", "3", "4", "5", "6", "7", "8");
+  const level9 = join(level8, "9");
+  mkdirSync(level9, { recursive: true });
+  const preset = (name: string): string => JSON.stringify({ format: "ronin-audio-preset", version: 1, name, category: "ui", seed: 3 });
+  writeFileSync(join(level8, "eight.json"), preset("Eight"));
+  writeFileSync(join(level9, "nine.json"), preset("Nine"));
+  writeFileSync(join(root, "huge.json"), preset("Huge") + " ".repeat(64 * 1024));
+  const out = join(dir, "deep-out");
+  const r = cli("batch", root, "-o", out, "-q");
+  assert.equal(r.code, 1, "the oversized file is a failure");
+  assert.match(r.err, /huge\.json:\s+larger than 65536 bytes/);
+  const written = readdirSync(out).filter((f) => f.endsWith(".wav"));
+  assert.deepEqual(written, ["ui-eight.wav"]);
+});

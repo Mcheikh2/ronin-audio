@@ -7,28 +7,28 @@
     "chrome": "159.0.8154.113"
   },
   "cliStartupMedianMs": {
-    "built": 88.6,
-    "source": 115.2
+    "built": 79.4,
+    "source": 112.6
   },
   "cliBatch": {
     "presets": 56,
     "audioSeconds": 53.1,
     "sampleRate": 44100,
     "runs": 5,
-    "medianWallMs": 610,
-    "peakRssMb": 115.1
+    "medianWallMs": 558,
+    "peakRssMb": 117.4
   },
   "web": {
     "default preset": {
-      "firstRenderMs": 124.6,
-      "workerRenderMs": 6.1,
+      "firstRenderMs": 103.5,
+      "workerRenderMs": 4.9,
       "jsHeapMb": 3.1,
       "loads": 5
     },
     "ocean swell (5.0 s loop)": {
-      "firstRenderMs": 196.5,
-      "workerRenderMs": 59.9,
-      "jsHeapMb": 3,
+      "firstRenderMs": 163.9,
+      "workerRenderMs": 50.9,
+      "jsHeapMb": 3.3,
       "loads": 5
     }
   },
@@ -115,9 +115,9 @@
         "gzipBytes": 7351
       },
       {
-        "file": "assets/index-DkKLo-gG.js",
-        "bytes": 100089,
-        "gzipBytes": 23428
+        "file": "assets/index-BTX-sk-h.js",
+        "bytes": 99560,
+        "gzipBytes": 23173
       },
       {
         "file": "assets/index-TWpxEwSj.css",
@@ -137,12 +137,12 @@
       {
         "file": "index.html",
         "bytes": 1047,
-        "gzipBytes": 543
+        "gzipBytes": 541
       }
     ],
     "total": {
-      "bytes": 332202,
-      "gzipBytes": 234149
+      "bytes": 331673,
+      "gzipBytes": 233892
     }
   }
 }

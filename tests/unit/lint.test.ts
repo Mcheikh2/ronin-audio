@@ -10,6 +10,7 @@ import { ROOT } from "../helpers.ts";
 import { generate as generateSchema, SCHEMA_GD_PATH } from "../../scripts/gen-godot-schema.ts";
 import { differences } from "../../scripts/sync-godot-presets.ts";
 import { FIXTURE_PATH, generate as generateFixtures } from "../../scripts/gen-godot-fixtures.ts";
+import { DOC_PATH, generate as generatePresetDoc } from "../../scripts/gen-preset-doc.ts";
 
 const RENDER_PATH = ["dmath.ts", "prng.ts", "render.ts", "loudness.ts", "preset.ts", "schema.ts", "generate.ts"];
 
@@ -50,8 +51,9 @@ test("the GDScript runtime uses no engine math or engine random numbers in the r
   }
 });
 
-test("generated GDScript schema, Godot test fixtures and the demo's preset copy are up to date", () => {
+test("generated GDScript schema, Godot test fixtures, the demo's preset copy and the format reference are up to date", () => {
   assert.equal(readFileSync(SCHEMA_GD_PATH, "utf8"), generateSchema(), "run: node scripts/gen-godot-schema.ts");
   assert.equal(readFileSync(FIXTURE_PATH, "utf8"), generateFixtures(), "run: node scripts/gen-godot-fixtures.ts");
   assert.deepEqual(differences(), [], "run: node scripts/sync-godot-presets.ts");
+  assert.equal(readFileSync(DOC_PATH, "utf8"), generatePresetDoc(), "run: node scripts/gen-preset-doc.ts");
 });

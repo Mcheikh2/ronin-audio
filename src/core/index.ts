@@ -18,6 +18,7 @@ export { encodeWav, decodeWav, int16Samples, toInt16, WavError, MAX_WAV_BYTES, t
 export { measure, waveformColumns, spectrum, spectrogram, fft, type SoundStats, type Spectrogram } from "./analysis.ts";
 export { generatePreset, mutatePreset, GENERATOR_CATEGORIES } from "./generate.ts";
 export { Rng, hash32 } from "./prng.ts";
+export { slug } from "./names.ts";
 export * as dmath from "./dmath.ts";
 
 export const VERSION = "0.1.0";

@@ -8,20 +8,30 @@
   "problem": "Not yet written (research pending).",
   "audience": "Game developers who need sound effects they can tweak, batch-generate and reproduce.",
   "differentiation": "Not yet written (research pending).",
-  "stack": ["TypeScript", "Node 24", "Vite", "GDScript (Godot 4.5.1)"],
+  "stack": [
+    "TypeScript",
+    "Node 24",
+    "Vite",
+    "GDScript (Godot 4.5.1)"
+  ],
   "license": "Apache-2.0 (core, app, CLI); MIT (Godot addon folder)",
-  "roles": ["Audio programmer", "TypeScript engineer", "Sound designer", "Godot tools programmer"],
+  "roles": [
+    "Audio programmer",
+    "TypeScript engineer",
+    "Sound designer",
+    "Godot tools programmer"
+  ],
   "status": "incomplete",
-  "status_note": "Started 2026-12-25. Plan: research, then the deterministic core (oscillators, envelopes, pitch, filters, effects, WAV encoder), then the CLI batch, the web tool, the GDScript runtime with a parity test on 50+ presets, tests, captures, docs and release artifacts.",
-  "working": [],
+  "status_note": "In progress 2026-12-25. Done: deterministic TypeScript core, 56 original presets, GDScript runtime with a parity test (112 of 112 renders bit-identical at 44.1 and 48 kHz, docs/parity-report.json). Next: CLI batch, web tool, tests, captures, docs, release.",
+  "working": [
+    "Deterministic TypeScript renderer and the GDScript runtime produce bit-identical float64 and 16-bit PCM output on all 56 presets at 44.1 and 48 kHz (scripts/parity.ts, docs/parity-report.json)"
+  ],
   "missing": [
-    "Synthesized sound effects",
-    "Parameter controls",
-    "Sound presets",
-    "Waveform visualization",
-    "WAV export",
-    "Batch generation",
-    "Godot runtime and parity test"
+    "Parameter controls (web tool)",
+    "Waveform visualization (web tool)",
+    "WAV export from the web tool",
+    "Batch generation (CLI)",
+    "Godot demo scene"
   ],
   "untested": [],
   "known_limitations": [],
@@ -29,12 +39,37 @@
   "install": "not yet available",
   "launch": "not yet available",
   "test_command": "not yet available",
-  "build": { "ran": false, "ok": false, "command": "", "artifact": null, "date": "" },
-  "tests": { "ran": false, "passed": 0, "failed": 0, "skipped": 0, "command": "", "log": "tests/last-run.txt", "date": "" },
+  "build": {
+    "ran": false,
+    "ok": false,
+    "command": "",
+    "artifact": null,
+    "date": ""
+  },
+  "tests": {
+    "ran": false,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "command": "",
+    "log": "tests/last-run.txt",
+    "date": ""
+  },
   "screenshots": [],
   "performance": [],
   "blockers": [],
-  "next_milestones": ["Research", "Core renderer", "CLI batch", "Web tool", "Godot runtime and parity test"],
-  "review": { "verdict": "not reviewed", "by": "", "date": "", "open_issues": [] },
+  "next_milestones": [
+    "Research",
+    "Core renderer",
+    "CLI batch",
+    "Web tool",
+    "Godot runtime and parity test"
+  ],
+  "review": {
+    "verdict": "not reviewed",
+    "by": "",
+    "date": "",
+    "open_issues": []
+  },
   "updated": "2026-12-25"
 }

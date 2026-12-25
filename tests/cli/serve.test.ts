@@ -3,7 +3,7 @@
  * no file outside its folder, strict headers. Uses port 47341 (the project's range is 47340-47349).
  */
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import type { Server } from "node:http";
 import { join } from "node:path";
@@ -99,6 +99,18 @@ test("no path reaches a file outside the folder", async () => {
   }
   assert.equal((await get("/assets")).status, 404, "folders are not listed");
   assert.equal((await get("/" + "a".repeat(3000))).status, 414);
+});
+
+test("a directory link or junction inside the folder does not lead out of it", async () => {
+  // 0.1.0 checked only the last part of the path with lstat, so this served the file outside.
+  const outside = join(dir, "outside");
+  mkdirSync(outside, { recursive: true });
+  writeFileSync(join(outside, "secret.txt"), "OUTSIDE");
+  // A junction on Windows (no administrator rights needed); a directory symbolic link elsewhere.
+  symlinkSync(outside, join(root, "linked"), "junction");
+  const r = await get("/linked/secret.txt");
+  assert.equal(r.status, 404);
+  assert.ok(!r.body.includes("OUTSIDE"));
 });
 
 test("resolveRequest maps paths inside the root only", () => {

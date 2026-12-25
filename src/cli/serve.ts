@@ -1,7 +1,8 @@
 /**
  * A small static server for the built web tool (dist-app). It listens on 127.0.0.1 only, answers GET and
  * HEAD only, accepts only Host headers naming 127.0.0.1 or localhost (a guard against DNS rebinding),
- * never serves a file outside its folder, does not follow symbolic links, and sends a strict
+ * never serves a file whose real path is outside its folder (a symbolic link to a file is refused, and
+ * a directory link or junction cannot lead out of the folder), and sends a strict
  * Content-Security-Policy. The web tool never uploads anything: there is nothing to receive.
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
@@ -77,6 +78,7 @@ export interface ServeOptions {
 }
 
 export function handler(root: string, port: number) {
+  const realRoot = realpathSync(root);
   return (req: IncomingMessage, res: ServerResponse): void => {
     const head = req.method === "HEAD";
     if (req.method !== "GET" && !head) {
@@ -109,7 +111,20 @@ export function handler(root: string, port: number) {
       send(res, 404, "not found\n", head);
       return;
     }
-    const body = readFileSync(file);
+    // lstat sees only the last part of the path: a directory link or junction on the way could lead
+    // out of the folder, so the real path must be inside it too.
+    let real: string;
+    try {
+      real = realpathSync(file);
+    } catch {
+      send(res, 404, "not found\n", head);
+      return;
+    }
+    if (!real.startsWith(realRoot + sep)) {
+      send(res, 404, "not found\n", head);
+      return;
+    }
+    const body = readFileSync(real);
     res.writeHead(200, {
       "Content-Type": TYPES[extname(file).toLowerCase()] ?? "application/octet-stream",
       "Content-Length": body.length,

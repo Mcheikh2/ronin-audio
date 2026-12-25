@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import {
@@ -256,4 +256,23 @@ test("folders are read 8 levels deep and no deeper; oversized preset files are r
   assert.match(r.err, /huge\.json:\s+larger than 65536 bytes/);
   const written = readdirSync(out).filter((f) => f.endsWith(".wav"));
   assert.deepEqual(written, ["ui-eight.wav"]);
+});
+
+test("a directory link or junction inside an input folder is skipped", () => {
+  const root = join(dir, "linked-in");
+  const outside = join(dir, "linked-target");
+  mkdirSync(root, { recursive: true });
+  mkdirSync(outside, { recursive: true });
+  const preset = (name: string): string => JSON.stringify({ format: "ronin-audio-preset", version: 1, name, category: "ui", seed: 5 });
+  writeFileSync(join(root, "inside.json"), preset("Inside"));
+  writeFileSync(join(outside, "outside.json"), preset("Outside"));
+  // A junction on Windows (no administrator rights needed); a directory symbolic link elsewhere.
+  symlinkSync(outside, join(root, "linked"), "junction");
+  const v = cli("validate", root);
+  assert.equal(v.code, 0, v.err);
+  assert.match(v.out, /1 valid/);
+  const out = join(dir, "linked-out");
+  const r = cli("batch", root, "-o", out, "-q");
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(readdirSync(out).filter((f) => f.endsWith(".wav")), ["ui-inside.wav"]);
 });

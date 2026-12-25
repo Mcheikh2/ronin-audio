@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-app/
+*.tsbuildinfo
+.vite/
+coverage/
+scratch/
+.scratch/
+.godot-home/
+godot/.godot/
+*.tmp
+*.log
+!tests/last-run.txt

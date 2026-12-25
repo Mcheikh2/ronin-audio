@@ -1,0 +1,36 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "XP Orb",
+  "category": "pickup",
+  "seed": 121,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 900,
+      "slide": {
+        "semitones": 24,
+        "time": 0.3,
+        "curve": -0.2
+      },
+      "vibrato": {
+        "depth": 0.4,
+        "rate": 16
+      },
+      "env": {
+        "attack": 0.01,
+        "decay": 0.1,
+        "sustain": 0.5,
+        "sustainTime": 0.15,
+        "release": 0.2
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time": 0.06,
+      "feedback": 0.4,
+      "mix": 0.25
+    }
+  }
+}

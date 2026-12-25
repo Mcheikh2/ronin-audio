@@ -1,0 +1,45 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Grass Step",
+  "category": "footstep",
+  "seed": 144,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "pink",
+      "freq": 20000,
+      "env": {
+        "attack": 0.006,
+        "decay": 0.06,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 2000,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 20000,
+      "start": 0.02,
+      "gain": -6,
+      "env": {
+        "attack": 0.003,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 3500,
+        "resonance": 0.2
+      }
+    }
+  ]
+}

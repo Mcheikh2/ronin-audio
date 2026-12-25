@@ -1,0 +1,61 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Sword Clang",
+  "category": "hit",
+  "seed": 123,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "metal",
+      "freq": 2600,
+      "env": {
+        "attack": 0,
+        "decay": 0.25,
+        "sustain": 0.1,
+        "sustainTime": 0.02,
+        "release": 0.3
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 3200,
+        "resonance": 0.7
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.12,
+      "freq": 1850,
+      "gain": -8,
+      "vibrato": {
+        "depth": 0.15,
+        "rate": 38
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.2,
+        "sustain": 0.1,
+        "sustainTime": 0.02,
+        "release": 0.25
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 18000,
+      "gain": -4,
+      "env": {
+        "attack": 0,
+        "decay": 0.02,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.015
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 5000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

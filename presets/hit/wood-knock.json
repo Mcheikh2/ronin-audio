@@ -1,0 +1,55 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Wood Knock",
+  "category": "hit",
+  "seed": 126,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 680,
+      "slide": {
+        "semitones": -3,
+        "time": 0.02,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 15000,
+      "gain": -6,
+      "env": {
+        "attack": 0,
+        "decay": 0.02,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.015
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 1100,
+        "resonance": 0.4
+      }
+    },
+    {
+      "wave": "triangle",
+      "freq": 1360,
+      "gain": -10,
+      "env": {
+        "attack": 0,
+        "decay": 0.02,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.015
+      }
+    }
+  ]
+}

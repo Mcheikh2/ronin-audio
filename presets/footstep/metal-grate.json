@@ -1,0 +1,44 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Metal Grate",
+  "category": "footstep",
+  "seed": 146,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "metal",
+      "freq": 4200,
+      "env": {
+        "attack": 0.001,
+        "decay": 0.08,
+        "sustain": 0.1,
+        "sustainTime": 0,
+        "release": 0.12
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 2800,
+        "resonance": 0.55
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 16000,
+      "gain": -4,
+      "env": {
+        "attack": 0,
+        "decay": 0.03,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 2000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

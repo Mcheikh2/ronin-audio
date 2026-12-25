@@ -1,0 +1,32 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Retro Zap",
+  "category": "laser",
+  "seed": 106,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 2000,
+      "slide": {
+        "semitones": -20,
+        "time": 0.15,
+        "curve": 0.7
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.07,
+        "sustain": 0.3,
+        "sustainTime": 0.05,
+        "release": 0.08
+      }
+    }
+  ],
+  "fx": {
+    "crush": {
+      "bits": 6,
+      "downsample": 2
+    }
+  }
+}

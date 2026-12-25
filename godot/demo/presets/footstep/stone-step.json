@@ -1,0 +1,43 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Stone Step",
+  "category": "footstep",
+  "seed": 143,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 16000,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 900,
+        "resonance": 0.3
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 80,
+      "gain": -6,
+      "slide": {
+        "semitones": -4,
+        "time": 0.05,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      }
+    }
+  ]
+}

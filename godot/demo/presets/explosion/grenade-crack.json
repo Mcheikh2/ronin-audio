@@ -1,0 +1,69 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Grenade Crack",
+  "category": "explosion",
+  "seed": 131,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 2500,
+      "env": {
+        "attack": 0,
+        "decay": 0.25,
+        "sustain": 0.2,
+        "sustainTime": 0.1,
+        "release": 0.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 4000,
+        "resonance": 0.1,
+        "envAmount": 1.5,
+        "sweep": -2
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 9000,
+      "gain": -3,
+      "env": {
+        "attack": 0,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 3000,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "triangle",
+      "freq": 70,
+      "gain": -4,
+      "slide": {
+        "semitones": -12,
+        "time": 0.3,
+        "curve": 0.4
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.3,
+        "sustain": 0.2,
+        "sustainTime": 0.05,
+        "release": 0.4
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 14,
+      "mix": 0.6
+    }
+  }
+}

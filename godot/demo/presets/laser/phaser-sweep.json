@@ -1,0 +1,37 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Phaser Sweep",
+  "category": "laser",
+  "seed": 105,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 3000,
+      "slide": {
+        "semitones": -30,
+        "time": 0.35,
+        "curve": 0.2
+      },
+      "vibrato": {
+        "depth": 1.5,
+        "rate": 18,
+        "delay": 0.05
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.1,
+        "sustain": 0.4,
+        "sustainTime": 0.12,
+        "release": 0.15
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time": 0.07,
+      "feedback": 0.35,
+      "mix": 0.25
+    }
+  }
+}

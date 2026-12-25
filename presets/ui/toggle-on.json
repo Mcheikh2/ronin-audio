@@ -1,0 +1,25 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Toggle On",
+  "category": "ui",
+  "seed": 141,
+  "voices": [
+    {
+      "wave": "triangle",
+      "freq": 1320,
+      "slide": {
+        "semitones": 7,
+        "time": 0.03,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.03,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      }
+    }
+  ]
+}

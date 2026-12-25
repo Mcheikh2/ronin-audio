@@ -1,0 +1,20 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Tick",
+  "category": "ui",
+  "seed": 136,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 2400,
+      "env": {
+        "attack": 0,
+        "decay": 0.012,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.01
+      }
+    }
+  ]
+}

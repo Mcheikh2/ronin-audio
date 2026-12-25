@@ -1,0 +1,35 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Pulse Rifle Burst",
+  "category": "laser",
+  "seed": 104,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "dutySweep": 1.2,
+      "freq": 1400,
+      "slide": {
+        "semitones": -7,
+        "time": 0.3,
+        "curve": 0
+      },
+      "arp": {
+        "steps": [
+          0,
+          -12
+        ],
+        "stepTime": 0.025,
+        "loop": true
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.05,
+        "sustain": 0.5,
+        "sustainTime": 0.15,
+        "release": 0.1
+      }
+    }
+  ]
+}

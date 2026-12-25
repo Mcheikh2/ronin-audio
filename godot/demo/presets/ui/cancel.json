@@ -1,0 +1,40 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Cancel",
+  "category": "ui",
+  "seed": 138,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 784,
+      "slide": {
+        "semitones": -5,
+        "time": 0.05,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 523,
+      "start": 0.055,
+      "gain": -1,
+      "env": {
+        "attack": 0,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      }
+    }
+  ]
+}

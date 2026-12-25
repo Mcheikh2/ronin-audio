@@ -1,0 +1,60 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Debris Rumble",
+  "category": "explosion",
+  "seed": 135,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "brown",
+      "freq": 20000,
+      "env": {
+        "attack": 0.05,
+        "decay": 1,
+        "sustain": 0.4,
+        "sustainTime": 0.5,
+        "release": 1.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 350,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "metal",
+      "freq": 180,
+      "gain": -16,
+      "env": {
+        "attack": 0.05,
+        "decay": 1,
+        "sustain": 0.4,
+        "sustainTime": 0.5,
+        "release": 1.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 600,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 38,
+      "gain": -6,
+      "vibrato": {
+        "depth": 0.3,
+        "rate": 3
+      },
+      "env": {
+        "attack": 0.05,
+        "decay": 1,
+        "sustain": 0.4,
+        "sustainTime": 0.5,
+        "release": 1.5
+      }
+    }
+  ]
+}

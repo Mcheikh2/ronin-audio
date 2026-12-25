@@ -1,0 +1,63 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Puddle Splash",
+  "category": "footstep",
+  "seed": 149,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 20000,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.1,
+        "sustain": 0.1,
+        "sustainTime": 0.03,
+        "release": 0.12
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 1600,
+        "resonance": 0.5,
+        "sweep": 3
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 300,
+      "gain": -10,
+      "slide": {
+        "semitones": 12,
+        "time": 0.05,
+        "curve": 0.5
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 20000,
+      "start": 0.04,
+      "gain": -8,
+      "env": {
+        "attack": 0.003,
+        "decay": 0.08,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 4000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

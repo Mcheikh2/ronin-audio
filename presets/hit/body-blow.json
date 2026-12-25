@@ -1,0 +1,48 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Body Blow",
+  "category": "hit",
+  "seed": 124,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "brown",
+      "freq": 20000,
+      "env": {
+        "attack": 0,
+        "decay": 0.09,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 900,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "triangle",
+      "freq": 90,
+      "slide": {
+        "semitones": -10,
+        "time": 0.1,
+        "curve": 0.5
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.12,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.06
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 10,
+      "mix": 0.4
+    }
+  }
+}

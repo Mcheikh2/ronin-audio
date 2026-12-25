@@ -1,0 +1,43 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Punch Thud",
+  "category": "hit",
+  "seed": 122,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 6000,
+      "env": {
+        "attack": 0,
+        "decay": 0.06,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.04
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 2500,
+        "resonance": 0.1,
+        "sweep": -3
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 110,
+      "slide": {
+        "semitones": -14,
+        "time": 0.08,
+        "curve": 0.5
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.1,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      }
+    }
+  ]
+}

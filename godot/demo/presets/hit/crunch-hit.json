@@ -1,0 +1,47 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Crunch Hit",
+  "category": "hit",
+  "seed": 127,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 4000,
+      "env": {
+        "attack": 0,
+        "decay": 0.08,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      }
+    },
+    {
+      "wave": "square",
+      "freq": 140,
+      "slide": {
+        "semitones": -12,
+        "time": 0.06,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.08,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 6,
+      "mix": 0.3
+    },
+    "crush": {
+      "bits": 5,
+      "downsample": 3
+    }
+  }
+}

@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Ronin Audio demo and test project for Godot 4.5.
+
+config_version=5
+
+[application]
+
+config/name="Ronin Audio Demo"
+config/description="Renders Ronin Audio presets at runtime with the GDScript port of the deterministic synthesizer."
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+RoninCapture="*res://addons/ronin_capture/ronin_capture.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[editor]
+
+import/use_multiple_threads=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,49 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Heavy Blaster",
+  "category": "laser",
+  "seed": 103,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.45,
+      "freq": 900,
+      "slide": {
+        "semitones": -18,
+        "time": 0.25,
+        "curve": 0.4
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.12,
+        "sustain": 0.45,
+        "sustainTime": 0.1,
+        "release": 0.18
+      }
+    },
+    {
+      "wave": "saw",
+      "freq": 451,
+      "gain": -6,
+      "slide": {
+        "semitones": -18,
+        "time": 0.25,
+        "curve": 0.4
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.12,
+        "sustain": 0.45,
+        "sustainTime": 0.1,
+        "release": 0.18
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 8,
+      "mix": 0.4
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Coil Snap",
+  "category": "laser",
+  "seed": 101,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.3,
+      "freq": 1800,
+      "slide": {
+        "semitones": -24,
+        "time": 0.18,
+        "curve": 0.6
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.08,
+        "sustain": 0.35,
+        "sustainTime": 0.06,
+        "release": 0.12
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 7000,
+        "resonance": 0.3,
+        "sweep": -1.5
+      }
+    }
+  ]
+}

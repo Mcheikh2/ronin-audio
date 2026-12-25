@@ -1,0 +1,44 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Error Buzz",
+  "category": "ui",
+  "seed": 140,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 180,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0.6,
+        "sustainTime": 0.12,
+        "release": 0.04
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 2500,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 190,
+      "gain": -2,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0.6,
+        "sustainTime": 0.12,
+        "release": 0.04
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 2500,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

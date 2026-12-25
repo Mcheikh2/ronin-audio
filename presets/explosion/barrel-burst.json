@@ -1,0 +1,51 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Barrel Burst",
+  "category": "explosion",
+  "seed": 129,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 1200,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.5,
+        "sustain": 0.25,
+        "sustainTime": 0.2,
+        "release": 0.7
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 1800,
+        "resonance": 0.1,
+        "envAmount": 2,
+        "sweep": -1
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 55,
+      "gain": -2,
+      "slide": {
+        "semitones": -8,
+        "time": 0.5,
+        "curve": 0.4
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.5,
+        "sustain": 0.3,
+        "sustainTime": 0.1,
+        "release": 0.6
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 10,
+      "mix": 0.5
+    }
+  }
+}

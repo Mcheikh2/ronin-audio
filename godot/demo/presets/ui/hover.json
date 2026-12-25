@@ -1,0 +1,25 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Hover",
+  "category": "ui",
+  "seed": 139,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 1800,
+      "env": {
+        "attack": 0.003,
+        "decay": 0.025,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 800,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

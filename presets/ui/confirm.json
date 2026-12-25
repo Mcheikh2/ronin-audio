@@ -1,0 +1,35 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Confirm",
+  "category": "ui",
+  "seed": 137,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 1047,
+      "env": {
+        "attack": 0,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 1568,
+      "start": 0.05,
+      "gain": -1,
+      "env": {
+        "attack": 0,
+        "decay": 0.04,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      }
+    }
+  ]
+}

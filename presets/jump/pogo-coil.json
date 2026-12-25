@@ -1,0 +1,29 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Pogo Coil",
+  "category": "jump",
+  "seed": 112,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 400,
+      "slide": {
+        "semitones": 19,
+        "time": 0.1,
+        "curve": 0.8
+      },
+      "vibrato": {
+        "depth": 1,
+        "rate": 22
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.09,
+        "sustain": 0.3,
+        "sustainTime": 0.04,
+        "release": 0.07
+      }
+    }
+  ]
+}

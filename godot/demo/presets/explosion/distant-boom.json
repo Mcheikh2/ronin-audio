@@ -1,0 +1,50 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Distant Boom",
+  "category": "explosion",
+  "seed": 130,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "brown",
+      "freq": 20000,
+      "env": {
+        "attack": 0.01,
+        "decay": 0.8,
+        "sustain": 0.3,
+        "sustainTime": 0.3,
+        "release": 1.2
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 500,
+        "resonance": 0.15
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 42,
+      "gain": -3,
+      "slide": {
+        "semitones": -5,
+        "time": 0.8,
+        "curve": 0.3
+      },
+      "env": {
+        "attack": 0.01,
+        "decay": 0.8,
+        "sustain": 0.3,
+        "sustainTime": 0.3,
+        "release": 1.2
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time": 0.25,
+      "feedback": 0.3,
+      "mix": 0.2
+    }
+  }
+}

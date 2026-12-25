@@ -1,0 +1,55 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Wood Floor",
+  "category": "footstep",
+  "seed": 145,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 14000,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 650,
+        "resonance": 0.45
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 140,
+      "gain": -4,
+      "slide": {
+        "semitones": -3,
+        "time": 0.04,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      }
+    },
+    {
+      "wave": "triangle",
+      "freq": 420,
+      "gain": -14,
+      "env": {
+        "attack": 0.001,
+        "decay": 0.02,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.015
+      }
+    }
+  ]
+}

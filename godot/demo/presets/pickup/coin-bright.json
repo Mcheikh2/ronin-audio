@@ -1,0 +1,28 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Coin Bright",
+  "category": "pickup",
+  "seed": 115,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 988,
+      "arp": {
+        "steps": [
+          0,
+          7
+        ],
+        "stepTime": 0.06
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.05,
+        "sustain": 0.55,
+        "sustainTime": 0.1,
+        "release": 0.15
+      }
+    }
+  ]
+}

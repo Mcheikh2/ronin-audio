@@ -1,0 +1,33 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Heart Refill",
+  "category": "pickup",
+  "seed": 118,
+  "voices": [
+    {
+      "wave": "triangle",
+      "freq": 660,
+      "arp": {
+        "steps": [
+          0,
+          12,
+          7,
+          12
+        ],
+        "stepTime": 0.07
+      },
+      "vibrato": {
+        "depth": 0.2,
+        "rate": 9
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.06,
+        "sustain": 0.5,
+        "sustainTime": 0.25,
+        "release": 0.15
+      }
+    }
+  ]
+}

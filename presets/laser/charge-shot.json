@@ -1,0 +1,36 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Charge Shot",
+  "category": "laser",
+  "seed": 107,
+  "voices": [
+    {
+      "wave": "saw",
+      "freq": 220,
+      "slide": {
+        "semitones": 31,
+        "time": 0.45,
+        "curve": -0.5
+      },
+      "vibrato": {
+        "depth": 0.3,
+        "rate": 14
+      },
+      "env": {
+        "attack": 0.15,
+        "decay": 0.1,
+        "sustain": 0.6,
+        "sustainTime": 0.25,
+        "release": 0.08,
+        "attackCurve": -0.3
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 3000,
+        "resonance": 0.5,
+        "envAmount": 1.5
+      }
+    }
+  ]
+}

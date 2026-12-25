@@ -1,0 +1,33 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Power Up Rise",
+  "category": "pickup",
+  "seed": 117,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.25,
+      "freq": 520,
+      "arp": {
+        "steps": [
+          0,
+          4,
+          7,
+          12,
+          16,
+          19,
+          24
+        ],
+        "stepTime": 0.04
+      },
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0.5,
+        "sustainTime": 0.28,
+        "release": 0.1
+      }
+    }
+  ]
+}

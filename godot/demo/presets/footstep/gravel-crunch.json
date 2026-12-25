@@ -1,0 +1,45 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Gravel Crunch",
+  "category": "footstep",
+  "seed": 147,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 3500,
+      "env": {
+        "attack": 0.004,
+        "decay": 0.09,
+        "sustain": 0.05,
+        "sustainTime": 0.02,
+        "release": 0.06
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 2200,
+        "resonance": 0.2
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 9000,
+      "start": 0.03,
+      "gain": -5,
+      "env": {
+        "attack": 0.002,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 4000,
+        "resonance": 0.2
+      }
+    }
+  ]
+}

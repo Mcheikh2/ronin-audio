@@ -1,0 +1,44 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Wall Kick",
+  "category": "jump",
+  "seed": 113,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.2,
+      "freq": 520,
+      "slide": {
+        "semitones": 5,
+        "time": 0.05,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.07,
+        "sustain": 0.3,
+        "sustainTime": 0.03,
+        "release": 0.06
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 9000,
+      "gain": -10,
+      "env": {
+        "attack": 0,
+        "decay": 0.03,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 3000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

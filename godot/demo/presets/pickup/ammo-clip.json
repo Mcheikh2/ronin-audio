@@ -1,0 +1,63 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Ammo Clip",
+  "category": "pickup",
+  "seed": 120,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 12000,
+      "env": {
+        "attack": 0,
+        "decay": 0.02,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.015
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 2500,
+        "resonance": 0.5
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.3,
+      "freq": 1500,
+      "start": 0.025,
+      "slide": {
+        "semitones": 5,
+        "time": 0.03,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.04,
+        "sustain": 0.3,
+        "sustainTime": 0.03,
+        "release": 0.05
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 14000,
+      "start": 0.06,
+      "gain": -6,
+      "env": {
+        "attack": 0,
+        "decay": 0.015,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.01
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 4000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

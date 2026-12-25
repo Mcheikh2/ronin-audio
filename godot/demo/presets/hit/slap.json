@@ -1,0 +1,44 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Slap",
+  "category": "hit",
+  "seed": 128,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 18000,
+      "env": {
+        "attack": 0,
+        "decay": 0.03,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.02
+      },
+      "filter": {
+        "type": "highpass",
+        "cutoff": 1200,
+        "resonance": 0.1
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "pink",
+      "freq": 18000,
+      "gain": -4,
+      "env": {
+        "attack": 0,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.03
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 3000,
+        "resonance": 0.1
+      }
+    }
+  ]
+}

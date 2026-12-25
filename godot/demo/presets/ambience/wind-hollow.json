@@ -1,0 +1,52 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Wind Hollow",
+  "category": "ambience",
+  "seed": 150,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "pink",
+      "freq": 20000,
+      "env": {
+        "attack": 0.8,
+        "decay": 0.001,
+        "sustain": 1,
+        "sustainTime": 3.5,
+        "release": 0.8,
+        "attackCurve": 0,
+        "releaseCurve": 0
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 700,
+        "resonance": 0.5
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "brown",
+      "freq": 20000,
+      "gain": -6,
+      "env": {
+        "attack": 0.8,
+        "decay": 0.001,
+        "sustain": 1,
+        "sustainTime": 3.5,
+        "release": 0.8,
+        "attackCurve": 0,
+        "releaseCurve": 0
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 300,
+        "resonance": 0.1
+      }
+    }
+  ],
+  "master": {
+    "loop": true,
+    "crossfade": 0.8
+  }
+}

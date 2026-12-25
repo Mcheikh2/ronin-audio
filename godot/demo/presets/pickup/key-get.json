@@ -1,0 +1,50 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Key Get",
+  "category": "pickup",
+  "seed": 119,
+  "voices": [
+    {
+      "wave": "square",
+      "duty": 0.4,
+      "freq": 880,
+      "arp": {
+        "steps": [
+          0,
+          5,
+          12
+        ],
+        "stepTime": 0.08
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.05,
+        "sustain": 0.45,
+        "sustainTime": 0.22,
+        "release": 0.2
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.2,
+      "freq": 1760,
+      "gain": -12,
+      "arp": {
+        "steps": [
+          0,
+          5,
+          12
+        ],
+        "stepTime": 0.08
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.05,
+        "sustain": 0.45,
+        "sustainTime": 0.22,
+        "release": 0.2
+      }
+    }
+  ]
+}

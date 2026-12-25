@@ -1,0 +1,57 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Gem Chime",
+  "category": "pickup",
+  "seed": 116,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 1320,
+      "arp": {
+        "steps": [
+          0,
+          4,
+          7,
+          12
+        ],
+        "stepTime": 0.045
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.04,
+        "sustain": 0.6,
+        "sustainTime": 0.18,
+        "release": 0.25
+      }
+    },
+    {
+      "wave": "sine",
+      "freq": 2640,
+      "gain": -10,
+      "arp": {
+        "steps": [
+          0,
+          4,
+          7,
+          12
+        ],
+        "stepTime": 0.045
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.04,
+        "sustain": 0.6,
+        "sustainTime": 0.18,
+        "release": 0.25
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time": 0.09,
+      "feedback": 0.25,
+      "mix": 0.2
+    }
+  }
+}

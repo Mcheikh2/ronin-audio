@@ -1,0 +1,49 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Mine Thump",
+  "category": "explosion",
+  "seed": 133,
+  "voices": [
+    {
+      "wave": "sine",
+      "freq": 60,
+      "slide": {
+        "semitones": -10,
+        "time": 0.2,
+        "curve": 0.5
+      },
+      "env": {
+        "attack": 0.001,
+        "decay": 0.25,
+        "sustain": 0.2,
+        "sustainTime": 0.05,
+        "release": 0.3
+      }
+    },
+    {
+      "wave": "noise",
+      "noise": "brown",
+      "freq": 20000,
+      "gain": -3,
+      "env": {
+        "attack": 0.005,
+        "decay": 0.35,
+        "sustain": 0.2,
+        "sustainTime": 0.1,
+        "release": 0.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 700,
+        "resonance": 0.1
+      }
+    }
+  ],
+  "fx": {
+    "distortion": {
+      "drive": 16,
+      "mix": 0.7
+    }
+  }
+}

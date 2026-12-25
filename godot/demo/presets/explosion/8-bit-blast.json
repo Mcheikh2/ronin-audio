@@ -1,0 +1,33 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "8-bit Blast",
+  "category": "explosion",
+  "seed": 132,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 900,
+      "env": {
+        "attack": 0,
+        "decay": 0.4,
+        "sustain": 0.3,
+        "sustainTime": 0.15,
+        "release": 0.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 3000,
+        "resonance": 0.2,
+        "sweep": -1.5
+      }
+    }
+  ],
+  "fx": {
+    "crush": {
+      "bits": 4,
+      "downsample": 4
+    }
+  }
+}

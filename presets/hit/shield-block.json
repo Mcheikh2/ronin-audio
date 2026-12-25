@@ -1,0 +1,51 @@
+{
+  "format": "ronin-audio-preset",
+  "version": 1,
+  "name": "Shield Block",
+  "category": "hit",
+  "seed": 125,
+  "voices": [
+    {
+      "wave": "noise",
+      "noise": "white",
+      "freq": 9000,
+      "env": {
+        "attack": 0,
+        "decay": 0.05,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.08
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 1800,
+        "resonance": 0.6
+      }
+    },
+    {
+      "wave": "square",
+      "duty": 0.5,
+      "freq": 420,
+      "gain": -6,
+      "slide": {
+        "semitones": -5,
+        "time": 0.04,
+        "curve": 0
+      },
+      "env": {
+        "attack": 0,
+        "decay": 0.06,
+        "sustain": 0,
+        "sustainTime": 0,
+        "release": 0.05
+      }
+    }
+  ],
+  "fx": {
+    "delay": {
+      "time": 0.03,
+      "feedback": 0.2,
+      "mix": 0.15
+    }
+  }
+}

@@ -32,7 +32,7 @@ const ROW := Color("24251f")
 const PAD := Color("20211d")
 const CREAM := Color("e8dec2")
 const CREAM_2 := Color("c7bd9e")
-const CREAM_3 := Color("918b73")
+const CREAM_3 := Color("a39d84")
 const CREAM_4 := Color("5f5b4b")
 const SIGNAL := Color("f0c12c")
 const DANGER := Color("e38b72")
@@ -80,6 +80,8 @@ func _ready() -> void:
 		var player := AudioStreamPlayer.new()
 		add_child(player)
 		players.append(player)
+	# Closing the window stops the sounds first (see _quit_after_stopping).
+	get_tree().auto_accept_quit = false
 	_load_library()
 	_thread = Thread.new()
 	_thread.start(_worker_loop)
@@ -95,6 +97,19 @@ func _ready() -> void:
 	var capture := get_node_or_null("/root/RoninCapture")
 	if capture != null and capture.enabled:
 		_tour(capture)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit_after_stopping()
+
+
+## Stops every sound, then quits once the mixer has let go of them. A stopped playback is freed by the
+## audio thread a few milliseconds later; quitting before that makes Godot report leaked streams.
+func _quit_after_stopping() -> void:
+	_stop_all()
+	await get_tree().create_timer(0.2).timeout
+	get_tree().quit()
 
 
 func _exit_tree() -> void:
@@ -390,7 +405,7 @@ func _panel(r: Rect2, title: String, aside: String = "") -> void:
 	draw_rect(r, RULE, false, 1.0)
 	_text(Vector2(r.position.x + 14, r.position.y + 24), title.to_upper(), font_label, 12, CREAM_3)
 	if aside != "":
-		_text(Vector2(r.position.x + 14, r.position.y + 24), aside.to_upper(), font_label, 12, CREAM_4, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 28)
+		_text(Vector2(r.position.x + 14, r.position.y + 24), aside.to_upper(), font_label, 12, CREAM_3, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 28)
 	draw_line(Vector2(r.position.x, r.position.y + 36), Vector2(r.end.x, r.position.y + 36), RULE, 1.0)
 
 
@@ -426,12 +441,12 @@ func _draw_browser(r: Rect2) -> void:
 			draw_rect(row, ROW)
 			draw_rect(Rect2(row.position, Vector2(3, row.size.y)), SIGNAL)
 		_text(Vector2(row.position.x + 14, row.position.y + 19), String(CATEGORIES[i]).to_upper(), font_label, 13, CREAM if selected else CREAM_2)
-		_text(Vector2(row.position.x, row.position.y + 19), "%d" % ids_in[CATEGORIES[i]].size(), font_label, 12, CREAM_4, HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - 12)
+		_text(Vector2(row.position.x, row.position.y + 19), "%d" % ids_in[CATEGORIES[i]].size(), font_label, 12, CREAM_3, HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - 12)
 		y += 30
 	y += 10
 	draw_line(Vector2(r.position.x, y), Vector2(r.end.x, y), RULE, 1.0)
 	_text(Vector2(r.position.x + 14, y + 24), "PRESETS", font_label, 12, CREAM_3)
-	_text(Vector2(r.position.x + 14, y + 24), "LENGTH    RENDER", font_label, 11, CREAM_4, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 28)
+	_text(Vector2(r.position.x + 14, y + 24), "LENGTH    RENDER", font_label, 11, CREAM_3, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 28)
 	y += 36
 	draw_line(Vector2(r.position.x, y), Vector2(r.end.x, y), RULE, 1.0)
 	y += 8
@@ -452,7 +467,7 @@ func _draw_browser(r: Rect2) -> void:
 			length = "%.2f S" % (renders[id]["samples"] / float(RATE))
 			timing = "%d MS" % roundi(renders[id]["usec"] / 1000.0)
 		_text(Vector2(row.position.x, row.position.y + 22), length, font_label, 12, CREAM_3, HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - 76)
-		_text(Vector2(row.position.x, row.position.y + 22), timing, font_label, 12, CREAM_4, HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - 12)
+		_text(Vector2(row.position.x, row.position.y + 22), timing, font_label, 12, CREAM_3, HORIZONTAL_ALIGNMENT_RIGHT, row.size.x - 12)
 		y += 36
 	# Key help, drawn as key caps.
 	var help := [[["LEFT", "RIGHT"], "category"], [["UP", "DOWN"], "preset"], [["ENTER", "SPACE"], "play"], [["S"], "stop all"], [["1–8"], "pads"]]
@@ -499,9 +514,9 @@ func _draw_scope(r: Rect2) -> void:
 		var ty := screen.position.y + k * div_y / 5.0
 		draw_line(Vector2(cx - 3, ty), Vector2(cx + 3, ty), axis, 1.0)
 	draw_rect(screen, Color(CREAM, 0.22), false, 1.0)
-	_text(Vector2(screen.position.x + 6, screen.position.y + 15), "+1", font_label, 11, CREAM_4)
-	_text(Vector2(screen.position.x + 6, cy - 5), "0", font_label, 11, CREAM_4)
-	_text(Vector2(screen.position.x + 6, screen.end.y - 6), "−1", font_label, 11, CREAM_4)
+	_text(Vector2(screen.position.x + 6, screen.position.y + 15), "+1", font_label, 11, CREAM_3)
+	_text(Vector2(screen.position.x + 6, cy - 5), "0", font_label, 11, CREAM_3)
+	_text(Vector2(screen.position.x + 6, screen.end.y - 6), "−1", font_label, 11, CREAM_3)
 	if result.is_empty():
 		_text(Vector2(screen.position.x, cy + 6), "RENDERING…", font_label, 14, CREAM_3, HORIZONTAL_ALIGNMENT_CENTER, screen.size.x)
 		return
@@ -549,7 +564,7 @@ func _draw_scope(r: Rect2) -> void:
 		var label := _time(seconds * i / 10.0, seconds)
 		var w := _text_width(label, font_label, 11)
 		var lx := clampf(x - w / 2.0, screen.position.x, screen.end.x - w)
-		_text(Vector2(lx, screen.end.y + 20), label, font_label, 11, CREAM_4)
+		_text(Vector2(lx, screen.end.y + 20), label, font_label, 11, CREAM_3)
 
 
 func _time(t: float, total: float) -> String:
@@ -592,7 +607,7 @@ func _draw_readouts(r: Rect2) -> void:
 		_text(Vector2(x + 16, r.position.y + 24), cells[i][0], font_label, 11, CREAM_3)
 		_text(Vector2(x + 16, r.position.y + 53), cells[i][1], font_value if i == 0 else font_body, 22, CREAM)
 		if cells[i][2] != "":
-			_text(Vector2(x + 16, r.position.y + 72), cells[i][2], font_label, 10, CREAM_4)
+			_text(Vector2(x + 16, r.position.y + 72), cells[i][2], font_label, 10, CREAM_3)
 		x += w
 
 
@@ -676,4 +691,5 @@ func _tour(capture: Node) -> void:
 	_play_chosen()
 	await capture.shot("godot-3-ambience-loop", 70)
 	_stop_all()
+	await get_tree().create_timer(0.2).timeout
 	capture.finish()

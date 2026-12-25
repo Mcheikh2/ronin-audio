@@ -118,6 +118,8 @@ func _run() -> void:
 		await _click((demo.pad_rects[3] as Rect2).get_center())
 		_check(demo.now_id == "laser/charge-shot" and demo.pad_fired.has(3) and demo.now_player.playing, "a click on pad 4 plays the first laser preset, Charge Shot")
 	await _key(KEY_S)
+	# Give the audio thread time to free the stopped playbacks before the engine shuts down.
+	await create_timer(0.2).timeout
 
 	print("")
 	print("%d passed, %d failed" % [_passed, _failed])

@@ -12,7 +12,7 @@
   --screen: #0c0d0b;
   --cream: #e8dec2;
   --cream-2: #c7bd9e;
-  --cream-3: #918b73;
+  --cream-3: #a39d84;
   --cream-4: #5f5b4b;
   --signal: #f0c12c;
   --danger: #e38b72;
@@ -203,7 +203,7 @@ output {
 }
 
 .text-input::placeholder {
-  color: var(--cream-4);
+  color: var(--cream-3);
 }
 
 .text-input[aria-invalid="true"] {

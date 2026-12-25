@@ -412,7 +412,7 @@ function line(label: string, control: HTMLElement): HTMLElement {
 
 // Arpeggio steps: a text field of semitone offsets.
 function stepsField(): HTMLElement {
-  const input = el("input", { class: "text-input steps-input", type: "text", spellcheck: "false", "aria-label": "Arpeggio steps in semitones, separated by spaces", placeholder: "0 4 7 12" });
+  const input = el("input", { class: "text-input steps-input", type: "text", spellcheck: "false", "aria-label": "Arpeggio steps in semitones, separated by spaces", placeholder: "none, e.g. 0 4 7 12" });
   const apply = (): void => {
     const text = input.value.trim();
     const parts = text === "" ? [] : text.split(/[\s,]+/);

@@ -188,7 +188,7 @@ the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFO
 
 Bug reports, presets and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [code of conduct](CODE_OF_CONDUCT.md). One rule matters more than the others: the TypeScript renderer
-and the GDScript port change together, and `npm run parity` must stay at 112 of 112.
+and the GDScript port change together, and `npm run parity` must keep every render identical.
 
 ## Licence
 

@@ -1,0 +1,37 @@
+# Roadmap
+
+This is a plan, not a promise. There are no dates. Each item says why it matters. The order is the
+order in which the maintainers would take them on.
+
+## Next (0.2)
+
+1. **Run the CI workflow and check parity off Windows.** `.github/workflows/ci.yml` is written but has
+   never run. Bit-identical output was measured only on Windows x86-64. A run on Linux x86-64 and on
+   macOS ARM64 would show whether the promise holds there too; the design says it should, because the
+   renderer uses no library math.
+2. **A Godot import plugin.** It would turn `.json` presets into `AudioStreamWAV` resources at import
+   time, so a game pays no render cost at run time and can still keep the small preset in version
+   control.
+3. **Test exported Godot builds** (desktop and web). The runtime was tested only in the Godot 4.5.1
+   editor binary, headless and windowed, because no export templates were installed on the build machine.
+4. **A screen-reader pass of the web tool** with NVDA and VoiceOver. The controls have roles, labels and
+   value text, but no screen reader was used to check them.
+5. **Firefox and Safari checks of the web tool.** Only Chrome 159 was tested.
+
+## Later
+
+* Stereo output, with a pan per voice.
+* An importer for sfxr and jsfxr parameter strings, written from their published format descriptions,
+  so old sounds can move over. It would map parameters, not copy presets.
+* A faster GDScript path, for example rendering voices in larger blocks, without breaking parity.
+* More presets, with a folder for presets that users contribute.
+* Preset format v2, if a feature needs it. Version 1 files would keep loading and keep rendering the
+  same samples.
+
+## Not planned
+
+* Real-time synthesis with live parameter changes while a sound plays. Ronin Audio renders, then
+  plays; that is what makes the output reproducible.
+* Web Audio in the render path. Its output is not specified to the bit and is known to vary between
+  browsers and machines, which would break determinism.
+* Sample playback or a music sequencer. Other tools do these well.

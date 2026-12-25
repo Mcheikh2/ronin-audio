@@ -1,0 +1,56 @@
+# Changelog
+
+All notable changes to Ronin Audio are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). For a sound library, a change that makes an
+existing preset render different samples counts as a breaking change.
+
+## Unreleased
+
+Nothing yet.
+
+## 0.1.0 - 2026-12-25
+
+The first release. Not published to any registry: the tarball and the Godot addon zip were built
+locally (see `docs/VERIFICATION.md`).
+
+### Added
+
+- **Deterministic synthesis core** (`src/core/`), with no dependencies and no Node or DOM APIs:
+  - its own sine, exp2 and log2 built from exactly rounded operations;
+  - the xoshiro128** generator with one stream per voice;
+  - up to 3 voices with sine, triangle, band-limited saw, band-limited square with duty, and white,
+    pink, brown and metallic noise;
+  - an ADSR envelope with hold and curves;
+  - pitch slide, vibrato and an arpeggio of up to 16 steps;
+  - a resonant low-pass, high-pass and band-pass filter with a cutoff sweep;
+  - distortion, a bit and rate crusher and a delay;
+  - a DC blocker, click-free fades or an equal-power loop crossfade;
+  - loudness normalisation (BS.1770-style, -18 LUFS by default) under a sample-peak ceiling.
+- **Preset format v1**: versioned JSON, strict validation that reports every error with its field,
+  canonical JSON and a SHA-256 preset hash. Reference: `docs/PRESET_FORMAT.md`.
+- **56 original presets**, 7 in each category: hit, jump, pickup, laser, explosion, UI click, footstep
+  and ambience.
+- **Seeded generators** for the 8 categories, and seeded **mutation** of any preset.
+- **WAV encoder and decoder**: 16-bit PCM mono at any rate from 8 to 192 kHz, with an optional `smpl`
+  loop chunk. The decoder is strict and size-limited.
+- **CLI** `ronin-audio` with `render`, `batch` (a preset folder, `--random` seeds or `--mutate`, plus
+  `manifest.json` with seeds and hashes), `validate`, `measure` and `serve`. It never overwrites files
+  without `--force`.
+- **Web tool**, served on 127.0.0.1:47340:
+  - knobs, faders and switches that work from the keyboard;
+  - a preset browser by category;
+  - seeded randomise and mutate, undo and redo;
+  - waveform, spectrum and spectrogram views, and readouts of loudness, peak, DC and length;
+  - playback and WAV export at 44.1 or 48 kHz;
+  - open, save and drop preset files.
+- **Godot runtime** (`godot/addons/ronin_audio/`, MIT): a GDScript port that renders presets to
+  `AudioStreamWAV` with loop points. A demo project renders all 56 presets on a thread and plays them.
+- **Tests**:
+  - unit tests (math, generator, synthesis, WAV, presets, loudness, determinism, quality, source rules);
+  - CLI end-to-end tests and tests of the examples;
+  - a browser end-to-end test;
+  - GDScript unit tests and an input-driven demo test;
+  - a parity test with 112 of 112 renders bit-identical between Godot 4.5.1 and Node.
+- Documentation: README, architecture, decisions, performance, accessibility, security, verification,
+  the measured preset list and examples.

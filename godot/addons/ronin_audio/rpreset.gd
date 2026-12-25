@@ -12,7 +12,10 @@ const MAX_PRESET_BYTES: int = 65536
 
 
 ## Parse preset JSON text. Returns {"ok": true, "preset": Dictionary} or {"ok": false, "errors": PackedStringArray}.
+## A leading byte order mark is dropped first, as in src/core/preset.ts.
 static func parse_text(text: String) -> Dictionary:
+	if text.length() > 0 and text.unicode_at(0) == 0xFEFF:
+		text = text.substr(1)
 	if text.to_utf8_buffer().size() > MAX_PRESET_BYTES:
 		return {"ok": false, "errors": PackedStringArray(["preset: larger than %d bytes" % MAX_PRESET_BYTES])}
 	var json := JSON.new()

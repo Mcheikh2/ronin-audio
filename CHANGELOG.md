@@ -16,6 +16,13 @@ Fixes from the independent review of 0.1.0 (see `VERIFICATION.md`).
   target, and a sound entirely below the gate was not normalised at all. The gain is now measured again
   and corrected, in TypeScript and GDScript alike. Every bundled preset renders the same samples as in
   0.1.0; presets that missed the target render differently (a breaking change by the rule above).
+- **`ronin-audio serve` stays inside its folder.** It checked only the last part of a path, so a
+  directory junction or symbolic link inside the served folder could serve files from outside it. A
+  file is now served only if its real path is inside the folder.
+- **A byte order mark no longer breaks a preset file.** The CLI and the library refused a preset saved
+  with a UTF-8 byte order mark (Godot accepted it); both runtimes now drop the mark before parsing.
+- **A lone UTF-16 surrogate in a name is refused** by the TypeScript validator, as Godot's JSON parser
+  already did, so a preset valid in one runtime is valid in the other.
 
 ### Added
 

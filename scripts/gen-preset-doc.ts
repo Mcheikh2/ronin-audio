@@ -17,7 +17,7 @@ const CURVE = "Shape of the stage: 0 is a straight line, positive values start f
 const NOTES: Record<string, string> = {
   format: `Required. Always \`"${PRESET_FORMAT}"\`.`,
   version: `Required. Always ${PRESET_VERSION}. A file with a higher version is refused with a message that names the version.`,
-  name: "Shown in the tools and used, as a slug, in exported file names. Control characters and bidirectional overrides are refused.",
+  name: "Shown in the tools and used, as a slug, in exported file names. Control characters, bidirectional overrides and lone UTF-16 surrogates are refused.",
   category: "Groups presets in the browser and picks the generator used by Randomise; `other` is for anything else.",
   seed: "Seeds the noise of every voice (xoshiro128**, one stream per voice). Two presets that differ only in the seed sound alike, not the same.",
   voices: `One to ${MAX_VOICES} voices, added together.`,
@@ -137,6 +137,9 @@ Godot runtime read the same files and render them to the same samples.
 * Limits: ${MAX_VOICES} voices, ${MAX_SECONDS} s of sound (including delay echoes), 16 arpeggio steps, ${MAX_PRESET_BYTES / 1024} KiB of JSON.
 * The preset hash in a batch manifest is the SHA-256 of the preset's canonical JSON: every field
   present, keys sorted, no spaces.
+* Files are UTF-8; a byte order mark at the start is ignored. The Godot runtime reads JSON with
+  Godot's parser, which also accepts a few things the TypeScript validator refuses (a trailing comma, a
+  \`\\u0000\` escape, which it reads as U+FFFD): check a hand-edited preset with \`ronin-audio validate\`.
 
 ## An example
 

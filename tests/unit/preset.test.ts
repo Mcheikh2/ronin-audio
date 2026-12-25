@@ -125,6 +125,20 @@ test("text input: size limit, bad JSON and Infinity", () => {
   assert.ok(!inf.ok && /expected a number/.test(inf.errors.join(";")));
 });
 
+test("a byte order mark at the start of the text is ignored, as in the GDScript runtime", () => {
+  const text = JSON.stringify(base);
+  const r = parsePresetText("\ufeff" + text);
+  assert.ok(r.ok, r.ok ? "" : r.errors.join("; "));
+  assert.equal(parsePresetText(text.slice(0, 1) + "\ufeff" + text.slice(1)).ok, false, "only at the start");
+});
+
+test("a lone UTF-16 surrogate in text is refused, as Godot's JSON parser does; a pair is fine", () => {
+  assert.match(errorsOf({ ...base, name: "a\ud800b" }).join(), /name: contains a lone UTF-16 surrogate/);
+  assert.match(errorsOf({ ...base, name: "end\udc00" }).join(), /lone UTF-16 surrogate/);
+  assert.deepEqual(errorsOf({ ...base, name: "ray \ud83d\udd2b" }), []);
+  assert.equal(parsePresetText('{"format": "ronin-audio-preset", "version": 1, "name": "x\\ud800"}').ok, false);
+});
+
 test("safeText escapes control and bidi characters", () => {
   assert.equal(safeText("a\u001b[31mred"), "a\\u001b[31mred");
   assert.equal(safeText("x\u202ey"), "x\\u202ey");

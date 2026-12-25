@@ -16,6 +16,9 @@ Godot runtime read the same files and render them to the same samples.
 * Limits: 3 voices, 30 s of sound (including delay echoes), 16 arpeggio steps, 64 KiB of JSON.
 * The preset hash in a batch manifest is the SHA-256 of the preset's canonical JSON: every field
   present, keys sorted, no spaces.
+* Files are UTF-8; a byte order mark at the start is ignored. The Godot runtime reads JSON with
+  Godot's parser, which also accepts a few things the TypeScript validator refuses (a trailing comma, a
+  `\u0000` escape, which it reads as U+FFFD): check a hand-edited preset with `ronin-audio validate`.
 
 ## An example
 
@@ -62,7 +65,7 @@ Godot runtime read the same files and render them to the same samples.
 | --- | --- | --- | --- | --- | --- |
 | `format` | text | exactly `"ronin-audio-preset"` | required |  | Required. Always `"ronin-audio-preset"`. |
 | `version` | number | exactly `1` | required |  | Required. Always 1. A file with a higher version is refused with a message that names the version. |
-| `name` | text | up to 64 characters | `Untitled` |  | Shown in the tools and used, as a slug, in exported file names. Control characters and bidirectional overrides are refused. |
+| `name` | text | up to 64 characters | `Untitled` |  | Shown in the tools and used, as a slug, in exported file names. Control characters, bidirectional overrides and lone UTF-16 surrogates are refused. |
 | `category` | text | `hit`, `jump`, `pickup`, `laser`, `explosion`, `ui`, `footstep`, `ambience`, `other` | `other` |  | Groups presets in the browser and picks the generator used by Randomise; `other` is for anything else. |
 | `seed` | integer | 0 to 4294967295 | 1 |  | Seeds the noise of every voice (xoshiro128**, one stream per voice). Two presets that differ only in the seed sound alike, not the same. |
 | `voices` | list | 1 to 3 objects | 1 item |  | One to 3 voices, added together. |

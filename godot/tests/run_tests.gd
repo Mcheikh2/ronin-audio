@@ -22,11 +22,11 @@ func _init() -> void:
 	_fixture = JSON.parse_string(text)
 	var tests := [
 		"test_constants", "test_sin2pi", "test_exp2", "test_log2", "test_tan_pi", "test_db_to_gain",
-		"test_snap", "test_curve", "test_soft_clip", "test_k_weighting", "test_loudness", "test_loudness_correction", "test_rng",
-		"test_hash32", "test_valid_presets_parse", "test_invalid_presets_are_refused",
-		"test_newer_version_is_refused", "test_unsafe_text_is_refused", "test_length_limit",
-		"test_stream_format_and_loop", "test_bad_sample_rate", "test_load_stream_errors",
-		"test_render_hygiene",
+		"test_snap", "test_curve", "test_soft_clip", "test_k_weighting", "test_loudness",
+		"test_loudness_correction", "test_rng", "test_hash32", "test_valid_presets_parse",
+		"test_invalid_presets_are_refused", "test_newer_version_is_refused", "test_unsafe_text_is_refused",
+		"test_byte_order_mark_is_ignored", "test_length_limit", "test_stream_format_and_loop",
+		"test_bad_sample_rate", "test_load_stream_errors", "test_render_hygiene",
 	]
 	for name: String in tests:
 		_current = name
@@ -242,6 +242,11 @@ func test_unsafe_text_is_refused() -> void:
 	_refused("{\"name\": \"evil\\u202e\"}", "control")
 	_refused("{\"name\": \"" + "n".repeat(65) + "\"}", "longer than 64")
 	_check(RPreset.safe_text("a\u001bb") == "a\\u001bb", "safe_text escapes ESC")
+
+
+func test_byte_order_mark_is_ignored() -> void:
+	var parsed: Dictionary = Api.parse_preset_text("\uFEFF{\"format\": \"ronin-audio-preset\", \"version\": 1}")
+	_check(parsed["ok"], "a preset that starts with a byte order mark parses")
 
 
 func test_length_limit() -> void:

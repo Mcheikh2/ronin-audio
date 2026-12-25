@@ -219,3 +219,17 @@ A sound whose gated blocks do not change keeps its first gain bit for bit: every
 the same samples as in 0.1.0 (the pinned digests did not change). Presets that missed the target render
 differently, which the changelog counts as a breaking change, hence 0.2.0. Digital silence still stays
 silent.
+
+## D26. Byte order marks, lone surrogates, symbolic links
+
+* A preset file that starts with a UTF-8 byte order mark (as Windows Notepad can save one) is accepted:
+  the mark is dropped before parsing, in the TypeScript validator and in the GDScript runtime. 0.1.0's
+  CLI refused it while Godot accepted it.
+* A string with a lone UTF-16 surrogate (`\ud800` in JSON) is refused by the TypeScript validator.
+  Godot's JSON parser refuses it too, so the two runtimes now agree. Two differences remain: Godot's
+  parser accepts a trailing comma and reads a `\u0000` escape as U+FFFD, where the TypeScript validator
+  refuses both. Matching them would need a JSON parser of our own in GDScript; the format reference
+  says to check hand-edited presets with `ronin-audio validate` instead.
+* `ronin-audio serve` resolves every file it is asked for and serves it only if the real path is inside
+  the folder it serves: 0.1.0 checked only the last part of the path, so a directory junction or symbolic
+  link inside the folder could serve files from outside it.

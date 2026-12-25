@@ -81,6 +81,12 @@ export const MAX_PRESET_BYTES = 64 * 1024;
 // eslint-disable-next-line no-control-regex
 const UNSAFE_TEXT = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 
+/**
+ * A UTF-16 surrogate without its pair (JSON can spell one as "\ud800"): not a character in any encoding,
+ * and Godot's JSON parser refuses it, so the TypeScript validator refuses it too.
+ */
+const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+
 /** Replace control and bidi characters with \u escapes, for echoing untrusted text to a terminal or log. */
 export function safeText(text: string, maxLength = 200): string {
   // eslint-disable-next-line no-control-regex
@@ -179,6 +185,10 @@ function check(field: Field, value: unknown, path: string, errors: string[]): un
         errors.push(`${path}: contains control or bidirectional-override characters`);
         return field.default;
       }
+      if (LONE_SURROGATE.test(value)) {
+        errors.push(`${path}: contains a lone UTF-16 surrogate`);
+        return field.default;
+      }
       return value;
     }
     case "const": {
@@ -258,14 +268,18 @@ export function parsePreset(value: unknown): ParseResult {
   return errors.length > 0 ? { ok: false, errors } : { ok: true, preset };
 }
 
-/** Parse preset text (JSON). Never throws. */
+/**
+ * Parse preset text (JSON). Never throws. A leading byte order mark (Windows Notepad can save one) is
+ * dropped first, as Godot's file and JSON functions do.
+ */
 export function parsePresetText(text: string): ParseResult {
-  if (new TextEncoder().encode(text).length > MAX_PRESET_BYTES) {
+  const json = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  if (new TextEncoder().encode(json).length > MAX_PRESET_BYTES) {
     return { ok: false, errors: [`preset: larger than ${MAX_PRESET_BYTES} bytes`] };
   }
   let value: unknown;
   try {
-    value = JSON.parse(text);
+    value = JSON.parse(json);
   } catch (err) {
     return { ok: false, errors: [`preset: not valid JSON (${safeText(err instanceof Error ? err.message : String(err), 120)})`] };
   }

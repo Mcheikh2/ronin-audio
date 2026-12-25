@@ -11,14 +11,15 @@ cited, so each figure can be measured again.
 | What | Result | Method |
 | --- | --- | --- |
 | TypeScript renderer, all 56 presets at 48 kHz | 53.1 s of audio in 236 ms: **225 times real time**, 10.8 million samples per second | `npm run measure`: per preset one warm-up render, then the median of 7 timed renders, summed; one thread. [measurements.json](measurements.json), per preset in [PRESETS.md](PRESETS.md) |
-| TypeScript renderer, first (cold) render of each preset, both rates | 106.2 s of audio in 0.70 s | `npm run parity`, one render per preset and rate, no warm-up. [parity-report.json](parity-report.json) |
-| GDScript runtime, all 56 presets, both rates | 106.2 s of audio in 8.9 s: **about 12 times real time** | the same parity run: `RoninAudio.render` plus `to_stream`, headless, one thread |
-| GDScript runtime in the demo, all 56 presets at 44.1 kHz | 53.1 s of audio in 4.6 to 5.5 s of render time (five runs: 5.05, 4.83, 5.40, 5.45, 4.62 s) | the demo's background thread, one render at a time, headless and windowed runs; printed by the demo |
+| TypeScript renderer, first (cold) render of each preset, both rates | 106.2 s of audio in 0.69 s | `npm run parity`, one render per preset and rate, no warm-up. [parity-report.json](parity-report.json) |
+| GDScript runtime, all 56 presets, both rates | 106.2 s of audio in 9.2 s: **about 11.5 times real time** | the same parity run: `RoninAudio.render` plus `to_stream`, headless, one thread |
+| GDScript runtime in the demo, all 56 presets at 44.1 kHz | 53.1 s of audio in 4.6 to 5.6 s of render time (seven runs: 5.05, 4.83, 5.40, 5.45, 4.62, 5.31, 5.57 s) | the demo's background thread, one render at a time, headless and windowed runs; printed by the demo |
 | Web tool worker, first render after page load | 4.9 ms for Coil Snap (0.26 s), 50.9 ms for Ocean Swell (5.0 s) | `npm run perf`: median of 5 fresh page loads; the worker's own `performance.now()` around `render()` |
 | Largest preset the validator accepts | Node: 0.21 s at 48 kHz, 0.74 s at 192 kHz; GDScript: 4.2 s at 48 kHz | `scripts/worst-case.ts --godot`, one render each; see SECURITY.md |
 
-GDScript is 10 to 20 times slower than the TypeScript renderer, depending on whether the TypeScript side
-is warmed up. For a game this means: render while loading, or on a thread, and keep the streams.
+Per sample, GDScript is 13 times slower than the TypeScript renderer's first, cold renders (the parity
+run: 1.88 against 0.14 microseconds) and 20 times slower than its warmed-up renders (0.09 microseconds,
+`npm run measure`). For a game this means: render while loading, or on a thread, and keep the streams.
 
 ## Start-up
 

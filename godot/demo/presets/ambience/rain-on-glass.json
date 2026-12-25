@@ -10,11 +10,11 @@
       "noise": "white",
       "freq": 20000,
       "env": {
-        "attack": 0.5,
+        "attack": 0,
         "decay": 0.001,
         "sustain": 1,
-        "sustainTime": 3.5,
-        "release": 0.5,
+        "sustainTime": 4.5,
+        "release": 0,
         "attackCurve": 0,
         "releaseCurve": 0
       },
@@ -30,11 +30,11 @@
       "freq": 20000,
       "gain": -8,
       "env": {
-        "attack": 0.5,
+        "attack": 0,
         "decay": 0.001,
         "sustain": 1,
-        "sustainTime": 3.5,
-        "release": 0.5,
+        "sustainTime": 4.5,
+        "release": 0,
         "attackCurve": 0,
         "releaseCurve": 0
       },

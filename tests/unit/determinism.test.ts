@@ -22,18 +22,18 @@ const digest = (x: Float64Array): string =>
 
 const GOLDEN: Record<number, { all: string; one: Record<string, string> }> = {
   44100: {
-    all: "5c22a6b063b401443b376fd1495c9733fb1e9e4758611b1b7a4863a8c2558173",
+    all: "5efec5a5a7f4f089def44ac404c683fd03295f83efb2832b7de9859c0b2ec7a6",
     one: {
-      "ambience/rain-on-glass.json": "e8a49c185e283c90cdd30a5b2ba7180a273f0392518013f074cfed383dbf296d",
+      "ambience/rain-on-glass.json": "02ee0e176ab5d0811c68bed2e385f41040a1c8841421f77b3d49cd3822643b5b",
       "explosion/barrel-burst.json": "19803bb0044e84735ff326ce4703e104787b5409a7cc28c915662b57aa5bf65e",
       "laser/coil-snap.json": "088dd30d7c95355a813dfbafc26783107c26973b06a2952cf0e70d09236cdd25",
       "ui/tick.json": "19e9e6e7172691b357347b41a2d9d327467c96453964f732a7e1ffb6f89d698d",
     },
   },
   48000: {
-    all: "8993e0b815f75a6c0de05ec9b117669be063f1975646e334e7244ba3ffb673b1",
+    all: "a6de6414f80545675b60d1236464481567cee055b1d68bb1713cf57cbe116237",
     one: {
-      "ambience/rain-on-glass.json": "5067ed4abc3f5a91105cc743febb1f491bf7df7932620e3bee85ed4e3c80f4a2",
+      "ambience/rain-on-glass.json": "e82d2927c10c501aa73e866e5afb09659d03413f0eb5f4712b4b72be8bf0d764",
       "explosion/barrel-burst.json": "1c97a87c9cbb723369d837c2b6d7adbcb2814209eeedccc4b7fbaa3f55a5940f",
       "laser/coil-snap.json": "8132db8bde16b0a831c529c68da48ba4ed6ac4fdb0040a34c489c9fe7a7e7dd4",
       "ui/tick.json": "687919f50a6b10cebc05765bf7d051109afac9280e06299e075a439e014cd3a2",

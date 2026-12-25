@@ -9,21 +9,25 @@ order in which the maintainers would take them on.
    never run. Bit-identical output was measured only on Windows x86-64. A run on Linux x86-64 and on
    macOS ARM64 would show whether the promise holds there too; the design says it should, because the
    renderer uses no library math.
-2. **A Godot import plugin.** It would turn `.json` presets into `AudioStreamWAV` resources at import
+2. **Loops that cannot dip.** Make the renderer ignore attack and release ramps on looping presets, so a
+   hand-made loop cannot dip in level at its seam. It changes what two fields mean and needs the same
+   change in GDScript, so it is a format decision, not a quick fix.
+3. **A Godot import plugin.** It would turn `.json` presets into `AudioStreamWAV` resources at import
    time, so a game pays no render cost at run time and can still keep the small preset in version
    control.
-3. **Test exported Godot builds** (desktop and web). The runtime was tested only in the Godot 4.5.1
+4. **Test exported Godot builds** (desktop and web). The runtime was tested only in the Godot 4.5.1
    editor binary, headless and windowed, because no export templates were installed on the build machine.
-4. **A screen-reader pass of the web tool** with NVDA and VoiceOver. The controls have roles, labels and
+5. **A screen-reader pass of the web tool** with NVDA and VoiceOver. The controls have roles, labels and
    value text, but no screen reader was used to check them.
-5. **Firefox and Safari checks of the web tool.** Only Chrome 159 was tested.
+6. **Firefox and Safari checks of the web tool.** Only Chrome 159 was tested.
 
 ## Later
 
 * Stereo output, with a pan per voice.
 * An importer for sfxr and jsfxr parameter strings, written from their published format descriptions,
   so old sounds can move over. It would map parameters, not copy presets.
-* A faster GDScript path, for example rendering voices in larger blocks, without breaking parity.
+* A faster Godot runtime without breaking parity: rendering voices in larger blocks in GDScript, or an
+  optional GDExtension port (native builds for each platform, so only if it stays bit-identical).
 * More presets, with a folder for presets that users contribute.
 * Preset format v2, if a feature needs it. Version 1 files would keep loading and keep rendering the
   same samples.

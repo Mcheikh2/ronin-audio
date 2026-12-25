@@ -91,3 +91,21 @@ export function firstDifference(a: ArrayLike<number>, b: ArrayLike<number>): num
   for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return i;
   return -1;
 }
+
+/**
+ * Level of a loop around its seam, in dB RMS over 50 ms windows: the windows inside the crossfade (the
+ * start of the loop) against the windows of the rest of the loop.
+ */
+export function seamLevels(x: Float64Array, rate: number, crossfadeSeconds: number): { fadeMin: number; fadeMax: number; restMin: number; restMax: number } {
+  const w = Math.round(0.05 * rate);
+  const fade = Math.min(Math.round(crossfadeSeconds * rate), Math.floor(x.length / 2));
+  const fadeDb: number[] = [];
+  const restDb: number[] = [];
+  for (let i = 0; i + w <= x.length; i += w) {
+    let sq = 0;
+    for (let j = i; j < i + w; j++) sq += x[j]! * x[j]!;
+    const db = 10 * Math.log10(sq / w + 1e-30);
+    (i + w <= fade ? fadeDb : restDb).push(db);
+  }
+  return { fadeMin: Math.min(...fadeDb), fadeMax: Math.max(...fadeDb), restMin: Math.min(...restDb), restMax: Math.max(...restDb) };
+}

@@ -116,5 +116,5 @@ Godot runtime read the same files and render them to the same samples.
 | `master.normalize` | text | `loudness`, `peak`, `none` | `loudness` |  | `loudness` sets the integrated loudness (BS.1770-style) to the target in LUFS; `peak` sets the sample peak to the target in dBFS; `none` keeps the level. In every mode the peak stays under the ceiling. |
 | `master.target` | number | −40 to 0 | −18 | LUFS/dBFS | LUFS for `loudness`, dBFS for `peak`; unused for `none`. |
 | `master.ceiling` | number | −24 to 0 | −1 | dBFS | Highest sample peak allowed. When the loudness target would need more, the sound stays quieter than the target. |
-| `master.loop` | true or false |  | false |  | Make a seamless loop: the end is cross-faded into the start (equal power), and WAV files carry loop points. |
+| `master.loop` | true or false |  | false |  | Make a seamless loop: the end is cross-faded into the start (equal power), and WAV files carry loop points. Give looping presets no attack and no release (0): the crossfade joins the ends, and envelope ramps there make the level dip once per loop. |
 | `master.crossfade` | number | 0.001 to 5 | 0.25 | s | Length of the loop's cross-fade; only used for loops. |

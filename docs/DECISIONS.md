@@ -94,6 +94,19 @@ with an equal-power curve, and the loop points cover the whole file, so any play
 plays it seamlessly. The quality test checks that the seam step is no larger than the largest step
 inside the loop.
 
+**Loops have no attack or release ramp (added late, after a measurement).** The first ambience presets had
+attack and release times as long as their crossfade. The crossfade then mixed a fading-in start with a
+fading-out end, and the level dipped once per loop. Measured as RMS over 50 ms windows at 44.1 kHz, the
+crossfade of five of the seven went 3.6 dB (Cave Air) to 11.4 dB (Space Station) below the quietest
+window of the rest of the loop. The renderer stays as it is; the bundled
+ambiences and the ambience generator now use attack 0 and release 0 (the minimum stages, 0.5 and 1 ms),
+with the ramp time moved into the sustain so each loop keeps its length. Afterwards no crossfade is more
+than 0.4 dB below the quietest or 0.7 dB above the loudest window of the rest of its loop. The quality test
+now fails a loop whose crossfade is more than 1.5 dB outside that range, on every bundled loop at both
+rates and on 12 generated ambiences; it failed on the old presets and on the old generator. The format
+reference tells preset authors the same. Making the renderer ignore ramps on loops would protect
+hand-made presets too, but it changes the meaning of two fields and both runtimes, so it waits (ROADMAP).
+
 ## D12. Mono, 16-bit, 44.1 and 48 kHz in the editor
 
 Game sound effects are mostly mono and placed by the engine. The editor offers the two common rates; the
@@ -146,7 +159,7 @@ folder. The addon folder has its own MIT licence (the Godot ecosystem norm); the
 
 ## D19. GDScript speed is measured and shown, not hidden
 
-GDScript renders about 10 times faster than real time on the build machine, 10 to 20 times slower than
+GDScript renders about 10 times faster than real time on the build machine, 13 to 20 times slower than
 the TypeScript renderer. The runtime therefore keeps static, state-free functions (safe on threads), and
 the demo renders its library on one background thread and shows each render time, so the cost is visible
 to anyone evaluating it. A GDExtension port would be faster but would add native builds per platform; not

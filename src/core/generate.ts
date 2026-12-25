@@ -193,10 +193,10 @@ function footstep(d: Draw): Raw {
 }
 
 function ambience(d: Draw): Raw {
-  const attack = d.r(0.6, 1.4);
-  const hold = d.r(2.5, 5);
-  const release = d.r(0.6, 1.4);
-  const long = { attack, decay: 0.001, sustain: 1, sustainTime: hold, release, attackCurve: 0, releaseCurve: 0 };
+  // No attack or release ramp: the loop crossfade joins the ends, and ramps there would make the level
+  // dip once per loop.
+  const hold = d.r(3.5, 6);
+  const long = { attack: 0, decay: 0.001, sustain: 1, sustainTime: hold, release: 0, attackCurve: 0, releaseCurve: 0 };
   const voices: Raw[] = [
     {
       wave: "noise",

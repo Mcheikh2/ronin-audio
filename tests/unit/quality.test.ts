@@ -1,12 +1,22 @@
 /**
  * Quality rules checked on every bundled preset at 44.1 and 48 kHz: no clipping, no DC offset, no
- * clicks at the start or end (one-shots), smooth loop seams (loops), and loudness on target unless the
- * peak ceiling stopped it.
+ * clicks at the start or end (one-shots), smooth loop seams and an even level across the crossfade
+ * (loops), and loudness on target unless the peak ceiling stopped it.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dmath, measure, parsePresetText, render } from "../../src/core/index.ts";
-import { presetFiles } from "../helpers.ts";
+import { dmath, generatePreset, measure, parsePresetText, render } from "../../src/core/index.ts";
+import { presetFiles, seamLevels } from "../helpers.ts";
+
+/** Most the crossfade may sit below the quietest, or above the loudest, 50 ms of the rest of a loop. */
+const SEAM_TOLERANCE_DB = 1.5;
+
+function assertEvenSeam(x: Float64Array, rate: number, crossfade: number, what: string): void {
+  const s = seamLevels(x, rate, crossfade);
+  const detail = `crossfade ${s.fadeMin.toFixed(1)} to ${s.fadeMax.toFixed(1)} dB, rest ${s.restMin.toFixed(1)} to ${s.restMax.toFixed(1)} dB`;
+  assert.ok(s.fadeMin >= s.restMin - SEAM_TOLERANCE_DB, `${what}: level dips at the loop seam (${detail})`);
+  assert.ok(s.fadeMax <= s.restMax + SEAM_TOLERANCE_DB, `${what}: level swells at the loop seam (${detail})`);
+}
 
 for (const rate of [44100, 48000]) {
   test(`every preset is clean at ${rate} Hz`, () => {
@@ -33,6 +43,7 @@ for (const rate of [44100, 48000]) {
         for (let i = 1; i < x.length; i++) maxStep = Math.max(maxStep, Math.abs(x[i]! - x[i - 1]!));
         const seam = Math.abs(x[0]! - x[x.length - 1]!);
         assert.ok(seam <= maxStep, `${file}: loop seam ${seam} > largest step inside ${maxStep}`);
+        assertEvenSeam(x, rate, p.master.crossfade, file);
       } else {
         assert.equal(out.loop, null);
         assert.equal(x[0], 0, `${file}: first sample`);
@@ -56,3 +67,11 @@ for (const rate of [44100, 48000]) {
     assert.ok(ceilingLimited < 20, `${ceilingLimited} presets stopped by the ceiling`);
   });
 }
+
+test("generated ambience loops keep an even level across the seam", () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const p = generatePreset("ambience", seed);
+    assert.ok(p.master.loop);
+    assertEvenSeam(render(p, 44100).samples, 44100, p.master.crossfade, `ambience seed ${seed}`);
+  }
+});

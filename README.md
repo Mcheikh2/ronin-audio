@@ -36,7 +36,7 @@ the research for this project found ([notes](docs/DECISIONS.md#d1-scope)):
   a preset, and writes a manifest with each file's seed, preset hash and WAV hash. Re-running gives
   byte-identical files.
 * **Seamless loops** for ambience, with loop points in the WAV `smpl` chunk and on Godot's
-  `AudioStreamWAV`.
+  `AudioStreamWAV`, and a test that the level stays even across the seam.
 * **A keyboard-accessible editor**: every knob and fader is a labelled slider with arrow, Page and
   Home/End keys and a typed value ([accessibility notes](docs/ACCESSIBILITY.md)).
 
@@ -169,12 +169,14 @@ the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFO
 * Sounds are rendered, then played: there is no real-time synthesis or live parameter changes while a
   sound plays.
 * At most 3 voices and 30 seconds per preset.
-* The GDScript runtime is 10 to 20 times slower than the TypeScript renderer. A 4 to 5 s ambience takes
+* The GDScript runtime is 13 to 20 times slower than the TypeScript renderer. A 4 to 5 s ambience takes
   about half a second to render in Godot.
 * Bit-identical parity was measured on Windows x86-64 only. Other platforms should agree (IEEE-754
   doubles, no library math), but that has not been run.
 * Loudness for sounds shorter than one 400 ms block is measured over the whole sound, an extension of
   BS.1770 ([DECISIONS](docs/DECISIONS.md)).
+* A loop is made from the whole sound. A looping preset with a long attack or release dips in level once
+  per loop; give loops attack 0 and release 0 (the bundled ones do, and the format reference says so).
 * No import of sfxr, bfxr or ZzFX parameter strings.
 * Screen-reader use was not tested; the waveform and spectrum are canvases with text readouts beside them.
 

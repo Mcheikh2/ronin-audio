@@ -25,7 +25,8 @@ locally (see `docs/VERIFICATION.md`).
   - pitch slide, vibrato and an arpeggio of up to 16 steps;
   - a resonant low-pass, high-pass and band-pass filter with a cutoff sweep;
   - distortion, a bit and rate crusher and a delay;
-  - a DC blocker, click-free fades or an equal-power loop crossfade;
+  - a DC blocker, click-free fades or an equal-power loop crossfade, with a test that loops keep an
+    even level across the seam;
   - loudness normalisation (BS.1770-style, -18 LUFS by default) under a sample-peak ceiling.
 - **Preset format v1**: versioned JSON, strict validation that reports every error with its field,
   canonical JSON and a SHA-256 preset hash. Reference: `docs/PRESET_FORMAT.md`.

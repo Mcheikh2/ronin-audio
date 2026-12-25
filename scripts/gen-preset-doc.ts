@@ -71,7 +71,7 @@ const NOTES: Record<string, string> = {
   "master.normalize": "`loudness` sets the integrated loudness (BS.1770-style) to the target in LUFS; `peak` sets the sample peak to the target in dBFS; `none` keeps the level. In every mode the peak stays under the ceiling.",
   "master.target": "LUFS for `loudness`, dBFS for `peak`; unused for `none`.",
   "master.ceiling": "Highest sample peak allowed. When the loudness target would need more, the sound stays quieter than the target.",
-  "master.loop": "Make a seamless loop: the end is cross-faded into the start (equal power), and WAV files carry loop points.",
+  "master.loop": "Make a seamless loop: the end is cross-faded into the start (equal power), and WAV files carry loop points. Give looping presets no attack and no release (0): the crossfade joins the ends, and envelope ramps there make the level dip once per loop.",
   "master.crossfade": "Length of the loop's cross-fade; only used for loops.",
 };
 

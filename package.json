@@ -1,6 +1,6 @@
 {
   "name": "ronin-audio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Procedural game sound generator with a deterministic core: the same preset renders to the same samples in Node, the browser and Godot.",
   "license": "Apache-2.0",
   "type": "module",

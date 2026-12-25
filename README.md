@@ -24,7 +24,9 @@ the research for this project found ([notes](docs/DECISIONS.md#d1-scope)):
   exp2 and log2, never `Math.sin` or Web Audio, so Node, Chrome and a GDScript port agree to the last
   bit. This is measured, not assumed: the parity test renders all 56 bundled presets at 44.1 and 48 kHz
   in Godot 4.5.1 and in Node and found **112 of 112 renders identical**
-  ([report](docs/parity-report.json), [capture](docs/screenshots/09-parity-report.png)).
+  ([report](docs/parity-report.json), [capture](docs/screenshots/09-parity-report.png)). The
+  independent review compared 118 more presets (generated, mutated, random, extremes) at six rates from
+  8 to 192 kHz: **708 of 708 identical** ([capture](docs/screenshots/review-parity-corpus.png)).
 * **Rendering at run time in Godot**, from presets of 0.3 to 1.3 KB of JSON, with measured cost.
 * **Levels that match.** Every sound is normalised to a loudness target (-18 LUFS by default, measured
   BS.1770-style, with a defined result for sounds shorter than 400 ms) under a sample-peak ceiling
@@ -63,7 +65,7 @@ with 4.5.1). No other runtime dependencies: the package has none.
 From a release tarball:
 
 ```sh
-npm install ./ronin-audio-0.1.0.tgz      # or: npm install -g ./ronin-audio-0.1.0.tgz
+npm install ./ronin-audio-0.2.0.tgz      # or: npm install -g ./ronin-audio-0.2.0.tgz
 npx ronin-audio --help
 ```
 
@@ -130,7 +132,7 @@ The core uses no DOM and no Node APIs, so the same module runs in browsers, work
 ## Godot
 
 Copy `godot/addons/ronin_audio/` into your project, or unzip the release file
-`ronin-audio-godot-addon-0.1.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
+`ronin-audio-godot-addon-0.2.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
 [its README](godot/addons/ronin_audio/README.md):
 
 ```gdscript
@@ -183,6 +185,8 @@ the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFO
 * A loop is made from the whole sound. A looping preset with a long attack or release dips in level once
   per loop; give loops attack 0 and release 0 (the bundled ones do, and the format reference says so).
 * No import of sfxr, bfxr or ZzFX parameter strings.
+* The Godot runtime reads JSON with Godot's parser, which accepts a trailing comma and reads a `\u0000`
+  escape as U+FFFD where the CLI refuses both. Check hand-edited presets with `ronin-audio validate`.
 * Screen-reader use was not tested; the waveform and spectrum are canvases with text readouts beside them.
 
 ## Documentation

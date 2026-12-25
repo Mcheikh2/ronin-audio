@@ -15,7 +15,7 @@ extends RefCounted
 const RPreset = preload("rpreset.gd")
 const RRender = preload("rrender.gd")
 
-const VERSION := "0.1.0"
+const VERSION := "0.2.0"
 ## Largest preset file load_stream() reads, in bytes.
 const MAX_FILE_BYTES: int = 65536
 

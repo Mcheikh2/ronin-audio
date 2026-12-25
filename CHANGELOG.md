@@ -7,7 +7,12 @@ existing preset render different samples counts as a breaking change.
 
 ## Unreleased
 
-Fixes from the independent review of 0.1.0 (see `VERIFICATION.md`).
+Nothing yet.
+
+## 0.2.0 - 2026-12-25
+
+Fixes from the independent review of 0.1.0 (see `VERIFICATION.md` in the project root). Not published
+to any registry; the release files were rebuilt locally from the review's last commit.
 
 ### Fixed
 

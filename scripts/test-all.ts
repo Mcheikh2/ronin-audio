@@ -28,11 +28,13 @@ const git = (args: string[]): string => {
 
 const started = new Date();
 const commit = git(["rev-parse", "--short", "HEAD"]);
-const dirty = git(["status", "--porcelain"]) !== "";
+// Outside a git checkout (an unpacked source zip) there is no commit and nothing to call uncommitted.
+const inGit = commit !== "unknown";
+const dirty = inGit && git(["status", "--porcelain"]) !== "";
 const lines: string[] = [
   "Ronin Audio: full test run (npm run test:all)",
   `started: ${started.toISOString()}`,
-  `commit: ${commit}${dirty ? " plus uncommitted changes" : ""}`,
+  `commit: ${inGit ? commit : "none (not a git checkout)"}${dirty ? " plus uncommitted changes" : ""}`,
   `node: ${process.version}, ${platform()} ${release()} ${arch()}`,
   "",
 ];

@@ -208,35 +208,36 @@
       }
     ]
   },
+  "baselineRssMb": 83,
   "renders": [
     {
       "rate": 44100,
       "samples": 1323000,
-      "ms": 200,
+      "ms": 223,
       "peakRssMb": 102
     },
     {
       "rate": 48000,
       "samples": 1440000,
-      "ms": 208,
-      "peakRssMb": 104
+      "ms": 228,
+      "peakRssMb": 105
     },
     {
       "rate": 96000,
       "samples": 2880000,
-      "ms": 399,
+      "ms": 412,
       "peakRssMb": 126
     },
     {
       "rate": 192000,
       "samples": 5760000,
-      "ms": 738,
+      "ms": 715,
       "peakRssMb": 170
     }
   ],
   "godot": {
     "rate": 48000,
     "samples": 1440000,
-    "ms": 4243
+    "ms": 5865
   }
 }

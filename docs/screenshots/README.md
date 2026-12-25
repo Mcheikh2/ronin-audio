@@ -46,9 +46,9 @@ playheads move.
 
 | File | What it shows |
 | --- | --- |
-| `05-godot-demo-laser.png` | Coil Snap chosen and playing: the waveform of the GDScript render with the playhead at 69 ms, its readouts (0.261 s, -18.0 LUFS, 10.4 ms to render), and the library panel: 56 presets, 53.1 s of audio rendered in 5.57 s of GDScript time |
+| `05-godot-demo-laser.png` | Coil Snap chosen and playing: the waveform of the GDScript render with the playhead at 51 ms, its readouts (0.261 s, -18.0 LUFS, 14.6 ms to render), and the library panel: 56 presets, 53.1 s of audio rendered in 5.81 s of GDScript time |
 | `06-godot-demo-pad.png` | Key 5 fired: the explosion pad lights up and plays Barrel Burst |
-| `07-godot-demo-loop.png` | The Rain on Glass ambience playing as a forward loop (`LOOP 0-172 034`), with the loop end marked on the screen |
+| `07-godot-demo-loop.png` | The Rain on Glass ambience playing as a forward loop (`LOOP 0-172 100`), with the loop end marked on the screen; the level is even across the whole loop |
 
 ## Terminal captures (08 to 10)
 
@@ -59,14 +59,18 @@ the exit code and the capture time.
 | --- | --- | --- |
 | `08-cli-batch.png` | A batch of the laser preset folder at 44.1 kHz, then six generated pickups (seeds 1 to 6) at 48 kHz, and the start of their `manifest.json` with seed, preset hash and WAV hash | `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/08-cli-batch.png --cwd . --title "ronin-audio batch: a preset folder, then seeds 1-6 of the pickup generator" -- "node src/cli/main.ts batch presets/laser -o scratch/sfx/laser --rate 44100 && node src/cli/main.ts batch --random pickup --seeds 1-6 -o scratch/sfx/pickup && head -n 27 scratch/sfx/pickup/manifest.json"` (`scratch/sfx` must not exist yet: the batch never overwrites files) |
 | `09-parity-report.png` | The parity test: all 56 presets at 44.1 and 48 kHz rendered by Godot 4.5.1 and by Node, 112 of 112 renders identical in float64 samples and in 16-bit PCM, with render times per category | `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/09-parity-report.png --cwd . --title "parity: GDScript runtime in Godot 4.5.1 against the TypeScript renderer, 56 presets x 2 rates" -- "node scripts/parity.ts --summary"` |
-| `10-test-run.png` | The header and summary of the full test run saved in `tests/last-run.txt` (commit b785dfe): typecheck, 83 unit and CLI tests, 9 browser checks, 282 GDScript unit checks and 17 demo checks, parity 112 of 112 | `npm run test:all`, then `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/10-test-run.png --cwd . --title "npm run test:all: the header and summary of tests/last-run.txt" -- "head -n 4 tests/last-run.txt && tail -n 9 tests/last-run.txt"` |
+| `10-test-run.png` | The header and summary of the full test run saved in `tests/last-run.txt`: typecheck, 84 unit and CLI tests, 9 browser checks, 282 GDScript unit checks and 17 demo checks, parity 112 of 112 | `npm run test:all`, then `node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/10-test-run.png --cwd . --title "npm run test:all: the header and summary of tests/last-run.txt" -- "head -n 4 tests/last-run.txt && tail -n 9 tests/last-run.txt"` |
 
 ## Rejected and redone
 
-* The first captures of 01 and 04 had time-axis labels that ran into the end label ("400 ms" over
-  "432 ms"). The label code was fixed (`app/src/views.ts`) and the pictures were taken again.
+* Early web captures had time-axis labels that ran into the end label (for example "400 ms" over
+  "432 ms"), and long sounds were labelled in thousands of milliseconds. The label code was fixed
+  (`app/src/views.ts`) and the pictures were taken again.
 * After the text colours were raised to 4.5:1 contrast, all web and Godot captures were taken again so
   that they show the released palette. The arpeggio field's hint then looked like a value ("0 4 7 12"),
   so it now reads "none, e.g. 0 4 7 12".
-* Early Godot captures in a headless window were empty (the window had no size); the demo now skips
-  drawing until it has a real size, and the captures are from a real window.
+* An early Godot capture showed the key help running into the category list and over-spaced letters in
+  the preset readout; the layout and fonts were fixed and the tour run again.
+* The first captures of the Rain on Glass loop (07) showed its level dipping in the first half second, the
+  loop's crossfade. It was a real defect of the ambience presets ([DECISIONS D11](../DECISIONS.md)). After
+  the fix, all web and Godot captures were taken again from the final build.

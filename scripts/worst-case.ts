@@ -39,11 +39,15 @@ const WORST = {
   master: { normalize: "loudness", target: -18, ceiling: -1 },
 };
 
-// Child mode: render once and report time and peak memory.
+// Child mode: render once and report time and peak memory. Rate 0 renders nothing: the baseline.
 if (process.argv[2] === "--child") {
   const parsed = parsePreset(WORST);
   if (!parsed.ok) throw new Error(parsed.errors.join("; "));
   const rate = Number(process.argv[3]);
+  if (rate === 0) {
+    console.log(JSON.stringify({ rate, samples: 0, ms: 0, peakRssMb: Math.round(process.resourceUsage().maxRSS / 1024) }));
+    process.exit(0);
+  }
   const t0 = performance.now();
   const { samples } = render(parsed.preset, rate);
   const ms = performance.now() - t0;
@@ -54,10 +58,15 @@ if (process.argv[2] === "--child") {
 const parsed = parsePreset(WORST);
 if (!parsed.ok) throw new Error("the worst-case preset is not valid: " + parsed.errors.join("; "));
 const seconds = presetSeconds(parsed.preset);
-const node = [44100, 48000, 96000, 192000].map((rate) => {
+const runChild = (rate: number): { rate: number; samples: number; ms: number; peakRssMb: number } => {
   const run = spawnSync(process.execPath, [join(ROOT, "scripts", "worst-case.ts"), "--child", String(rate)], { encoding: "utf8" });
   if (run.status !== 0) throw new Error(run.stderr);
-  const result = JSON.parse(run.stdout) as { rate: number; samples: number; ms: number; peakRssMb: number };
+  return JSON.parse(run.stdout) as { rate: number; samples: number; ms: number; peakRssMb: number };
+};
+const baselineRssMb = runChild(0).peakRssMb;
+console.log(`node, no render (this script and the core loaded): peak RSS ${baselineRssMb} MB`);
+const node = [44100, 48000, 96000, 192000].map((rate) => {
+  const result = runChild(rate);
   console.log(`node ${rate} Hz: ${result.samples} samples (${(result.samples / rate).toFixed(2)} s) in ${result.ms} ms, peak RSS ${result.peakRssMb} MB`);
   return result;
 });
@@ -80,6 +89,6 @@ if (process.argv.includes("--godot")) {
 
 writeFileSync(
   join(ROOT, "docs", "worst-case.json"),
-  JSON.stringify({ date: new Date().toISOString().slice(0, 10), node: process.version, presetSeconds: seconds, preset: JSON.parse(canonicalJson(parsed.preset)), renders: node, godot }, null, 2) + "\n",
+  JSON.stringify({ date: new Date().toISOString().slice(0, 10), node: process.version, presetSeconds: seconds, preset: JSON.parse(canonicalJson(parsed.preset)), baselineRssMb, renders: node, godot }, null, 2) + "\n",
 );
 console.log("wrote docs/worst-case.json");

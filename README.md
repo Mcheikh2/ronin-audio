@@ -159,7 +159,7 @@ The web tool keeps the current preset in the browser's local storage and restore
 | Web tool | Chrome 159, headless, driven by Playwright | Firefox, Safari, Edge |
 | Godot runtime | Godot 4.5.1, Windows, editor binary, headless and windowed | Other desktop and mobile exports, web exports |
 
-System requirements are modest: the CLI peaked at 117 MB of memory for a 56-file batch and at 170 MB for
+System requirements are modest: the CLI peaked at 114 MB of memory for a 56-file batch and at 170 MB for
 the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFORMANCE.md),
 [SECURITY.md](SECURITY.md)).
 
@@ -169,7 +169,7 @@ the largest preset the validator accepts at 192 kHz ([PERFORMANCE.md](docs/PERFO
 * Sounds are rendered, then played: there is no real-time synthesis or live parameter changes while a
   sound plays.
 * At most 3 voices and 30 seconds per preset.
-* The GDScript runtime is 13 to 20 times slower than the TypeScript renderer. A 4 to 5 s ambience takes
+* The GDScript runtime is about 13 to 23 times slower than the TypeScript renderer. A 4 to 5 s ambience takes
   about half a second to render in Godot.
 * Bit-identical parity was measured on Windows x86-64 only. Other platforms should agree (IEEE-754
   doubles, no library math), but that has not been run.

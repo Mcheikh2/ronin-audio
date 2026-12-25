@@ -35,14 +35,14 @@ crusher) and renders it in a fresh process each time. Measured on 2026-12-25 on 
 
 | Runtime | Sample rate | Render time | Peak memory of the process |
 | --- | --- | --- | --- |
-| Node 24.21.0 | 44 100 Hz | 0.20 s | 102 MB |
-| Node 24.21.0 | 48 000 Hz | 0.21 s | 104 MB |
-| Node 24.21.0 | 96 000 Hz | 0.40 s | 126 MB |
-| Node 24.21.0 | 192 000 Hz | 0.74 s | 170 MB |
-| GDScript, Godot 4.5.1 | 48 000 Hz | 4.2 s | not measured |
+| Node 24.21.0 | 44 100 Hz | 0.22 s | 102 MB |
+| Node 24.21.0 | 48 000 Hz | 0.23 s | 105 MB |
+| Node 24.21.0 | 96 000 Hz | 0.41 s | 126 MB |
+| Node 24.21.0 | 192 000 Hz | 0.72 s | 170 MB |
+| GDScript, Godot 4.5.1 | 48 000 Hz | 5.9 s (4.2 s in an earlier run) | not measured |
 
-About 85 MB of each Node figure is Node itself with the core loaded (measured the same way with no render);
-a 56-file batch peaks at 117 MB. A batch may hold
+83 MB of each Node figure is Node itself running the script with the core loaded (the same measure with
+no render, also in the JSON file). A 56-file batch of the built CLI peaks at 114 MB. A batch may hold
 10 000 such presets: at 192 kHz that is about two hours of CPU and 115 GB of WAV files (11.5 MB each). Ronin Audio does
 not check free disk space; the person who starts a batch decides its size.
 

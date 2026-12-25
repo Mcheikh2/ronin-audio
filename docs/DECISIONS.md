@@ -78,7 +78,7 @@ Peak normalisation makes a long explosion far louder than a short blip with the 
 mode measures integrated loudness BS.1770-style (K-weighting by bilinear transform with the
 parameterisation popularised by pyloudnorm, 400 ms blocks every 100 ms, gates at -70 LUFS and -10 LU)
 and scales to the target, then lowers the gain if the sample peak would pass the ceiling. -18 LUFS leaves
-room under -1 dBFS for most sounds; 12 of the 56 bundled presets still hit the ceiling first and end up
+room under -1 dBFS for most sounds; 13 of the 56 bundled presets still hit the ceiling first and end up
 quieter ([PRESETS.md](PRESETS.md)). The ceiling is a sample peak, not a true peak (inter-sample peaks are
 not measured).
 
@@ -159,8 +159,8 @@ folder. The addon folder has its own MIT licence (the Godot ecosystem norm); the
 
 ## D19. GDScript speed is measured and shown, not hidden
 
-GDScript renders about 10 times faster than real time on the build machine, 13 to 20 times slower than
-the TypeScript renderer. The runtime therefore keeps static, state-free functions (safe on threads), and
+GDScript renders about 10 times faster than real time on the build machine, about 13 to 23 times slower
+than the TypeScript renderer. The runtime therefore keeps static, state-free functions (safe on threads), and
 the demo renders its library on one background thread and shows each render time, so the cost is visible
 to anyone evaluating it. A GDExtension port would be faster but would add native builds per platform; not
 now (ROADMAP.md).

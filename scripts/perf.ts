@@ -8,7 +8,8 @@
  *    source, Node strips the types), 15 runs each, median wall time of the whole process.
  * 2. CLI batch: `node dist/cli/main.js batch presets --out <scratch> --rate 44100 --force`, 5 runs,
  *    median wall time, and the peak resident memory of the process (process.resourceUsage().maxRSS,
- *    read by a --import hook when the process exits).
+ *    read by a --import hook when the process exits). For scale, the same measure of a Node process that
+ *    only loads the built core (dist/core/index.js), largest of 5 runs.
  * 3. Web tool: "ronin-audio serve" on 127.0.0.1:47344 and headless Chrome. Five page loads, each in a
  *    fresh browser context (empty cache): time from navigation to the first finished render (the app's
  *    performance mark), the worker's render time, and the page's JS heap (Chrome DevTools Protocol
@@ -79,6 +80,12 @@ for (let i = 0; i < 5; i++) {
 }
 const manifest = JSON.parse(readFileSync(join(batchOut, "manifest.json"), "utf8")) as { items: { seconds: number }[] };
 const batchAudio = manifest.items.reduce((s, it) => s + it.seconds, 0);
+let baselineRssKb = 0;
+for (let i = 0; i < 5; i++) {
+  const run = timeRun(["--import", RSS_HOOK, "--input-type=module", "-e", "await import('./dist/core/index.js')"]);
+  const rss = /maxRSS=(\d+)/.exec(run.stderr);
+  if (rss) baselineRssKb = Math.max(baselineRssKb, Number(rss[1]));
+}
 
 // 3. Web tool
 const tmp = join(scratch, "chrome-tmp");
@@ -154,7 +161,7 @@ const report = {
   date: new Date().toISOString().slice(0, 10),
   environment: { node: process.version, os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model.trim() ?? "unknown", chrome: browser.version() },
   cliStartupMedianMs: startup,
-  cliBatch: { presets: manifest.items.length, audioSeconds: round(batchAudio, 2), sampleRate: 44100, runs: batchTimes.length, medianWallMs: round(median(batchTimes)), peakRssMb: round(batchRssKb / 1024) },
+  cliBatch: { presets: manifest.items.length, audioSeconds: round(batchAudio, 2), sampleRate: 44100, runs: batchTimes.length, medianWallMs: round(median(batchTimes)), peakRssMb: round(batchRssKb / 1024), nodeWithCoreRssMb: round(baselineRssKb / 1024) },
   web,
   bundle: { files: bundle, total },
 };
@@ -162,7 +169,7 @@ writeFileSync(join(root, "docs", "performance.json"), JSON.stringify(report, nul
 rmSync(scratch, { recursive: true, force: true });
 
 console.log(`CLI start-up (median of 15): built ${startup.built} ms, from source ${startup.source} ms`);
-console.log(`CLI batch of ${report.cliBatch.presets} presets (${report.cliBatch.audioSeconds} s of audio at 44100 Hz): median ${report.cliBatch.medianWallMs} ms wall, peak RSS ${report.cliBatch.peakRssMb} MB`);
+console.log(`CLI batch of ${report.cliBatch.presets} presets (${report.cliBatch.audioSeconds} s of audio at 44100 Hz): median ${report.cliBatch.medianWallMs} ms wall, peak RSS ${report.cliBatch.peakRssMb} MB (Node with the core loaded: ${report.cliBatch.nodeWithCoreRssMb} MB)`);
 for (const [label, w] of Object.entries(web)) {
   console.log(`web, ${label}: first render ${w.firstRenderMs} ms after navigation, worker render ${w.workerRenderMs} ms, JS heap ${w.jsHeapMb} MB (median of ${w.loads} loads)`);
 }

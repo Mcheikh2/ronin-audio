@@ -55,8 +55,8 @@ var stream := RoninAudio.to_stream(rendered)   # 16-bit AudioStreamWAV, forward 
 ## Render cost
 
 GDScript is interpreted, so rendering is far slower than in the browser. On the test machine (Godot 4.5.1,
-Windows 11, one thread) the 56 bundled presets, 53.1 s of audio at 44 100 Hz, rendered in 4.6 to 5.6 s of
-GDScript time, about 10 times faster than real time; the TypeScript renderer in Node needs 0.2 to 0.35 s
+Windows 11, one thread) the 56 bundled presets, 53.1 s of audio at 44 100 Hz, rendered in 4.2 to 5.8 s of
+GDScript time, 9 to 13 times faster than real time; the TypeScript renderer in Node needs 0.2 to 0.35 s
 for the same work. A 0.26 s laser takes about 10 ms, a 4 s looping ambience about 0.5 s.
 
 So render at load time and keep the streams, or render on a background thread. The functions are static

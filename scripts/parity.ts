@@ -1,16 +1,19 @@
 /**
  * Parity test: the GDScript runtime against the TypeScript renderer, on every preset in presets/.
  *
- *   node scripts/parity.ts [--rates 44100,48000] [--keep] [--summary]
+ *   node scripts/parity.ts [--rates 44100,48000] [--presets <folder>] [--keep] [--summary]
  *
  * --summary prints one line per category instead of one line per render.
+ * --presets compares the presets of another folder (searched recursively), such as the corpus that
+ * scripts/parity-corpus.ts writes; docs/parity-report.json is then left as it is.
  *
  * Needs Godot 4.5. In the RONIN workspace, source tools/env.sh first: Godot then runs through
  * tools/godot-iso.sh ($GODOT_ISO). Elsewhere set GODOT to a Godot 4.5 binary.
  *
  * For each rate: renders all presets with TypeScript, runs godot/tests/parity.gd headless, then compares
  * (1) the float64 samples bit for bit, (2) the 16-bit PCM bytes of the AudioStreamWAV against the data
- * chunk of encodeWav(), (3) length and loop points. Writes docs/parity-report.json and prints a table.
+ * chunk of encodeWav(), (3) length and loop points. Writes docs/parity-report.json (bundled presets only)
+ * and prints a table.
  * Exit code 1 if any preset differs.
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, existsSync } from "node:fs";
@@ -20,9 +23,14 @@ import { encodeWav, parsePresetText, render } from "../src/core/index.ts";
 import { runGodot } from "./godot.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const presetsDir = join(root, "presets");
 const scratch = join(root, "scratch", "parity");
 const args = process.argv.slice(2);
+const presetsArg = args.includes("--presets") ? args[args.indexOf("--presets") + 1] : undefined;
+if (args.includes("--presets") && !presetsArg) {
+  console.error("--presets needs a folder");
+  process.exit(2);
+}
+const presetsDir = presetsArg ? resolve(presetsArg) : join(root, "presets");
 const ratesArg = args.includes("--rates") ? args[args.indexOf("--rates") + 1]! : "44100,48000";
 const rates = ratesArg.split(",").map((s) => Number(s.trim()));
 const keep = args.includes("--keep");
@@ -192,7 +200,9 @@ const report = {
   gdscriptRenderSeconds: Math.round(gdSeconds * 100) / 100,
   rows,
 };
-mkdirSync(join(root, "docs"), { recursive: true });
-writeFileSync(join(root, "docs", "parity-report.json"), JSON.stringify(report, null, 2) + "\n");
+if (!presetsArg) {
+  mkdirSync(join(root, "docs"), { recursive: true });
+  writeFileSync(join(root, "docs", "parity-report.json"), JSON.stringify(report, null, 2) + "\n");
+}
 if (!keep && existsSync(scratch)) rmSync(scratch, { recursive: true, force: true });
 process.exit(f64Same === total && pcmSame === total && loopsOk === total ? 0 : 1);

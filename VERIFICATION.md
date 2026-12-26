@@ -364,3 +364,61 @@ folder, the addon zip imported into an empty Godot project through godot-iso, wi
 | low | Very short random presets can keep a DC offset above the 0.003 the bundled presets meet (4.4e-3 for a 67 ms sound at 8 kHz). Not changed: a fix changes renders and needs its own version and decision. |
 | low | Reading a preset in Godot is slower than with Godot's parser: about 0.47 ms instead of 0.2 ms per bundled preset, read and checked, and up to about 0.2 s for the slowest 64 KiB file measured (table above). |
 | low | Three inputs are refused at different stages (Godot: invalid JSON; TypeScript: invalid content): a `\u0000` escape, a lone surrogate, nesting past 64 levels. The decision is the same; the messages differ. |
+
+### Second pass (2026-12-26): a fresh check of 0.3.0, one flaky test, 0.3.1
+
+A second wave-3 agent (continuing the hygiene pass for both addons) found the work above committed and
+the 0.3.0 release files built from ac83cdf, checked them, and ran everything again from a fresh clone
+before relying on it. Same machine, shared with other agents' builds; TMP, TEMP and TMPDIR pointed at
+the git-ignored `scratch/`.
+
+**What it found.** The 0.3.0 files in `builds/ronin-audio/` matched their `SHA256SUMS.txt` (all six OK).
+In a fresh clone of ac83cdf (`git clone` into `scratch/w3b/clone`, then `npm ci`, `npm run build`, both
+exit 0), `npm run test:all` exited 1: everything passed except one demo check, "5 fires the explosion pad
+while the hit still plays" (demo: 16 passed, 1 failed). Run alone three more times,
+`godot/tests/demo_test.gd` passed 17 of 17 each time: a flaky test, not a defect of the demo. The check
+pressed 1 (Body Blow, 181 ms), waited one frame, pressed 5 and waited another frame before asking whether
+two players were playing; a headless frame on a busy machine can outlast the hit.
+
+**The fix (test only, D28).** The test presses 1 and 5 with no frame between them, keeps a reference to
+the player the hit went to and checks that this player still plays when the explosion starts. Godot
+handles a key pushed with `Viewport.push_input()` before the call returns, so nothing in the check waits
+for a frame any more. The demo itself did not change.
+
+**Failing before, passing after.** A failure that depends on the machine's load cannot be produced on
+demand, so the load was simulated: scratch copies of the old and the new test add a node whose
+`_process()` sleeps 300 ms (`OS.delay_msec(300)`) while the two pads are pressed, so every frame then
+lasts longer than the hit.
+
+| Run (in the scratch clone, `bash "$GODOT_ISO" --headless --path . -s <test>`) | Result |
+| --- | --- |
+| old test, every frame slowed by 300 ms | exit 1: 15 passed, 2 failed ("1 fires the hit pad on a pad player" and "5 fires the explosion pad while the hit still plays") |
+| new test, every frame slowed by 300 ms | exit 0: 17 passed, 0 failed |
+| new test, normal frames, three runs | exit 0 each: 17 passed, 0 failed |
+
+**Version 0.3.1** (D-026: each rebuild gets a new version). Only the test and the version strings changed
+(`package.json`, `package-lock.json`, `VERSION` in `src/core/index.ts` and in
+`addons/ronin_audio/ronin_audio.gd`, the file names in README and THIRD_PARTY_NOTICES); every preset
+renders the same samples (parity 112 of 112, below).
+
+**Commands run and their results.**
+
+| Command | Result |
+| --- | --- |
+| `sha256sum -c SHA256SUMS.txt` in `builds/ronin-audio/` (0.3.0) | all six OK |
+| fresh clone of ac83cdf: `npm ci`, `npm run build`, `npm run test:all` | exit 0, exit 0, exit 1: typecheck ok; 94 and 11 passed; GDScript 389 passed; demo 16 passed, 1 failed (above); parity 112/112; validator parity 3 084/3 084, 2 079/2 079 |
+| `bash "$GODOT_ISO" --headless --path . -s res://tests/demo_test.gd` in the clone's `godot/`, three times | exit 0 each, 17 passed |
+| `bash "$RONIN_ROOT/tools/mem-guard.sh" 3` | 20 170 MB available, go |
+| `npm run build`, then `npm run test:all` at 92444d0 (the fix and 0.3.1; `tests/last-run.txt`) | build exit 0; test exit 0, "RESULT: ALL PASSED": typecheck ok (3.6 s); 94 unit and CLI tests passed (70.6 s); 11 browser checks passed (6.8 s); 389 GDScript checks and 17 demo checks passed (32.0 s); parity float64 and PCM 112/112 (27.3 s); validator parity 3 084/3 084, 2 079/2 079, 434/434 (55.0 s) |
+
+The run also rewrote `docs/parity-report.json`: the same 112 identical renders; its times (1.7 s for
+TypeScript and 17.3 s for Godot, against 0.75 s and 9.5 s in the run of 2026-12-25) were measured while
+other agents built on the same machine, and are not a change of the code.
+
+**Release files.** Rebuilt as 0.3.1 from the commit that adds this section with
+`bash scripts/release.sh ../../builds/ronin-audio`; the 0.3.0 files were deleted. The checks of the new
+files (checksums, the npm tarball installed into an empty project, the addon zip imported into an empty
+Godot project through godot-iso with `LICENSE` and `THIRD_PARTY_NOTICES.md` inside `addons/ronin_audio/`,
+the source zip's own test run) are in `builds/ronin-audio/BUILD.txt`.
+
+**Still open:** the six low issues in the table above, unchanged. No new issue.

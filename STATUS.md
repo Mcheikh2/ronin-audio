@@ -1,11 +1,12 @@
 # Ronin Audio: status
 
-Updated 2026-12-26. Version 0.3.0. Status: **alpha**: every required feature is built and exercised by
+Updated 2026-12-26. Version 0.3.1. Status: **alpha**: every required feature is built and exercised by
 tests, scripts or captures, on one Windows 11 machine. Reviewed independently on 2026-12-25 (verify agent,
 wave 2): verdict **verified with issues**, all of them low; record in [VERIFICATION.md](VERIFICATION.md).
 A wave-3 hygiene pass on 2026-12-26 fixed two of those issues (the validators' disagreement, the web
 tool's cosmetic ones), tested the 10 000-file limit and added a validator parity test; its record is the
-section "Wave 3 improvements" of VERIFICATION.md. No person has listened to the sounds (their
+section "Wave 3 improvements" of VERIFICATION.md. A second pass the same day checked 0.3.0 from a
+fresh clone and made one flaky check of the Godot demo test independent of frame timing (0.3.1). No person has listened to the sounds (their
 quality is measured, not judged by ear).
 
 ## Working (each exercised by a test, script or capture)
@@ -42,15 +43,21 @@ quality is measured, not judged by ear).
 - **Quality enforced in code**: no clipping, no DC, silent ends, loudness on target, even loop seams, on
   every preset at both rates; render speed and memory measured (`docs/PERFORMANCE.md`).
 - **Release files** in `builds/ronin-audio/` (npm tarball, Godot addon zip with `LICENSE` and
-  `THIRD_PARTY_NOTICES.md` inside `addons/ronin_audio/`, source zip), rebuilt as 0.3.0 from the wave-3
+  `THIRD_PARTY_NOTICES.md` inside `addons/ronin_audio/`, source zip), rebuilt as 0.3.1 from the second wave-3
   pass's last commit and checked (`builds/ronin-audio/BUILD.txt`).
 
 ## Tests (2026-12-26)
 
-`npm run test:all` (0.3.0): typecheck; 94 unit and CLI tests passed, 0 failed; 11 browser checks passed;
+`npm run test:all` (0.3.1, at 92444d0): typecheck; 94 unit and CLI tests passed, 0 failed; 11 browser checks passed;
 389 GDScript checks and 17 demo checks passed; parity 112 of 112; validator parity 3 084 of 3 084. Log:
 `tests/last-run.txt`. The builder's record of 0.1.0 is `docs/VERIFICATION.md`; the reviews' are in
 `VERIFICATION.md`.
+
+## Fixed in 0.3.1 (second wave-3 pass)
+
+- The Godot demo test checked that pad 5 plays while pad 1's hit (181 ms) still plays, with a frame
+  between the two key presses; on a busy machine that frame outlasted the hit and the check failed once in
+  four full runs. The keys are now pressed with no frame between them (D28). Only the test changed.
 
 ## Fixed in 0.3.0 (wave-3 hygiene pass)
 

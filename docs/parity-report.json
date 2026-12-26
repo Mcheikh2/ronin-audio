@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "node": "v24.21.0",
   "godot": "4.5.1-stable (official)",
   "rates": [
@@ -15,8 +15,8 @@
   "maxAbsFloat64Difference": 0,
   "maxPcm16Difference": 0,
   "audioSeconds": 106.21,
-  "typescriptRenderSeconds": 0.754,
-  "gdscriptRenderSeconds": 9.5,
+  "typescriptRenderSeconds": 1.734,
+  "gdscriptRenderSeconds": 17.25,
   "rows": [
     {
       "preset": "ambience/cave-air.json",
@@ -29,8 +29,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 49.91,
-      "gdMs": 345.47
+      "tsMs": 120.39,
+      "gdMs": 591.18
     },
     {
       "preset": "ambience/electric-field.json",
@@ -43,8 +43,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 46.42,
-      "gdMs": 316.99
+      "tsMs": 59.66,
+      "gdMs": 605.17
     },
     {
       "preset": "ambience/engine-room-hum.json",
@@ -57,8 +57,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 37.29,
-      "gdMs": 332.05
+      "tsMs": 37.42,
+      "gdMs": 604.21
     },
     {
       "preset": "ambience/ocean-swell.json",
@@ -71,8 +71,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 58.48,
-      "gdMs": 504.65
+      "tsMs": 149.11,
+      "gdMs": 971.87
     },
     {
       "preset": "ambience/rain-on-glass.json",
@@ -85,8 +85,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 42.95,
-      "gdMs": 375.41
+      "tsMs": 50.61,
+      "gdMs": 944.01
     },
     {
       "preset": "ambience/space-station.json",
@@ -99,8 +99,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 48.39,
-      "gdMs": 403.9
+      "tsMs": 119.53,
+      "gdMs": 1356.03
     },
     {
       "preset": "ambience/wind-hollow.json",
@@ -113,8 +113,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 34.94,
-      "gdMs": 411.98
+      "tsMs": 174.07,
+      "gdMs": 856.38
     },
     {
       "preset": "explosion/8-bit-blast.json",
@@ -127,8 +127,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 10.56,
-      "gdMs": 47.55
+      "tsMs": 34.71,
+      "gdMs": 88.52
     },
     {
       "preset": "explosion/barrel-burst.json",
@@ -141,8 +141,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 10.04,
-      "gdMs": 104.92
+      "tsMs": 27.1,
+      "gdMs": 284.9
     },
     {
       "preset": "explosion/debris-rumble.json",
@@ -155,8 +155,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 36.52,
-      "gdMs": 357.49
+      "tsMs": 44.4,
+      "gdMs": 680.51
     },
     {
       "preset": "explosion/distant-boom.json",
@@ -169,8 +169,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 14.09,
-      "gdMs": 218.46
+      "tsMs": 100.83,
+      "gdMs": 439.08
     },
     {
       "preset": "explosion/fireball-whoosh.json",
@@ -183,8 +183,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 5.7,
-      "gdMs": 126.18
+      "tsMs": 16.74,
+      "gdMs": 259.42
     },
     {
       "preset": "explosion/grenade-crack.json",
@@ -197,8 +197,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 3.5,
-      "gdMs": 64.41
+      "tsMs": 12.73,
+      "gdMs": 193.7
     },
     {
       "preset": "explosion/mine-thump.json",
@@ -211,8 +211,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 4.34,
-      "gdMs": 87.58
+      "tsMs": 10.4,
+      "gdMs": 173.83
     },
     {
       "preset": "footstep/grass-step.json",
@@ -225,8 +225,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 3.58,
-      "gdMs": 9.35
+      "tsMs": 2.16,
+      "gdMs": 16.56
     },
     {
       "preset": "footstep/gravel-crunch.json",
@@ -239,8 +239,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 3.64,
-      "gdMs": 9.24
+      "tsMs": 0.92,
+      "gdMs": 15.59
     },
     {
       "preset": "footstep/metal-grate.json",
@@ -253,8 +253,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.61,
-      "gdMs": 10.92
+      "tsMs": 0.84,
+      "gdMs": 14.6
     },
     {
       "preset": "footstep/puddle-splash.json",
@@ -267,8 +267,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.7,
-      "gdMs": 27.21
+      "tsMs": 5.63,
+      "gdMs": 38.83
     },
     {
       "preset": "footstep/snow-step.json",
@@ -281,8 +281,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.35,
-      "gdMs": 16.21
+      "tsMs": 1.94,
+      "gdMs": 33.41
     },
     {
       "preset": "footstep/stone-step.json",
@@ -295,8 +295,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.83,
-      "gdMs": 6.56
+      "tsMs": 0.23,
+      "gdMs": 10.36
     },
     {
       "preset": "footstep/wood-floor.json",
@@ -309,8 +309,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.7,
-      "gdMs": 8.75
+      "tsMs": 0.45,
+      "gdMs": 12.79
     },
     {
       "preset": "hit/body-blow.json",
@@ -323,8 +323,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.93,
-      "gdMs": 12.74
+      "tsMs": 0.79,
+      "gdMs": 23.58
     },
     {
       "preset": "hit/crunch-hit.json",
@@ -337,8 +337,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.72,
-      "gdMs": 11.24
+      "tsMs": 2.28,
+      "gdMs": 15.71
     },
     {
       "preset": "hit/punch-thud.json",
@@ -351,8 +351,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.97,
-      "gdMs": 12.09
+      "tsMs": 1.12,
+      "gdMs": 14.43
     },
     {
       "preset": "hit/shield-block.json",
@@ -365,8 +365,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.05,
-      "gdMs": 14.11
+      "tsMs": 2.38,
+      "gdMs": 22.11
     },
     {
       "preset": "hit/slap.json",
@@ -379,8 +379,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.97,
-      "gdMs": 7.66
+      "tsMs": 0.86,
+      "gdMs": 12.92
     },
     {
       "preset": "hit/sword-clang.json",
@@ -393,8 +393,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 5.2,
-      "gdMs": 40.99
+      "tsMs": 3.81,
+      "gdMs": 73.48
     },
     {
       "preset": "hit/wood-knock.json",
@@ -407,8 +407,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.35,
-      "gdMs": 5.5
+      "tsMs": 0.43,
+      "gdMs": 13.91
     },
     {
       "preset": "jump/double-jump.json",
@@ -421,8 +421,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.44,
-      "gdMs": 11.62
+      "tsMs": 0.98,
+      "gdMs": 19.39
     },
     {
       "preset": "jump/heavy-leap.json",
@@ -435,8 +435,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.43,
-      "gdMs": 24.63
+      "tsMs": 5.58,
+      "gdMs": 31.72
     },
     {
       "preset": "jump/moon-float.json",
@@ -449,8 +449,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.98,
-      "gdMs": 37.26
+      "tsMs": 1.9,
+      "gdMs": 66.31
     },
     {
       "preset": "jump/pogo-coil.json",
@@ -463,8 +463,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.48,
-      "gdMs": 9.59
+      "tsMs": 0.64,
+      "gdMs": 22.37
     },
     {
       "preset": "jump/soft-bounce.json",
@@ -477,8 +477,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.61,
-      "gdMs": 10.05
+      "tsMs": 1.37,
+      "gdMs": 11.94
     },
     {
       "preset": "jump/spring-hop.json",
@@ -491,8 +491,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.51,
-      "gdMs": 9.75
+      "tsMs": 0.93,
+      "gdMs": 23.62
     },
     {
       "preset": "jump/wall-kick.json",
@@ -505,8 +505,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.46,
-      "gdMs": 9.84
+      "tsMs": 0.67,
+      "gdMs": 18.4
     },
     {
       "preset": "laser/charge-shot.json",
@@ -519,8 +519,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 4.39,
-      "gdMs": 25.99
+      "tsMs": 5.76,
+      "gdMs": 92.45
     },
     {
       "preset": "laser/coil-snap.json",
@@ -533,8 +533,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.61,
-      "gdMs": 15.94
+      "tsMs": 1.58,
+      "gdMs": 70.35
     },
     {
       "preset": "laser/heavy-blaster.json",
@@ -547,8 +547,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.66,
-      "gdMs": 28.1
+      "tsMs": 2.38,
+      "gdMs": 67.44
     },
     {
       "preset": "laser/ion-needle.json",
@@ -561,8 +561,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.9,
-      "gdMs": 8.02
+      "tsMs": 0.51,
+      "gdMs": 22.11
     },
     {
       "preset": "laser/phaser-sweep.json",
@@ -575,8 +575,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 3.11,
-      "gdMs": 30.75
+      "tsMs": 2.19,
+      "gdMs": 60.2
     },
     {
       "preset": "laser/pulse-rifle-burst.json",
@@ -589,8 +589,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.6,
-      "gdMs": 13.92
+      "tsMs": 2.42,
+      "gdMs": 23.14
     },
     {
       "preset": "laser/retro-zap.json",
@@ -603,8 +603,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.63,
-      "gdMs": 9.97
+      "tsMs": 1.31,
+      "gdMs": 12.74
     },
     {
       "preset": "pickup/ammo-clip.json",
@@ -617,8 +617,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.55,
-      "gdMs": 7.93
+      "tsMs": 0.75,
+      "gdMs": 20.22
     },
     {
       "preset": "pickup/coin-bright.json",
@@ -631,8 +631,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.63,
-      "gdMs": 14.23
+      "tsMs": 0.92,
+      "gdMs": 54.08
     },
     {
       "preset": "pickup/gem-chime.json",
@@ -645,8 +645,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 4.09,
-      "gdMs": 46.29
+      "tsMs": 5.48,
+      "gdMs": 89.36
     },
     {
       "preset": "pickup/heart-refill.json",
@@ -659,8 +659,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.87,
-      "gdMs": 17.01
+      "tsMs": 2.64,
+      "gdMs": 31.73
     },
     {
       "preset": "pickup/key-get.json",
@@ -673,8 +673,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2,
-      "gdMs": 30.41
+      "tsMs": 2.68,
+      "gdMs": 47.41
     },
     {
       "preset": "pickup/power-up-rise.json",
@@ -687,8 +687,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.74,
-      "gdMs": 16.47
+      "tsMs": 0.95,
+      "gdMs": 109.32
     },
     {
       "preset": "pickup/xp-orb.json",
@@ -701,8 +701,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.26,
-      "gdMs": 37.08
+      "tsMs": 1.36,
+      "gdMs": 74.62
     },
     {
       "preset": "ui/cancel.json",
@@ -715,8 +715,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.38,
-      "gdMs": 7.22
+      "tsMs": 0.34,
+      "gdMs": 10.06
     },
     {
       "preset": "ui/confirm.json",
@@ -729,8 +729,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.3,
-      "gdMs": 5.03
+      "tsMs": 0.31,
+      "gdMs": 26.91
     },
     {
       "preset": "ui/error-buzz.json",
@@ -743,8 +743,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.65,
-      "gdMs": 18.27
+      "tsMs": 0.88,
+      "gdMs": 48.51
     },
     {
       "preset": "ui/hover.json",
@@ -757,8 +757,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.17,
-      "gdMs": 3.11
+      "tsMs": 1.06,
+      "gdMs": 18.1
     },
     {
       "preset": "ui/menu-open.json",
@@ -771,8 +771,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.47,
-      "gdMs": 11.97
+      "tsMs": 0.55,
+      "gdMs": 31.42
     },
     {
       "preset": "ui/tick.json",
@@ -785,8 +785,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.06,
-      "gdMs": 1.59
+      "tsMs": 0.09,
+      "gdMs": 2.05
     },
     {
       "preset": "ui/toggle-on.json",
@@ -799,8 +799,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.1,
-      "gdMs": 2.33
+      "tsMs": 0.08,
+      "gdMs": 3.16
     },
     {
       "preset": "ambience/cave-air.json",
@@ -813,8 +813,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 21.08,
-      "gdMs": 450.84
+      "tsMs": 50.27,
+      "gdMs": 676.72
     },
     {
       "preset": "ambience/electric-field.json",
@@ -827,8 +827,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 42.51,
-      "gdMs": 387.65
+      "tsMs": 32.39,
+      "gdMs": 639.11
     },
     {
       "preset": "ambience/engine-room-hum.json",
@@ -841,8 +841,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 25.09,
-      "gdMs": 378
+      "tsMs": 30.62,
+      "gdMs": 745.7
     },
     {
       "preset": "ambience/ocean-swell.json",
@@ -855,8 +855,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 32.29,
-      "gdMs": 556.18
+      "tsMs": 86.03,
+      "gdMs": 964.98
     },
     {
       "preset": "ambience/rain-on-glass.json",
@@ -869,8 +869,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 23.22,
-      "gdMs": 398.59
+      "tsMs": 48.65,
+      "gdMs": 586.46
     },
     {
       "preset": "ambience/space-station.json",
@@ -883,8 +883,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 28.67,
-      "gdMs": 463.65
+      "tsMs": 59.2,
+      "gdMs": 780.31
     },
     {
       "preset": "ambience/wind-hollow.json",
@@ -897,8 +897,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 25.67,
-      "gdMs": 575.94
+      "tsMs": 61.27,
+      "gdMs": 965.21
     },
     {
       "preset": "explosion/8-bit-blast.json",
@@ -911,8 +911,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.15,
-      "gdMs": 56.58
+      "tsMs": 3.64,
+      "gdMs": 74.29
     },
     {
       "preset": "explosion/barrel-burst.json",
@@ -925,8 +925,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 5.76,
-      "gdMs": 131.3
+      "tsMs": 10.69,
+      "gdMs": 174.85
     },
     {
       "preset": "explosion/debris-rumble.json",
@@ -939,8 +939,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 21.36,
-      "gdMs": 402.23
+      "tsMs": 36.51,
+      "gdMs": 496.82
     },
     {
       "preset": "explosion/distant-boom.json",
@@ -953,8 +953,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 12,
-      "gdMs": 297.68
+      "tsMs": 23.04,
+      "gdMs": 309.47
     },
     {
       "preset": "explosion/fireball-whoosh.json",
@@ -967,8 +967,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 6.01,
-      "gdMs": 138.5
+      "tsMs": 12.6,
+      "gdMs": 149.46
     },
     {
       "preset": "explosion/grenade-crack.json",
@@ -981,8 +981,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 3.24,
-      "gdMs": 75.9
+      "tsMs": 5.23,
+      "gdMs": 76.75
     },
     {
       "preset": "explosion/mine-thump.json",
@@ -995,8 +995,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 4.24,
-      "gdMs": 101.14
+      "tsMs": 17.42,
+      "gdMs": 108.7
     },
     {
       "preset": "footstep/grass-step.json",
@@ -1009,8 +1009,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.57,
-      "gdMs": 11.84
+      "tsMs": 3.98,
+      "gdMs": 13.16
     },
     {
       "preset": "footstep/gravel-crunch.json",
@@ -1023,8 +1023,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.56,
-      "gdMs": 12.48
+      "tsMs": 1.04,
+      "gdMs": 14.73
     },
     {
       "preset": "footstep/metal-grate.json",
@@ -1038,7 +1038,7 @@
       "maxPcmDiff": 0,
       "loopOk": true,
       "tsMs": 0.8,
-      "gdMs": 12.45
+      "gdMs": 13.77
     },
     {
       "preset": "footstep/puddle-splash.json",
@@ -1051,8 +1051,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.67,
-      "gdMs": 26.75
+      "tsMs": 3.11,
+      "gdMs": 28.79
     },
     {
       "preset": "footstep/snow-step.json",
@@ -1065,8 +1065,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.87,
-      "gdMs": 18.61
+      "tsMs": 1.47,
+      "gdMs": 21.82
     },
     {
       "preset": "footstep/stone-step.json",
@@ -1079,8 +1079,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.27,
-      "gdMs": 7.06
+      "tsMs": 0.32,
+      "gdMs": 8.64
     },
     {
       "preset": "footstep/wood-floor.json",
@@ -1093,8 +1093,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.47,
-      "gdMs": 9.09
+      "tsMs": 0.62,
+      "gdMs": 10.7
     },
     {
       "preset": "hit/body-blow.json",
@@ -1107,8 +1107,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.72,
-      "gdMs": 16.97
+      "tsMs": 1.05,
+      "gdMs": 18.4
     },
     {
       "preset": "hit/crunch-hit.json",
@@ -1121,8 +1121,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.45,
-      "gdMs": 11.31
+      "tsMs": 0.66,
+      "gdMs": 11.66
     },
     {
       "preset": "hit/punch-thud.json",
@@ -1135,8 +1135,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.6,
-      "gdMs": 11.97
+      "tsMs": 0.79,
+      "gdMs": 15.52
     },
     {
       "preset": "hit/shield-block.json",
@@ -1149,8 +1149,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.63,
-      "gdMs": 13.72
+      "tsMs": 5.44,
+      "gdMs": 16.24
     },
     {
       "preset": "hit/slap.json",
@@ -1163,8 +1163,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.31,
-      "gdMs": 8.17
+      "tsMs": 15.41,
+      "gdMs": 8.46
     },
     {
       "preset": "hit/sword-clang.json",
@@ -1177,8 +1177,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.28,
-      "gdMs": 44.3
+      "tsMs": 22.46,
+      "gdMs": 47.93
     },
     {
       "preset": "hit/wood-knock.json",
@@ -1191,8 +1191,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.49,
-      "gdMs": 5.95
+      "tsMs": 0.52,
+      "gdMs": 6.06
     },
     {
       "preset": "jump/double-jump.json",
@@ -1205,8 +1205,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.55,
-      "gdMs": 11.97
+      "tsMs": 0.68,
+      "gdMs": 12.4
     },
     {
       "preset": "jump/heavy-leap.json",
@@ -1219,8 +1219,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.18,
-      "gdMs": 25.88
+      "tsMs": 27.38,
+      "gdMs": 28.28
     },
     {
       "preset": "jump/moon-float.json",
@@ -1233,8 +1233,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.47,
-      "gdMs": 43.32
+      "tsMs": 11.33,
+      "gdMs": 51.25
     },
     {
       "preset": "jump/pogo-coil.json",
@@ -1247,8 +1247,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.5,
-      "gdMs": 12.8
+      "tsMs": 9.47,
+      "gdMs": 14.26
     },
     {
       "preset": "jump/soft-bounce.json",
@@ -1261,8 +1261,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.38,
-      "gdMs": 10.22
+      "tsMs": 6.91,
+      "gdMs": 12.55
     },
     {
       "preset": "jump/spring-hop.json",
@@ -1275,8 +1275,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.54,
-      "gdMs": 13.29
+      "tsMs": 4.73,
+      "gdMs": 10.06
     },
     {
       "preset": "jump/wall-kick.json",
@@ -1289,8 +1289,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.39,
-      "gdMs": 8.61
+      "tsMs": 0.63,
+      "gdMs": 9.25
     },
     {
       "preset": "laser/charge-shot.json",
@@ -1303,8 +1303,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.51,
-      "gdMs": 30.29
+      "tsMs": 19.77,
+      "gdMs": 27.85
     },
     {
       "preset": "laser/coil-snap.json",
@@ -1317,8 +1317,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.01,
-      "gdMs": 14.87
+      "tsMs": 1.11,
+      "gdMs": 16.31
     },
     {
       "preset": "laser/heavy-blaster.json",
@@ -1331,8 +1331,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.34,
-      "gdMs": 32.81
+      "tsMs": 1.79,
+      "gdMs": 29.19
     },
     {
       "preset": "laser/ion-needle.json",
@@ -1345,8 +1345,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.28,
-      "gdMs": 7.25
+      "tsMs": 0.6,
+      "gdMs": 7.99
     },
     {
       "preset": "laser/phaser-sweep.json",
@@ -1359,8 +1359,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.1,
-      "gdMs": 37.88
+      "tsMs": 1.31,
+      "gdMs": 39.06
     },
     {
       "preset": "laser/pulse-rifle-burst.json",
@@ -1373,8 +1373,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.6,
-      "gdMs": 14.18
+      "tsMs": 0.74,
+      "gdMs": 11.79
     },
     {
       "preset": "laser/retro-zap.json",
@@ -1387,8 +1387,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.36,
-      "gdMs": 10.95
+      "tsMs": 0.64,
+      "gdMs": 10.04
     },
     {
       "preset": "pickup/ammo-clip.json",
@@ -1401,8 +1401,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.29,
-      "gdMs": 8.56
+      "tsMs": 7.74,
+      "gdMs": 6.66
     },
     {
       "preset": "pickup/coin-bright.json",
@@ -1415,8 +1415,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.48,
-      "gdMs": 14.5
+      "tsMs": 0.75,
+      "gdMs": 23.36
     },
     {
       "preset": "pickup/gem-chime.json",
@@ -1429,8 +1429,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 2.16,
-      "gdMs": 58.18
+      "tsMs": 4.75,
+      "gdMs": 115.35
     },
     {
       "preset": "pickup/heart-refill.json",
@@ -1443,8 +1443,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.81,
-      "gdMs": 19.4
+      "tsMs": 1.45,
+      "gdMs": 126.9
     },
     {
       "preset": "pickup/key-get.json",
@@ -1457,8 +1457,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.5,
-      "gdMs": 34.74
+      "tsMs": 2.35,
+      "gdMs": 58
     },
     {
       "preset": "pickup/power-up-rise.json",
@@ -1471,8 +1471,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.81,
-      "gdMs": 20
+      "tsMs": 1.03,
+      "gdMs": 26.38
     },
     {
       "preset": "pickup/xp-orb.json",
@@ -1485,8 +1485,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 1.41,
-      "gdMs": 39.95
+      "tsMs": 11.12,
+      "gdMs": 76.35
     },
     {
       "preset": "ui/cancel.json",
@@ -1499,8 +1499,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.28,
-      "gdMs": 7.62
+      "tsMs": 23.64,
+      "gdMs": 9.71
     },
     {
       "preset": "ui/confirm.json",
@@ -1513,8 +1513,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.21,
-      "gdMs": 5.46
+      "tsMs": 0.29,
+      "gdMs": 6.31
     },
     {
       "preset": "ui/error-buzz.json",
@@ -1527,8 +1527,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.71,
-      "gdMs": 18.62
+      "tsMs": 28.46,
+      "gdMs": 27.34
     },
     {
       "preset": "ui/hover.json",
@@ -1541,8 +1541,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.14,
-      "gdMs": 3.46
+      "tsMs": 0.24,
+      "gdMs": 5.1
     },
     {
       "preset": "ui/menu-open.json",
@@ -1555,8 +1555,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.54,
-      "gdMs": 14.32
+      "tsMs": 1.44,
+      "gdMs": 17.49
     },
     {
       "preset": "ui/tick.json",
@@ -1569,8 +1569,8 @@
       "pcmDiffering": 0,
       "maxPcmDiff": 0,
       "loopOk": true,
-      "tsMs": 0.06,
-      "gdMs": 1.56
+      "tsMs": 0.09,
+      "gdMs": 1.98
     },
     {
       "preset": "ui/toggle-on.json",
@@ -1584,7 +1584,7 @@
       "maxPcmDiff": 0,
       "loopOk": true,
       "tsMs": 0.11,
-      "gdMs": 2.01
+      "gdMs": 4.28
     }
   ]
 }

@@ -23,7 +23,7 @@
     "Godot tools programmer"
   ],
   "status": "alpha",
-  "status_note": "Version 0.3.0, 2026-12-26. Reviewed independently on 2026-12-25 (verify agent, wave 2), then a wave-3 hygiene pass on 2026-12-26: the Godot runtime now reads preset files as the TypeScript validator does (its own strict JSON reader with correctly rounded numbers, and Node's UTF-8 decoding); a new validator parity test gives 3 084 files to both and finds no difference, where 0.2.0 differed on 133. Also: both validators shorten text by characters, the web tool's preset list shows the rendered length and its readouts never show -0.00, the 10 000-file batch limit is tested, and the addon folder carries LICENSE and THIRD_PARTY_NOTICES.md. 94 unit and CLI tests, 11 browser checks, 389 GDScript checks and 17 demo checks pass; parity 112 of 112; validator parity 3 084 of 3 084. Release files rebuilt as 0.3.0. Tested on Windows 11 x64 only; no person has listened to the sounds; other systems, Godot exports and other browsers are untested.",
+  "status_note": "Version 0.3.1, 2026-12-26. Reviewed independently on 2026-12-25 (verify agent, wave 2), then a wave-3 hygiene pass on 2026-12-26: the Godot runtime now reads preset files as the TypeScript validator does (its own strict JSON reader with correctly rounded numbers, and Node's UTF-8 decoding); a new validator parity test gives 3 084 files to both and finds no difference, where 0.2.0 differed on 133. Also: both validators shorten text by characters, the web tool's preset list shows the rendered length and its readouts never show -0.00, the 10 000-file batch limit is tested, and the addon folder carries LICENSE and THIRD_PARTY_NOTICES.md. 94 unit and CLI tests, 11 browser checks, 389 GDScript checks and 17 demo checks pass; parity 112 of 112; validator parity 3 084 of 3 084. A second wave-3 pass checked 0.3.0 from a fresh clone, found one Godot demo check that failed when a frame outlasted a 181 ms sound (once in four full runs) and made it independent of frame timing. Release files rebuilt as 0.3.1. Tested on Windows 11 x64 only; no person has listened to the sounds; other systems, Godot exports and other browsers are untested.",
   "working": [
     "Deterministic TypeScript renderer with no Web Audio and no platform math in the render path: 3 voices; sine, triangle, PolyBLEP saw and square with duty; white, pink, brown and metal noise; ADSR with hold and curves; slide, vibrato, arpeggio; resonant low-, high- and band-pass filters; distortion, bit crusher with downsampling, delay; DC blocker, click-free ends, loop crossfade (tests/unit/synth.test.ts, dmath.test.ts, lint.test.ts)",
     "Loudness normalisation to -18 LUFS (BS.1770-style, defined for sounds under 400 ms) under a -1 dBFS ceiling, measured again after the gain so quiet tails crossing the -70 LUFS gate no longer pull it off target (tests/unit/loudness.test.ts, quality.test.ts; GDScript test_loudness_correction; fixed by the review in 0.2.0)",
@@ -38,7 +38,7 @@
     "Godot demo scene rendering all 56 presets and playing them by key and list (godot/tests/demo_test.gd, screenshots 05 to 07 and review-godot-ambience-loop)",
     "Quality rules on every preset at both rates: no clipping, no DC, silent ends, loudness on target, even loop seams (tests/unit/quality.test.ts)",
     "Text contrast of at least 4.5:1 in the web tool and the Godot demo (tests/unit/contrast.test.ts)",
-    "Release files: npm tarball, Godot addon zip (with LICENSE and THIRD_PARTY_NOTICES.md inside addons/ronin_audio/) and source zip built by scripts/release.sh, reproducible; rebuilt as 0.3.0 by the wave-3 pass from its last commit and checked (builds/ronin-audio/BUILD.txt, VERIFICATION.md)"
+    "Release files: npm tarball, Godot addon zip (with LICENSE and THIRD_PARTY_NOTICES.md inside addons/ronin_audio/) and source zip built by scripts/release.sh, reproducible; rebuilt as 0.3.1 by the second wave-3 pass from its last commit and checked (builds/ronin-audio/BUILD.txt, VERIFICATION.md)"
   ],
   "missing": [],
   "untested": [
@@ -67,14 +67,14 @@
     "Godot 4.5 for the addon",
     "Development only: typescript, vite, playwright-core, wavefile, @fontsource/barlow-semi-condensed, @types/node (THIRD_PARTY_NOTICES.md)"
   ],
-  "install": "npm install ./ronin-audio-0.3.0.tgz (from builds/ronin-audio). From source: npm ci && npm run build. Godot: unzip ronin-audio-godot-addon-0.3.0.zip into the project folder.",
+  "install": "npm install ./ronin-audio-0.3.1.tgz (from builds/ronin-audio). From source: npm ci && npm run build. Godot: unzip ronin-audio-godot-addon-0.3.1.zip into the project folder.",
   "launch": "npx ronin-audio serve (web tool on http://127.0.0.1:47340); npx ronin-audio batch <preset-folder> -o <out>; Godot demo: godot --path godot",
   "test_command": "npm run test:all",
   "build": {
     "ran": true,
     "ok": true,
     "command": "npm run build; release files: bash scripts/release.sh ../../builds/ronin-audio",
-    "artifact": "builds/ronin-audio/ronin-audio-0.3.0.tgz",
+    "artifact": "builds/ronin-audio/ronin-audio-0.3.1.tgz",
     "date": "2026-12-26"
   },
   "tests": {

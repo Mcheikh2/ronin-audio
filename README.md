@@ -65,7 +65,7 @@ with 4.5.1). No other runtime dependencies: the package has none.
 From a release tarball:
 
 ```sh
-npm install ./ronin-audio-0.3.0.tgz      # or: npm install -g ./ronin-audio-0.3.0.tgz
+npm install ./ronin-audio-0.3.1.tgz      # or: npm install -g ./ronin-audio-0.3.1.tgz
 npx ronin-audio --help
 ```
 
@@ -132,7 +132,7 @@ The core uses no DOM and no Node APIs, so the same module runs in browsers, work
 ## Godot
 
 Copy `godot/addons/ronin_audio/` into your project, or unzip the release file
-`ronin-audio-godot-addon-0.3.0.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
+`ronin-audio-godot-addon-0.3.1.zip` in the project folder (it holds `addons/ronin_audio/`). MIT licence,
 [its README](godot/addons/ronin_audio/README.md):
 
 ```gdscript

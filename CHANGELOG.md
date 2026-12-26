@@ -9,6 +9,19 @@ existing preset render different samples counts as a breaking change.
 
 Nothing yet.
 
+## 0.3.1 - 2026-12-26
+
+A second wave-3 pass (see "Wave 3 improvements" in `VERIFICATION.md`). No change to the library, the CLI,
+the web tool or the Godot runtime apart from the version strings: every preset renders the same samples.
+
+### Fixed
+
+- **A flaky check in the Godot demo test.** "5 fires the explosion pad while the hit still plays" pressed
+  1, waited a frame, pressed 5 and then checked that the 181 ms hit still played. On a busy machine one
+  frame outlasted the hit, and the check failed in one full run of four. The test now presses 1 and 5
+  with no frame between them (the viewport handles a pushed key before returning) and checks the hit's
+  own player. With every frame slowed by 300 ms the old check fails and the new one passes.
+
 ## 0.3.0 - 2026-12-26
 
 Wave-3 hygiene pass (see "Wave 3 improvements" in `VERIFICATION.md`). Not published to any registry; the

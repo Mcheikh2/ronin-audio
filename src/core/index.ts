@@ -21,4 +21,4 @@ export { Rng, hash32 } from "./prng.ts";
 export { slug } from "./names.ts";
 export * as dmath from "./dmath.ts";
 
-export const VERSION = "0.3.0";
+export const VERSION = "0.3.1";

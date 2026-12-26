@@ -269,3 +269,13 @@ no difference in 3 084 files, and `npm run test:all` runs it.
 * Godot now refuses some files that 0.2.0 accepted (a trailing comma, for example), and a few numbers
   read differently, so presets that relied on them render differently or not at all: hence 0.3.0.
 
+## D28. Tests that play sounds never wait a frame between the press and the check
+
+A second wave-3 pass ran `npm run test:all` from a fresh clone of 0.3.0 and the demo test failed one
+check: pad 5 was to play while pad 1's hit, 181 ms long, still played, and one frame on a busy machine
+outlasted the hit. Godot handles a key pushed into the viewport before `push_input()` returns, so a test
+that needs two sounds at once presses both keys with no frame between them and checks the first sound's
+own player. Waiting longer or retrying would only make the failure rarer. The fix changes a test only;
+the release files were still rebuilt, as 0.3.1, because each rebuild gets a new version (D-026 of the
+workspace).
+

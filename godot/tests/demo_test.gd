@@ -31,6 +31,12 @@ func _check(ok: bool, message: String) -> void:
 
 
 func _key(keycode: Key) -> void:
+	_key_now(keycode)
+	await process_frame
+
+
+## A key pressed and let go, handled at once (the window's viewport runs _unhandled_input before returning).
+func _key_now(keycode: Key) -> void:
 	var down := InputEventKey.new()
 	down.keycode = keycode
 	down.physical_keycode = keycode
@@ -39,7 +45,6 @@ func _key(keycode: Key) -> void:
 	var up: InputEventKey = down.duplicate()
 	up.pressed = false
 	root.push_input(up)
-	await process_frame
 
 
 func _click(pos: Vector2) -> void:
@@ -97,10 +102,14 @@ func _run() -> void:
 	_check(demo.now_id == "explosion/barrel-burst" and demo.now_player == demo.players[0] and demo.now_player.playing, "Enter plays the chosen preset")
 	await _key(KEY_S)
 	_check(_playing_count() == 0, "S stops every player")
-	await _key(KEY_1)
-	_check(demo.now_id == "hit/body-blow" and demo.now_player != demo.players[0] and demo.now_player.playing, "1 fires the hit pad on a pad player")
-	await _key(KEY_5)
-	_check(demo.now_id == "explosion/barrel-burst" and _playing_count() == 2, "5 fires the explosion pad while the hit still plays")
+	# 1 and then 5 with no frame between them: the hit lasts 181 ms, and with a frame between the presses
+	# one slow frame on a loaded machine outlasted it once in four runs (wave 3), failing the second check.
+	_key_now(KEY_1)
+	var hit_player: AudioStreamPlayer = demo.now_player
+	_check(demo.now_id == "hit/body-blow" and hit_player != demo.players[0] and hit_player.playing, "1 fires the hit pad on a pad player")
+	_key_now(KEY_5)
+	_check(demo.now_id == "explosion/barrel-burst" and demo.now_player != hit_player and hit_player.playing and _playing_count() == 2, "5 fires the explosion pad while the hit still plays")
+	await process_frame
 	await _key(KEY_LEFT)
 	await _key(KEY_LEFT)
 	await _key(KEY_LEFT)
